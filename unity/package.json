@@ -1,0 +1,19 @@
+{
+  "name": "com.hirolabz.hiroaiapi-sdk",
+  "version": "0.1.0",
+  "displayName": "Hiro AI API SDK",
+  "description": "Unity packaging of the generated hiro-ai-api C# SDK: the OpenAPI Generator output under Runtime/Generated, plus a UnityWebRequest transport (Runtime/Transport) so it runs without System.Net.Http.HttpClient, which is unavailable on WebGL. Source of truth for the generated portion is ../src/HiroAi; see ../README.md for regeneration.",
+  "unity": "2022.3",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
+  },
+  "keywords": [
+    "hiro",
+    "hiro-ai-api",
+    "sdk",
+    "rest"
+  ],
+  "author": {
+    "name": "HiroLabz"
+  }
+}

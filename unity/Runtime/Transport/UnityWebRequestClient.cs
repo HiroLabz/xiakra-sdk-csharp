@@ -1,0 +1,327 @@
+using System;
+using System.Collections.Generic;
+using System.Net;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
+using UnityEngine; // WWWForm
+using UnityEngine.Networking;
+
+namespace HiroAi.Client
+{
+    /// <summary>
+    /// An <see cref="ISynchronousClient"/>/<see cref="IAsynchronousClient"/> implementation
+    /// built on <see cref="UnityWebRequest"/> instead of <see cref="System.Net.Http.HttpClient"/>,
+    /// so the generated SDK runs on WebGL (where HttpClient's socket-based transport does not
+    /// work) and on every other Unity build target.
+    /// </summary>
+    /// <remarks>
+    /// Constructed once and passed into a generated API class's alternate constructor, e.g.
+    /// <c>new AgentsApi(transport, transport, configuration)</c> — see ../../README.md.
+    /// <para>
+    /// Reuses the exact serializer settings <c>ApiClient.SerializerSettings</c> defaults to
+    /// (camelCase, explicit <c>[JsonProperty]</c> names honored, non-public default
+    /// constructors allowed), so a response this transport parses matches one
+    /// <see cref="ApiClient"/> would have parsed — nothing about how the generated
+    /// <c>Model</c> classes deserialize changes based on which transport fetched them.
+    /// </para>
+    /// <para>
+    /// Auth needs no special handling here: every generated operation method (e.g.
+    /// <c>AgentsApi.ListAgentsV1AgentsGetAsync</c>) already adds
+    /// <c>Authorization: Bearer &lt;AccessToken&gt;</c> to <see cref="RequestOptions.HeaderParameters"/>
+    /// itself, before this transport is ever called — this class only has to forward whatever
+    /// headers <see cref="RequestOptions"/> already carries onto the outgoing request.
+    /// </para>
+    /// </remarks>
+    public sealed class UnityWebRequestClient : ISynchronousClient, IAsynchronousClient
+    {
+        static readonly JsonSerializerSettings SerializerSettings = new JsonSerializerSettings
+        {
+            // Matches ApiClient.SerializerSettings exactly (Client/ApiClient.cs) — generated
+            // Model classes generally hide their default constructors, and unannotated
+            // properties are expected to serialize camelCase with explicit [JsonProperty]
+            // names taking priority.
+            ConstructorHandling = ConstructorHandling.AllowNonPublicDefaultConstructor,
+            ContractResolver = new DefaultContractResolver
+            {
+                NamingStrategy = new CamelCaseNamingStrategy
+                {
+                    OverrideSpecifiedNames = false
+                }
+            }
+        };
+
+        const string PatchVerb = "PATCH";
+
+        #region ISynchronousClient
+        // WebGL cannot block synchronously at all, and blocking Unity's main thread on any
+        // other platform to fake one would be worse than refusing outright — see
+        // ../../README.md ("Alternative transports and Unity").
+
+        public ApiResponse<T> Get<T>(string path, RequestOptions options, IReadableConfiguration configuration = null)
+            => throw Unsupported(UnityWebRequest.kHttpVerbGET);
+
+        public ApiResponse<T> Post<T>(string path, RequestOptions options, IReadableConfiguration configuration = null)
+            => throw Unsupported(UnityWebRequest.kHttpVerbPOST);
+
+        public ApiResponse<T> Put<T>(string path, RequestOptions options, IReadableConfiguration configuration = null)
+            => throw Unsupported(UnityWebRequest.kHttpVerbPUT);
+
+        public ApiResponse<T> Delete<T>(string path, RequestOptions options, IReadableConfiguration configuration = null)
+            => throw Unsupported(UnityWebRequest.kHttpVerbDELETE);
+
+        public ApiResponse<T> Head<T>(string path, RequestOptions options, IReadableConfiguration configuration = null)
+            => throw Unsupported(UnityWebRequest.kHttpVerbHEAD);
+
+        public ApiResponse<T> Options<T>(string path, RequestOptions options, IReadableConfiguration configuration = null)
+            => throw Unsupported("OPTIONS");
+
+        public ApiResponse<T> Patch<T>(string path, RequestOptions options, IReadableConfiguration configuration = null)
+            => throw Unsupported(PatchVerb);
+
+        static NotSupportedException Unsupported(string verb) => new NotSupportedException(
+            $"UnityWebRequestClient is async-only. A synchronous {verb} would either block Unity's "
+            + "main thread (every platform but WebGL) or simply not work at all (WebGL, which cannot "
+            + "block synchronously). Use the …Async methods instead.");
+
+        #endregion
+
+        #region IAsynchronousClient
+
+        public Task<ApiResponse<T>> GetAsync<T>(string path, RequestOptions options, IReadableConfiguration configuration = null, CancellationToken cancellationToken = default)
+            => SendAsync<T>(UnityWebRequest.kHttpVerbGET, path, options, configuration, cancellationToken);
+
+        public Task<ApiResponse<T>> PostAsync<T>(string path, RequestOptions options, IReadableConfiguration configuration = null, CancellationToken cancellationToken = default)
+            => SendAsync<T>(UnityWebRequest.kHttpVerbPOST, path, options, configuration, cancellationToken);
+
+        public Task<ApiResponse<T>> PutAsync<T>(string path, RequestOptions options, IReadableConfiguration configuration = null, CancellationToken cancellationToken = default)
+            => SendAsync<T>(UnityWebRequest.kHttpVerbPUT, path, options, configuration, cancellationToken);
+
+        public Task<ApiResponse<T>> DeleteAsync<T>(string path, RequestOptions options, IReadableConfiguration configuration = null, CancellationToken cancellationToken = default)
+            => SendAsync<T>(UnityWebRequest.kHttpVerbDELETE, path, options, configuration, cancellationToken);
+
+        public Task<ApiResponse<T>> HeadAsync<T>(string path, RequestOptions options, IReadableConfiguration configuration = null, CancellationToken cancellationToken = default)
+            => SendAsync<T>(UnityWebRequest.kHttpVerbHEAD, path, options, configuration, cancellationToken);
+
+        public Task<ApiResponse<T>> OptionsAsync<T>(string path, RequestOptions options, IReadableConfiguration configuration = null, CancellationToken cancellationToken = default)
+            => SendAsync<T>("OPTIONS", path, options, configuration, cancellationToken);
+
+        public Task<ApiResponse<T>> PatchAsync<T>(string path, RequestOptions options, IReadableConfiguration configuration = null, CancellationToken cancellationToken = default)
+            => SendAsync<T>(PatchVerb, path, options, configuration, cancellationToken);
+
+        #endregion
+
+        async Task<ApiResponse<T>> SendAsync<T>(
+            string method,
+            string path,
+            RequestOptions options,
+            IReadableConfiguration configuration,
+            CancellationToken cancellationToken)
+        {
+            if (configuration == null)
+            {
+                throw new ArgumentNullException(nameof(configuration),
+                    "UnityWebRequestClient needs a configuration — every generated operation method "
+                    + "passes its own Configuration through, so this should never actually be null.");
+            }
+
+            var builder = new WebRequestPathBuilder(configuration.BasePath, path);
+            if (options.PathParameters != null)
+            {
+                builder.AddPathParameters(options.PathParameters);
+            }
+            if (options.QueryParameters != null)
+            {
+                builder.AddQueryParameters(options.QueryParameters);
+            }
+
+            using (var request = BuildRequest(method, builder.GetFullUri(), options))
+            {
+                ApplyHeaders(request, options, configuration);
+
+                if (configuration.Timeout > TimeSpan.Zero)
+                {
+                    // UnityWebRequest.timeout is whole seconds; round up so a sub-second
+                    // configured timeout never becomes "no timeout at all" (0 means unlimited).
+                    var seconds = (int)Math.Ceiling(configuration.Timeout.TotalSeconds);
+                    request.timeout = Math.Max(seconds, 1);
+                }
+
+                var operation = request.SendWebRequest();
+
+                using (cancellationToken.Register(() =>
+                {
+                    if (!request.isDone)
+                    {
+                        request.Abort();
+                    }
+                }))
+                {
+                    while (!operation.isDone)
+                    {
+                        await Task.Yield();
+                    }
+                }
+
+                cancellationToken.ThrowIfCancellationRequested();
+
+                return BuildResponse<T>(request);
+            }
+        }
+
+        static UnityWebRequest BuildRequest(string method, string uri, RequestOptions options)
+        {
+            UnityWebRequest request;
+
+            if (options.FileParameters != null && options.FileParameters.Count > 0)
+            {
+                request = BuildMultipartRequest(method, uri, options);
+            }
+            else if (options.Data != null)
+            {
+                var json = JsonConvert.SerializeObject(options.Data, SerializerSettings);
+                request = new UnityWebRequest(uri, method)
+                {
+                    uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(json)),
+                    downloadHandler = new DownloadHandlerBuffer(),
+                };
+                request.SetRequestHeader("Content-Type", "application/json");
+            }
+            else if (options.FormParameters != null && options.FormParameters.Count > 0)
+            {
+                var form = new WWWForm();
+                foreach (var pair in options.FormParameters)
+                {
+                    form.AddField(pair.Key, pair.Value);
+                }
+                request = UnityWebRequest.Post(uri, form);
+                request.method = method; // WWWForm always builds a POST; correct it if this was PUT/PATCH.
+                request.downloadHandler = new DownloadHandlerBuffer();
+            }
+            else
+            {
+                request = new UnityWebRequest(uri, method)
+                {
+                    downloadHandler = new DownloadHandlerBuffer(),
+                };
+            }
+
+            return request;
+        }
+
+        static UnityWebRequest BuildMultipartRequest(string method, string uri, RequestOptions options)
+        {
+            var sections = new List<IMultipartFormSection>();
+
+            if (options.FormParameters != null)
+            {
+                foreach (var pair in options.FormParameters)
+                {
+                    sections.Add(new MultipartFormDataSection(pair.Key, pair.Value));
+                }
+            }
+
+            foreach (var pair in options.FileParameters)
+            {
+                foreach (var file in pair.Value)
+                {
+                    byte[] bytes;
+                    using (var memory = new System.IO.MemoryStream())
+                    {
+                        file.Content.CopyTo(memory);
+                        bytes = memory.ToArray();
+                    }
+                    sections.Add(new MultipartFormFileSection(pair.Key, bytes, file.Name, file.ContentType));
+                }
+            }
+
+            var boundary = UnityWebRequest.GenerateBoundary();
+            var body = UnityWebRequest.SerializeFormSections(sections, boundary);
+            var request = new UnityWebRequest(uri, method)
+            {
+                uploadHandler = new UploadHandlerRaw(body),
+                downloadHandler = new DownloadHandlerBuffer(),
+            };
+            request.SetRequestHeader("Content-Type", "multipart/form-data; boundary="
+                + Encoding.UTF8.GetString(boundary));
+            return request;
+        }
+
+        static void ApplyHeaders(UnityWebRequest request, RequestOptions options, IReadableConfiguration configuration)
+        {
+            // Default headers first, so a per-request header (added by the generated operation
+            // method — e.g. Authorization) can still win if it names the same key.
+            if (configuration.DefaultHeaders != null)
+            {
+                foreach (var header in configuration.DefaultHeaders)
+                {
+                    request.SetRequestHeader(header.Key, header.Value);
+                }
+            }
+
+            if (options.HeaderParameters != null)
+            {
+                foreach (var header in options.HeaderParameters)
+                {
+                    foreach (var value in header.Value)
+                    {
+                        request.SetRequestHeader(header.Key, value);
+                    }
+                }
+            }
+        }
+
+        static ApiResponse<T> BuildResponse<T>(UnityWebRequest request)
+        {
+            var statusCode = (HttpStatusCode)request.responseCode;
+            var headers = new Multimap<string, string>();
+            var responseHeaders = request.GetResponseHeaders();
+            if (responseHeaders != null)
+            {
+                foreach (var pair in responseHeaders)
+                {
+                    headers.Add(pair.Key, pair.Value);
+                }
+            }
+
+            var rawContent = request.downloadHandler?.text;
+
+            if (request.result == UnityWebRequest.Result.ConnectionError
+                || request.result == UnityWebRequest.Result.DataProcessingError)
+            {
+                // Never reached the server (or the transport itself failed) — there is no
+                // status code worth reporting as if it came from Hiro.
+                throw new ApiException(0, request.error ?? "The request could not be sent.", rawContent, headers);
+            }
+
+            if ((int)statusCode >= 400)
+            {
+                object errorContent = rawContent;
+                if (!string.IsNullOrEmpty(rawContent))
+                {
+                    try
+                    {
+                        errorContent = JsonConvert.DeserializeObject(rawContent, SerializerSettings);
+                    }
+                    catch (JsonException)
+                    {
+                        // Not JSON — surface the raw text instead of a deserialization failure
+                        // that would hide the real error underneath it.
+                    }
+                }
+
+                throw new ApiException((int)statusCode, $"Error calling API: {rawContent}", errorContent, headers);
+            }
+
+            var data = default(T);
+            if (typeof(T) != typeof(object) && !string.IsNullOrEmpty(rawContent))
+            {
+                data = JsonConvert.DeserializeObject<T>(rawContent, SerializerSettings);
+            }
+
+            return new ApiResponse<T>(statusCode, headers, data, rawContent);
+        }
+    }
+}

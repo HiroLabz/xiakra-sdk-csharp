@@ -1,0 +1,11 @@
+{
+  "packageName": "HiroAi",
+  "packageVersion": "0.1.0",
+  "targetFramework": "netstandard2.1",
+  "netCoreProjectFile": true,
+  "nullableReferenceTypes": false,
+  "hideGenerationTimestamp": true,
+  "disallowAdditionalPropertiesIfNotPresent": false,
+  "gitUserId": "HiroLabz",
+  "gitRepoId": "hiro-ai-sdk-csharp"
+}

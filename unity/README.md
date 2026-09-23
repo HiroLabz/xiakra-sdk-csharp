@@ -1,0 +1,69 @@
+# Hiro AI API SDK for Unity
+
+`com.hirolabz.hiroaiapi-sdk` — Unity packaging of the generated .NET SDK one level up
+(`../`). See `../README.md` first; this file covers only what's specific to the Unity
+package.
+
+## Install
+
+Add to a Unity project's `Packages/manifest.json`:
+
+```json
+"com.hirolabz.hiroaiapi-sdk": "https://github.com/HiroLabz/hiro-ai-sdk-csharp.git?path=/unity"
+```
+
+Requires `com.unity.nuget.newtonsoft-json` (declared as a package dependency, so
+Unity resolves it automatically if not already present).
+
+## Use
+
+```csharp
+using HiroAi.Api;
+using HiroAi.Client;
+
+var transport = new UnityWebRequestClient();
+var config = new Configuration
+{
+    BasePath = "https://your-hiro-api.example",
+    AccessToken = accessToken, // WorkOS access token or Hiro API key; no Bearer prefix.
+};
+
+using var agents = new AgentsApi(transport, transport, config);
+var roster = await agents.ListAgentsV1AgentsGetAsync(cancellationToken: cancellationToken);
+```
+
+One `UnityWebRequestClient` instance can be reused across every generated API class —
+it holds no per-request state. Only the async methods work; a synchronous call
+(`agents.ListAgentsV1AgentsGet()`, no `Async` suffix) throws `NotSupportedException`
+rather than blocking Unity's main thread — that includes WebGL, which cannot block
+synchronously at all.
+
+## What's in this folder
+
+| Path | What | Regenerated how |
+|---|---|---|
+| `Runtime/Generated/{Api,Model,Client}` | Mirror of `../src/HiroAi`'s own `Api`/`Model`/`Client` | Automatically, by `../generate.py` — never hand-edit these |
+| `Runtime/Transport/UnityWebRequestClient.cs` | The transport adapter | Hand-written; not touched by regeneration |
+| `Runtime/Plugins/` | Vendored `Polly`/`Polly.Core`/`Microsoft.Bcl.AsyncInterfaces`/`System.ComponentModel.Annotations` binaries | Hand-updated only if a dependency's version changes — see `Runtime/Plugins/README.md` |
+| `Runtime/HiroAi.Unity.asmdef` | One assembly covering both `Generated` and `Transport` | Hand-written |
+| `package.json` | UPM manifest | Hand-written |
+
+Every file and folder in this package (except the package root itself) needs a
+matching `.meta` — UPM git packages mount read-only, and unlike an ordinary
+`Assets/` script, Unity does not auto-generate a missing one there; it silently
+ignores the asset instead. Regenerating this package's contents without also
+regenerating/copying its `.meta` files will reproduce that.
+
+## Known gaps
+
+- **IL2CPP/WebGL runtime behavior is not certified.** A real Unity 6000.6.2f1
+  Editor session has confirmed this package compiles clean; device/IL2CPP and
+  WebGL builds have not been run. See `Runtime/Plugins/README.md` for what
+  Editor testing did and didn't confirm about the vendored dependencies.
+- **No live SSE/streaming support** — inherited from the generated SDK itself (see
+  `../README.md`), unaffected by this package.
+- **`AgentOut`'s full, unfiltered console-authority response is unchanged.** This
+  package does not add server-side or client-side filtering; a caller displaying
+  agents to an end user still needs to project only the fields meant to be shown,
+  the same way `dojo-game-app`'s own `RemoteAgent` DTO already does for the
+  REST-API-key path.

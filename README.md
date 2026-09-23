@@ -1,0 +1,150 @@
+# Hiro AI C# SDK
+
+A generated .NET Standard 2.1 library for ordinary .NET applications, services and
+tools. It is not tied to Unity. OpenAPI Generator 7.25.0 generates the typed API
+classes and models; its version and SHA-256 are pinned in `generate.py`.
+
+## Use from .NET
+
+Reference `src/HiroAi/HiroAi.csproj` from your application, or build a local NuGet
+package with `dotnet pack src/HiroAi/HiroAi.csproj -c Release`. The package is not
+published to a registry by this repository change.
+
+```csharp
+using HiroAi.Api;
+using HiroAi.Client;
+
+using var http = new HttpClient(); // Reuse this for the application's lifetime.
+var config = new Configuration
+{
+    BasePath = "https://your-hiro-api.example",
+    AccessToken = accessToken // WorkOS access token or Hiro API key; no Bearer prefix.
+};
+using var agents = new AgentsApi(http, config);
+var roster = await agents.ListAgentsV1AgentsGetAsync(cancellationToken: cancellationToken);
+```
+
+API classes are grouped by OpenAPI tags in `HiroAi.Api`; models live in
+`HiroAi.Model`. Method names retain the server's operation IDs. `WithHttpInfoAsync`
+methods also return response status and headers. Non-success responses raise
+`ApiException`; callers retain responsibility for acquiring and refreshing tokens.
+The caller owns an injected `HttpClient`. Avoid assigning shared global credentials
+when serving multiple users.
+
+## Alternative transports and Unity
+
+The default transport uses `HttpClient`, but typed API classes also accept
+`ISynchronousClient`, `IAsynchronousClient` and `IReadableConfiguration`:
+
+```csharp
+// Supply implementations of the two transport interfaces.
+using var agents = new AgentsApi(syncTransport, asyncTransport, config);
+var roster = await agents.ListAgentsV1AgentsGetAsync();
+```
+
+This constructor does not create the default HTTP client. Both interfaces are
+required by the generated constructor; an async-only adapter should reject sync
+calls explicitly instead of blocking Unity's main thread. The transport receives
+the path, request parameters, authentication headers, configuration and cancellation
+token, and returns `ApiResponse<T>`. It must handle URL escaping, body serialization,
+multipart requests, response decoding, HTTP errors, timeout and cancellation.
+
+### Unity package
+
+`unity/` is a UPM package, `com.hirolabz.hiroaiapi-sdk`, addable to a Unity project's
+`Packages/manifest.json` via this repo's git URL with a path qualifier, e.g.:
+
+```json
+"com.hirolabz.hiroaiapi-sdk": "https://github.com/HiroLabz/hiro-ai-sdk-csharp.git?path=/unity"
+```
+
+It contains:
+
+- `Runtime/Generated/{Api,Model,Client}` — a mirrored copy of this package's own
+  `Api`/`Model`/`Client` folders (not `HiroAi.csproj`, which Unity's asmdef-based
+  compilation never reads), kept in sync automatically by `generate.py` — see
+  `unity/README.md` and `Runtime/Plugins/README.md` for the sync mechanics and the
+  exact dependency chain resolved for it.
+- `Runtime/Transport/UnityWebRequestClient.cs` — an `ISynchronousClient`/
+  `IAsynchronousClient` implementation on `UnityWebRequest`, so this runs on WebGL
+  (where `HttpClient` does not work) and every other Unity build target. Sync calls
+  throw `NotSupportedException` rather than blocking Unity's main thread.
+- `Runtime/Plugins/` — vendored `Polly.dll`/`Polly.Core.dll`/
+  `Microsoft.Bcl.AsyncInterfaces.dll`/`System.ComponentModel.Annotations.dll` (UPM
+  cannot restore `.csproj` `PackageReference`s), with `Newtonsoft.Json` instead
+  resolved through this project's `com.unity.nuget.newtonsoft-json` dependency
+  rather than vendored, to avoid duplicate-defining types Unity's own package
+  already provides.
+
+**Editor compilation is confirmed working** — a real Unity 6000.6.2f1 session
+compiled this package clean after the `.meta` files and the full `Runtime/Plugins/`
+set (below) were both in place; see `unity/Runtime/Plugins/README.md` for exactly
+what that testing found and corrected. **IL2CPP/WebGL runtime behavior is still not
+certified** — only Editor compilation has been exercised.
+
+## Regenerate
+
+This repo is standalone — it does not sit inside `hiro-ai-api`'s checkout, so
+`openapi.json` here is a **vendored, committed copy**, not read live from a sibling.
+Refresh it from a `hiro-ai-api` checkout first:
+
+```sh
+# In hiro-ai-api:
+uv sync --extra dev --frozen
+uv run python scripts/export_sdk_openapi.py
+# Then copy the result into this repo:
+cp sdks/openapi.json /path/to/hiro-ai-sdk-csharp/openapi.json
+```
+
+Then run these commands from this directory (Python 3.12+, Java 11+, .NET SDK 10 for
+the tests):
+
+```sh
+python generate.py
+dotnet build src/HiroAi/HiroAi.csproj
+UPDATE_SDK_COVERAGE=1 dotnet run --project tests/HiroAi.CoverageTests.csproj
+```
+
+PowerShell equivalent for coverage:
+
+```powershell
+$env:UPDATE_SDK_COVERAGE = '1'
+dotnet run --project tests/HiroAi.CoverageTests.csproj
+Remove-Item Env:UPDATE_SDK_COVERAGE
+```
+
+Run without `UPDATE_SDK_COVERAGE` to check the committed manifest. The executable
+test project exits nonzero on failure. Its .NET 10 target is only for tooling;
+the SDK itself targets .NET Standard 2.1.
+
+The generation script downloads a checksum-verified generator JAR to the ignored
+`.generator-cache/`, or accepts `--jar /path/to/openapi-generator-cli-7.25.0.jar`.
+It prunes unreachable schemas, simplifies `anyOf: [{}, ...]` to unconstrained JSON
+(equivalent schema semantics), and removes an obsolete System.Web project reference.
+These adjustments fix issues in the pinned generator without editing the shared
+OpenAPI input. `generated-files.json` tracks generated files so removed models do
+not linger after regeneration. Put manual extensions outside that file list.
+
+The same run also mirrors `Api`/`Model`/`Client` into `unity/Runtime/Generated/`
+(`mirror_unity_package()` in this script), deleting stale mirrored files the same
+way, so the Unity package can never drift from `src/HiroAi`. Nothing under `unity/`
+needs a separate regeneration step.
+
+## Validation and limits
+
+The recording transport exercises all 366 generated async operations and records
+256 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
+agent array, full agent configuration decoding, bearer authentication, 401 errors,
+cancellation and replacing the default transport through interfaces.
+
+Coverage proves request reachability, not every server-side business validation or
+response variant. Probes use synthetic request bodies and make no network calls.
+The default generated HTTP transport buffers responses; live SSE consumption is
+not implemented. Use a dedicated streaming implementation for streaming variants.
+Do not treat the full `AgentOut` response as a restricted public agent view.
+
+`hiro-ai-api`'s own `tests/test_sdk_coverage.py` gate (Linux/WSL) still lists this
+package's `coverage.json` in its manifest, but no longer has a local copy of it to
+read now that this repo is standalone — that check will fail there until a sync step
+between the two repos exists. This repo's own coverage validation (above,
+`HiroAi.CoverageTests.csproj`) is authoritative for now.
