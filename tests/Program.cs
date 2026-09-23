@@ -14,7 +14,7 @@ var root = new DirectoryInfo(AppContext.BaseDirectory);
 while (root != null && !File.Exists(Path.Combine(root.FullName, "generator.json")))
     root = root.Parent;
 if (root == null) throw new Exception("Cannot locate SDK root");
-using var spec = JsonDocument.Parse(File.ReadAllText(Path.Combine(root.Parent!.FullName, "openapi.json")));
+using var spec = JsonDocument.Parse(File.ReadAllText(Path.Combine(root.FullName, "openapi.json")));
 var recorder = new Recorder(spec.RootElement.GetProperty("paths").EnumerateObject().Select(p => p.Name));
 using var http = new HttpClient(recorder);
 var configuration = new Configuration { BasePath = "https://sdk.invalid", AccessToken = "test-token" };

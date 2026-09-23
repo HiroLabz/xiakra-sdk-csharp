@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Net;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
+using HiroAi.Streaming;
 using UnityEngine; // WWWForm
 using UnityEngine.Networking;
 
@@ -35,7 +37,7 @@ namespace HiroAi.Client
     /// headers <see cref="RequestOptions"/> already carries onto the outgoing request.
     /// </para>
     /// </remarks>
-    public sealed class UnityWebRequestClient : ISynchronousClient, IAsynchronousClient
+    public sealed class UnityWebRequestClient : ISynchronousClient, IAsynchronousClient, IStreamingClient
     {
         static readonly JsonSerializerSettings SerializerSettings = new JsonSerializerSettings
         {
@@ -168,6 +170,121 @@ namespace HiroAi.Client
                 cancellationToken.ThrowIfCancellationRequested();
 
                 return BuildResponse<T>(request);
+            }
+        }
+
+        /// <inheritdoc />
+        /// <remarks>
+        /// Unlike the buffered path above, this cannot just poll <c>operation.isDone</c> and read
+        /// the result at the end — that would defeat the point of streaming, delivering every
+        /// event only once the whole response has finished. <see cref="SseDownloadHandler"/>'s
+        /// <c>onEvent</c> callback fires per dispatched frame from Unity's main-thread player loop
+        /// (during <c>ReceiveData</c>); this bridges that push-style callback into a pull-style
+        /// <c>await foreach</c> with a plain queue and a <see cref="SemaphoreSlim"/> — both fire on
+        /// the same main thread in Unity's single-threaded player loop, so nothing here needs a
+        /// lock beyond what already guards the queue against the async continuation reading it
+        /// mid-callback.
+        /// </remarks>
+        public async IAsyncEnumerable<(string EventName, string Data)> StreamAsync(
+            string path,
+            RequestOptions options,
+            IReadableConfiguration configuration,
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            if (configuration == null)
+            {
+                throw new ArgumentNullException(nameof(configuration));
+            }
+
+            var builder = new WebRequestPathBuilder(configuration.BasePath, path);
+            if (options.PathParameters != null)
+            {
+                builder.AddPathParameters(options.PathParameters);
+            }
+            if (options.QueryParameters != null)
+            {
+                builder.AddQueryParameters(options.QueryParameters);
+            }
+
+            var queue = new Queue<(string, string)>();
+            var signal = new SemaphoreSlim(0);
+            var done = false;
+
+            using var request = BuildRequest(UnityWebRequest.kHttpVerbPOST, builder.GetFullUri(), options);
+            ApplyHeaders(request, options, configuration);
+            request.SetRequestHeader("Accept", "text/event-stream");
+            var handler = new SseDownloadHandler((eventName, data) =>
+            {
+                lock (queue)
+                {
+                    queue.Enqueue((eventName, data));
+                }
+                signal.Release();
+            });
+            request.downloadHandler = handler;
+
+            if (configuration.Timeout > TimeSpan.Zero)
+            {
+                var seconds = (int)Math.Ceiling(configuration.Timeout.TotalSeconds);
+                request.timeout = Math.Max(seconds, 1);
+            }
+
+            var operation = request.SendWebRequest();
+            operation.completed += _ =>
+            {
+                done = true;
+                signal.Release();
+            };
+
+            using var registration = cancellationToken.Register(() =>
+            {
+                if (!request.isDone)
+                {
+                    request.Abort();
+                }
+            });
+
+            while (true)
+            {
+                await signal.WaitAsync(cancellationToken).ConfigureAwait(false);
+                cancellationToken.ThrowIfCancellationRequested();
+
+                (string EventName, string Data)? item = null;
+                lock (queue)
+                {
+                    if (queue.Count > 0)
+                    {
+                        item = queue.Dequeue();
+                    }
+                }
+
+                if (item.HasValue)
+                {
+                    yield return item.Value;
+                    continue;
+                }
+
+                if (!done)
+                {
+                    // A spurious wake with nothing queued and the request still running — should
+                    // not happen given every Release() above pairs with either an enqueue or the
+                    // completion callback, but waiting again is harmless if it ever does.
+                    continue;
+                }
+
+                if (request.result == UnityWebRequest.Result.ConnectionError
+                    || request.result == UnityWebRequest.Result.DataProcessingError)
+                {
+                    throw new ApiException(0, request.error ?? "The request could not be sent.");
+                }
+
+                if ((int)request.responseCode >= 400)
+                {
+                    throw new ApiException((int)request.responseCode,
+                        "Error calling API: " + handler.Text);
+                }
+
+                yield break;
             }
         }
 

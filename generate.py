@@ -128,7 +128,7 @@ def main() -> None:
     print(f"Generated {len(current)} files with OpenAPI Generator {VERSION}")
 
 
-UNITY_MIRRORED_FOLDERS = ("Api", "Model", "Client")
+UNITY_MIRRORED_FOLDERS = ("Api", "Model", "Client", "Streaming")
 
 
 def mirror_unity_package(destination: Path) -> None:

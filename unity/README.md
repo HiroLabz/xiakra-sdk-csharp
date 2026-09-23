@@ -42,8 +42,9 @@ synchronously at all.
 
 | Path | What | Regenerated how |
 |---|---|---|
-| `Runtime/Generated/{Api,Model,Client}` | Mirror of `../src/HiroAi`'s own `Api`/`Model`/`Client` | Automatically, by `../generate.py` — never hand-edit these |
-| `Runtime/Transport/UnityWebRequestClient.cs` | The transport adapter | Hand-written; not touched by regeneration |
+| `Runtime/Generated/{Api,Model,Client,Streaming}` | Mirror of `../src/HiroAi`'s own folders | Automatically, by `../generate.py` — never hand-edit these |
+| `Runtime/Transport/UnityWebRequestClient.cs` | The buffered + streaming transport adapter | Hand-written; not touched by regeneration |
+| `Runtime/Transport/SseDownloadHandler.cs` | `UnityWebRequest`'s incremental-read hook, for streaming | Hand-written; not touched by regeneration |
 | `Runtime/Plugins/` | Vendored `Polly`/`Polly.Core`/`Microsoft.Bcl.AsyncInterfaces`/`System.ComponentModel.Annotations` binaries | Hand-updated only if a dependency's version changes — see `Runtime/Plugins/README.md` |
 | `Runtime/HiroAi.Unity.asmdef` | One assembly covering both `Generated` and `Transport` | Hand-written |
 | `package.json` | UPM manifest | Hand-written |
@@ -60,8 +61,10 @@ regenerating/copying its `.meta` files will reproduce that.
   Editor session has confirmed this package compiles clean; device/IL2CPP and
   WebGL builds have not been run. See `Runtime/Plugins/README.md` for what
   Editor testing did and didn't confirm about the vendored dependencies.
-- **No live SSE/streaming support** — inherited from the generated SDK itself (see
-  `../README.md`), unaffected by this package.
+- **`/v1/chat/completions` streaming is supported** (`OpenaiCompatibleApi.StreamChatCompletionsAsync`,
+  via `UnityWebRequestClient`'s `IStreamingClient` implementation and `SseDownloadHandler`) — see
+  `../README.md`'s "Streaming" section. `/v1/agent-builder/chat/stream` is not (deliberately
+  excluded upstream, not a gap in this package — same section explains why).
 - **`AgentOut`'s full, unfiltered console-authority response is unchanged.** This
   package does not add server-side or client-side filtering; a caller displaying
   agents to an end user still needs to project only the fields meant to be shown,

@@ -1,0 +1,130 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Net.Http;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
+using HiroAi.Streaming;
+
+namespace HiroAi.Client
+{
+    /// <summary>
+    /// <see cref="IStreamingClient"/> for <see cref="ApiClient"/> — the plain .NET default
+    /// transport's Server-Sent-Events support.
+    /// </summary>
+    /// <remarks>
+    /// A separate file extending the already-<c>partial</c> generated <see cref="ApiClient"/>,
+    /// not a change to <c>ApiClient.cs</c> itself — regeneration never touches this file. Reuses
+    /// the same private <c>_httpClient</c>/<c>_baseUrl</c> fields and <see cref="WebRequestPathBuilder"/>
+    /// the generated buffered methods already use, so a streamed call is built identically to a
+    /// buffered one up to the point where the response actually starts arriving.
+    /// </remarks>
+    public partial class ApiClient : IStreamingClient
+    {
+        static readonly JsonSerializerSettings StreamingSerializerSettings = new JsonSerializerSettings
+        {
+            // Matches SerializerSettings elsewhere in this SDK (see CustomJsonCodec in
+            // ApiClient.cs) — camelCase for unannotated properties, explicit [JsonProperty] names
+            // always win.
+            ConstructorHandling = ConstructorHandling.AllowNonPublicDefaultConstructor,
+            ContractResolver = new DefaultContractResolver
+            {
+                NamingStrategy = new CamelCaseNamingStrategy { OverrideSpecifiedNames = false }
+            }
+        };
+
+        /// <inheritdoc />
+        public async IAsyncEnumerable<(string EventName, string Data)> StreamAsync(
+            string path,
+            RequestOptions options,
+            IReadableConfiguration configuration,
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            if (configuration == null)
+            {
+                throw new ArgumentNullException(nameof(configuration));
+            }
+
+            var builder = new WebRequestPathBuilder(_baseUrl, path);
+            if (options.PathParameters != null)
+            {
+                builder.AddPathParameters(options.PathParameters);
+            }
+            if (options.QueryParameters != null)
+            {
+                builder.AddQueryParameters(options.QueryParameters);
+            }
+
+            using var request = new HttpRequestMessage(HttpMethod.Post, builder.GetFullUri());
+            request.Headers.Accept.ParseAdd("text/event-stream");
+
+            if (configuration.DefaultHeaders != null)
+            {
+                foreach (var header in configuration.DefaultHeaders)
+                {
+                    request.Headers.TryAddWithoutValidation(header.Key, header.Value);
+                }
+            }
+
+            if (options.HeaderParameters != null)
+            {
+                foreach (var header in options.HeaderParameters)
+                {
+                    foreach (var value in header.Value)
+                    {
+                        request.Headers.TryAddWithoutValidation(header.Key, value);
+                    }
+                }
+            }
+
+            if (options.Data != null)
+            {
+                var json = JsonConvert.SerializeObject(options.Data, StreamingSerializerSettings);
+                request.Content = new StringContent(json, Encoding.UTF8, "application/json");
+            }
+
+            using var response = await _httpClient
+                .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
+                .ConfigureAwait(false);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var errorBody = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                throw new ApiException(
+                    (int)response.StatusCode,
+                    $"Error calling API: {errorBody}",
+                    errorBody);
+            }
+
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            using var reader = new StreamReader(stream);
+            var accumulator = new SseEventAccumulator();
+
+            // No cancellable ReadLineAsync overload on netstandard2.1 (confirmed via a real build —
+            // it was added to the BCL after this target framework was frozen); the loop condition
+            // is what actually honors cancellation here, same as the reference implementation this
+            // was ported alongside.
+            while (!reader.EndOfStream && !cancellationToken.IsCancellationRequested)
+            {
+                var line = await reader.ReadLineAsync().ConfigureAwait(false);
+                if (line == null)
+                {
+                    break;
+                }
+
+                // SSE lines never carry a trailing \r themselves (ReadLineAsync already splits on
+                // \r\n or \n), so nothing further to trim here.
+                if (accumulator.TryConsumeLine(line, out var eventName, out var data))
+                {
+                    yield return (eventName, data);
+                }
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
+        }
+    }
+}

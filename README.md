@@ -125,10 +125,40 @@ These adjustments fix issues in the pinned generator without editing the shared
 OpenAPI input. `generated-files.json` tracks generated files so removed models do
 not linger after regeneration. Put manual extensions outside that file list.
 
-The same run also mirrors `Api`/`Model`/`Client` into `unity/Runtime/Generated/`
+The same run also mirrors `Api`/`Model`/`Client`/`Streaming` into `unity/Runtime/Generated/`
 (`mirror_unity_package()` in this script), deleting stale mirrored files the same
 way, so the Unity package can never drift from `src/HiroAi`. Nothing under `unity/`
 needs a separate regeneration step.
+
+## Streaming
+
+`/v1/chat/completions` returns a `text/event-stream` body, which the generated
+`OpenaiCompatibleApi.ChatCompletionsV1ChatCompletionsPostAsync` cannot use meaningfully —
+OpenAPI Generator has no concept of a streamed response, so that method just buffers the
+whole SSE body into an untyped `Object`. `StreamChatCompletionsAsync` (hand-written,
+`Api/OpenaiCompatibleApi.Streaming.cs`) is the real entry point:
+
+```csharp
+var request = new ChatCompletionRequest { Messages = new List<ChatMessage> { new() { Role = "user", Content = "Hi" } } };
+await foreach (var chunk in openai.StreamChatCompletionsAsync(request, agentId, cancellationToken))
+{
+    Console.Write(chunk.Choices?.FirstOrDefault()?.Delta?.Content);
+}
+```
+
+This needed a transport role OpenAPI Generator's templates don't have — see
+`Streaming/IStreamingClient.cs`. `Client/ApiClient.Streaming.cs` is the plain .NET default
+(`HttpClient` + `HttpCompletionOption.ResponseHeadersRead`); `unity/Runtime/Transport/`
+has its own (`UnityWebRequest` + a `DownloadHandlerScript`, since `HttpClient`'s
+incremental stream reading has no Unity equivalent). Both share the line-level SSE
+parsing logic in `Streaming/SseEventAccumulator.cs` — ported from, and only reachable
+because of, the same parser already proven in production in `dojo-game-app`'s
+`RESTCommunicationService.SseDownloadHandler`.
+
+`/v1/agent-builder/chat/stream` is not covered — it's tagged `agent-builder` in
+`hiro-ai-api`'s own `CONSOLE_ONLY_TAGS`, a deliberate SDK-exclusion policy (confirmed by
+reading the actual handler: it technically accepts API-key auth today, so the exclusion
+is a product-scoping choice made upstream, not a technical gap this SDK can route around).
 
 ## Validation and limits
 
@@ -138,9 +168,11 @@ agent array, full agent configuration decoding, bearer authentication, 401 error
 cancellation and replacing the default transport through interfaces.
 
 Coverage proves request reachability, not every server-side business validation or
-response variant. Probes use synthetic request bodies and make no network calls.
-The default generated HTTP transport buffers responses; live SSE consumption is
-not implemented. Use a dedicated streaming implementation for streaming variants.
+response variant. Probes use synthetic request bodies and make no network calls, and
+none of them exercise `StreamChatCompletionsAsync` — that path is proven separately, by
+a real network call against the live API (see "Streaming" above); the coverage gate
+itself only checks that `/v1/chat/completions` is reachable at all, via the generated
+buffered method, which it already was before streaming support existed.
 Do not treat the full `AgentOut` response as a restricted public agent view.
 
 `hiro-ai-api`'s own `tests/test_sdk_coverage.py` gate (Linux/WSL) still lists this
