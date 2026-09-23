@@ -16,12 +16,16 @@ Resolved from Polly 8.1.0's actual dependency graph (`nuget.org`, not guessed):
 | `Polly.Core.dll` | `Polly.Core` 8.1.0, `lib/netstandard2.0/` | `Polly`'s own required dependency (its `.nuspec`, `.NETStandard2.0` group) |
 | `Microsoft.Bcl.AsyncInterfaces.dll` | `Microsoft.Bcl.AsyncInterfaces` 6.0.0, `lib/netstandard2.0/` | `Polly.Core`'s own required dependency |
 | `System.ComponentModel.Annotations.dll` | `System.ComponentModel.Annotations` 4.5.0, `lib/netstandard2.0/` | The generated `Model/*.cs` classes reference `[Required]`/`IValidatableObject`/etc. directly — confirmed needed, see below |
+| `JsonSubTypes.dll` | `JsonSubTypes` 2.0.1, `lib/netstandard2.0/` | Generated `oneOf`/discriminator models (e.g. `Model/BuilderChatRequestResumePayload.cs`) reference it directly for their custom `JsonConverter` |
 
-`Polly` and `Polly.Core` are BSD-3-Clause (App vNext); `Microsoft.Bcl.AsyncInterfaces` and
-`System.ComponentModel.Annotations` are MIT (.NET Foundation). No source was modified —
-these are the unmodified `netstandard2.0` `lib/` binaries from each package's own
-`.nupkg` (not the `ref/`-only assembly some of these packages also ship, which has no
-method bodies and only works at compile time in a normal .NET build).
+`Polly` and `Polly.Core` are BSD-3-Clause (App vNext); `Microsoft.Bcl.AsyncInterfaces`,
+`System.ComponentModel.Annotations` and `JsonSubTypes` are MIT (.NET Foundation /
+manuc66). No source was modified — these are the unmodified `netstandard2.0` `lib/`
+binaries from each package's own `.nupkg` (not the `ref/`-only assembly some of these
+packages also ship, which has no method bodies and only works at compile time in a
+normal .NET build). `JsonSubTypes`' own `.NETStandard2.0` dependency group lists only
+`Newtonsoft.Json`, which the consuming Unity project already supplies via
+`com.unity.nuget.newtonsoft-json` — nothing further to vendor for it.
 
 ## What's deliberately NOT vendored here
 
@@ -67,6 +71,6 @@ previous revision did exactly that.
 
 ## Regeneration
 
-These four files are committed binaries, not generated — `../../generate.py` does not
+These five files are committed binaries, not generated — `../../generate.py` does not
 touch this folder. Update them by re-fetching the matching version from `nuget.org` if
 a `PackageReference` version ever changes in `../src/HiroAi/HiroAi.csproj`.
