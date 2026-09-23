@@ -953,6 +953,80 @@
         }
       }
     },
+    "/v1/agent-builder/chat/stream": {
+      "post": {
+        "tags": [
+          "agent-builder"
+        ],
+        "summary": "Stream Chat With Builder",
+        "description": "The same turn as ``/chat``, narrated as it happens.\n\nAdds ``thinking`` and ``tool`` frames on top of the shared vocabulary so the\nconsole can show the agent's working process \u2014 which phase it is in and which\ntool is running \u2014 instead of a spinner. Tool arguments and results are never\nframed, and the model's reasoning is never framed: the lanes describe *what the\nagent is doing*, not what it is thinking.\n\nA console caller's turn is durably recorded as it streams\n(:mod:`hiro_ai.services.agent_builder_history`); an API-key caller persists\nnothing. The thread is resolved here, up front, rather than left to\n``stream_builder_chat``'s own first-turn resolution \u2014 otherwise a first turn\nwould mint two different thread ids, one for the recorded chat and another for\nthe conversation it is supposedly recording.",
+        "operationId": "stream_chat_with_builder_v1_agent_builder_chat_stream_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuilderChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/agents": {
       "get": {
         "tags": [

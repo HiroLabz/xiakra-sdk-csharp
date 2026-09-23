@@ -5,6 +5,7 @@
     "/v1/admin/prompts/*/*/materialize",
     "/v1/admin/prompts/*/activate",
     "/v1/admin/prompts/*/render",
+    "/v1/agent-builder/chat/stream",
     "/v1/agent/invoke",
     "/v1/agent/resume",
     "/v1/agent/stream",

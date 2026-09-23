@@ -61,10 +61,11 @@ regenerating/copying its `.meta` files will reproduce that.
   Editor session has confirmed this package compiles clean; device/IL2CPP and
   WebGL builds have not been run. See `Runtime/Plugins/README.md` for what
   Editor testing did and didn't confirm about the vendored dependencies.
-- **`/v1/chat/completions` streaming is supported** (`OpenaiCompatibleApi.StreamChatCompletionsAsync`,
-  via `UnityWebRequestClient`'s `IStreamingClient` implementation and `SseDownloadHandler`) — see
-  `../README.md`'s "Streaming" section. `/v1/agent-builder/chat/stream` is not (deliberately
-  excluded upstream, not a gap in this package — same section explains why).
+- **Streaming is supported for both `/v1/chat/completions` (`OpenaiCompatibleApi.StreamChatCompletionsAsync`)
+  and `/v1/agent-builder/chat/stream` (`AgentBuilderApi.StreamBuilderChatAsync`)**, both via
+  `UnityWebRequestClient`'s `IStreamingClient` implementation and `SseDownloadHandler` — see
+  `../README.md`'s "Streaming" section for usage and the named-event shape the builder-chat
+  path returns (`BuilderChatEvent`), which differs from chat completions' single delta shape.
 - **`AgentOut`'s full, unfiltered console-authority response is unchanged.** This
   package does not add server-side or client-side filtering; a caller displaying
   agents to an end user still needs to project only the fields meant to be shown,

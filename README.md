@@ -155,24 +155,43 @@ parsing logic in `Streaming/SseEventAccumulator.cs` — ported from, and only re
 because of, the same parser already proven in production in `dojo-game-app`'s
 `RESTCommunicationService.SseDownloadHandler`.
 
-`/v1/agent-builder/chat/stream` is not covered — it's tagged `agent-builder` in
-`hiro-ai-api`'s own `CONSOLE_ONLY_TAGS`, a deliberate SDK-exclusion policy (confirmed by
-reading the actual handler: it technically accepts API-key auth today, so the exclusion
-is a product-scoping choice made upstream, not a technical gap this SDK can route around).
+`/v1/agent-builder/chat/stream` is also covered, via `StreamBuilderChatAsync`
+(`Api/AgentBuilderApi.Streaming.cs`). It is still tagged `agent-builder` in
+`hiro-ai-api`'s `CONSOLE_ONLY_TAGS` — the tag alone would exclude it from the SDK, the
+same as every other console-only route — but `hiro-ai-api`'s `SDK_INCLUDED_DESPITE_TAG`
+carries this one path through anyway, because it technically accepts API-key auth (this
+was confirmed by reading the handler, not assumed from the tag). Unlike chat completions,
+this endpoint dispatches seven distinct *named* SSE events (`status`, `token`, `result`,
+`thinking`, `tool`, `needs_input`, `error`) instead of one unnamed delta shape, so the
+parsed result is `BuilderChatEvent` — check `EventName`, then read whichever one typed
+property is non-null for that kind:
+
+```csharp
+await foreach (var evt in agentBuilder.StreamBuilderChatAsync(message, agentId, threadId, cancellationToken))
+{
+    if (evt.EventName == "token") Console.Write(evt.Token?.Text);
+    else if (evt.EventName == "result") Console.WriteLine(evt.Result?.Answer);
+}
+```
+
+Also unlike chat completions, the agent id here rides in the request body
+(`BuilderChatRequest.AgentId`) rather than a header, and is genuinely optional — with
+none, the assistant answers about the platform and workspace instead of a specific agent.
 
 ## Validation and limits
 
-The recording transport exercises all 366 generated async operations and records
-256 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
+The recording transport exercises all 367 generated async operations and records
+257 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
 agent array, full agent configuration decoding, bearer authentication, 401 errors,
 cancellation and replacing the default transport through interfaces.
 
 Coverage proves request reachability, not every server-side business validation or
 response variant. Probes use synthetic request bodies and make no network calls, and
-none of them exercise `StreamChatCompletionsAsync` — that path is proven separately, by
-a real network call against the live API (see "Streaming" above); the coverage gate
-itself only checks that `/v1/chat/completions` is reachable at all, via the generated
-buffered method, which it already was before streaming support existed.
+none of them exercise `StreamChatCompletionsAsync` or `StreamBuilderChatAsync` — those
+paths are proven separately, by a real network call against the live API (see
+"Streaming" above); the coverage gate itself only checks that `/v1/chat/completions`
+and `/v1/agent-builder/chat/stream` are reachable at all, via their generated buffered
+methods, which was already true before streaming support existed for either.
 Do not treat the full `AgentOut` response as a restricted public agent view.
 
 `hiro-ai-api`'s own `tests/test_sdk_coverage.py` gate (Linux/WSL) still lists this

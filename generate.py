@@ -143,11 +143,19 @@ def mirror_unity_package(destination: Path) -> None:
     for folder in UNITY_MIRRORED_FOLDERS:
         source_folder = destination / folder
         mirror_folder = mirror_root / folder
-        current_files = {p.relative_to(source_folder).as_posix() for p in source_folder.rglob("*") if p.is_file()}
+        current_files = {p.relative_to(source_folder).as_posix() for p in source_folder.rglob("*.cs") if p.is_file()}
         if mirror_folder.exists():
-            existing_files = {p.relative_to(mirror_folder).as_posix() for p in mirror_folder.rglob("*") if p.is_file()}
+            # Only .cs files are ever mirrored from source_folder, so only .cs files
+            # can be stale generator output. .meta files (and anything else Unity
+            # keeps alongside them) have no counterpart in source_folder and must
+            # never be diffed against current_files, or every .meta file looks
+            # "removed upstream" and gets deleted -- and regenerated with a fresh,
+            # unstable GUID -- on every run.
+            existing_files = {p.relative_to(mirror_folder).as_posix() for p in mirror_folder.rglob("*.cs") if p.is_file()}
             for name in existing_files - current_files:
                 (mirror_folder / name).unlink(missing_ok=True)
+                meta = (mirror_folder / name).with_suffix((mirror_folder / name).suffix + ".meta")
+                meta.unlink(missing_ok=True)
         shutil.copytree(source_folder, mirror_folder, dirs_exist_ok=True)
 
 

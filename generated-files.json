@@ -1,5 +1,6 @@
 [
   "Api/AgentApi.cs",
+  "Api/AgentBuilderApi.cs",
   "Api/AgentDataApi.cs",
   "Api/AgentLessonsApi.cs",
   "Api/AgentPlansApi.cs",
@@ -130,6 +131,11 @@
   "Model/BlockType.cs",
   "Model/BudgetUsd.cs",
   "Model/BudgetUsd1.cs",
+  "Model/BuilderApprovalDecision.cs",
+  "Model/BuilderChatRequest.cs",
+  "Model/BuilderChatRequestResumePayload.cs",
+  "Model/BuilderRunReference.cs",
+  "Model/BuilderSurface.cs",
   "Model/CapabilityOut.cs",
   "Model/Channel.cs",
   "Model/ChannelConnectionActionOut.cs",
