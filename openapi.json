@@ -953,6 +953,82 @@
         }
       }
     },
+    "/v1/agent-builder/chat": {
+      "post": {
+        "tags": [
+          "agent-builder"
+        ],
+        "summary": "Chat With Builder",
+        "description": "Advance one turn of the conversational builder (interview \u2192 proposal).\n\nResolves the same canvas, agent brief and prior-draft flag the streaming twin does,\nso both endpoints offer the model the same tools \u2014 see\n:mod:`hiro_ai.services.builder_turn_setup`.",
+        "operationId": "chat_with_builder_v1_agent_builder_chat_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuilderChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuilderChatOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/agent-builder/chat/stream": {
       "post": {
         "tags": [

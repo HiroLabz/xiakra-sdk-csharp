@@ -28,6 +28,31 @@ namespace HiroAi.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Chat With Builder
+        /// </summary>
+        /// <remarks>
+        /// Advance one turn of the conversational builder (interview → proposal).  Resolves the same canvas, agent brief and prior-draft flag the streaming twin does, so both endpoints offer the model the same tools — see :mod:&#x60;hiro_ai.services.builder_turn_setup&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="builderChatRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>BuilderChatOut</returns>
+        BuilderChatOut ChatWithBuilderV1AgentBuilderChatPost(BuilderChatRequest builderChatRequest, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Chat With Builder
+        /// </summary>
+        /// <remarks>
+        /// Advance one turn of the conversational builder (interview → proposal).  Resolves the same canvas, agent brief and prior-draft flag the streaming twin does, so both endpoints offer the model the same tools — see :mod:&#x60;hiro_ai.services.builder_turn_setup&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="builderChatRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of BuilderChatOut</returns>
+        ApiResponse<BuilderChatOut> ChatWithBuilderV1AgentBuilderChatPostWithHttpInfo(BuilderChatRequest builderChatRequest, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Stream Chat With Builder
         /// </summary>
         /// <remarks>
@@ -61,6 +86,33 @@ namespace HiroAi.Api
     public interface IAgentBuilderApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Chat With Builder
+        /// </summary>
+        /// <remarks>
+        /// Advance one turn of the conversational builder (interview → proposal).  Resolves the same canvas, agent brief and prior-draft flag the streaming twin does, so both endpoints offer the model the same tools — see :mod:&#x60;hiro_ai.services.builder_turn_setup&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="builderChatRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BuilderChatOut</returns>
+        System.Threading.Tasks.Task<BuilderChatOut> ChatWithBuilderV1AgentBuilderChatPostAsync(BuilderChatRequest builderChatRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Chat With Builder
+        /// </summary>
+        /// <remarks>
+        /// Advance one turn of the conversational builder (interview → proposal).  Resolves the same canvas, agent brief and prior-draft flag the streaming twin does, so both endpoints offer the model the same tools — see :mod:&#x60;hiro_ai.services.builder_turn_setup&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="builderChatRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BuilderChatOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<BuilderChatOut>> ChatWithBuilderV1AgentBuilderChatPostWithHttpInfoAsync(BuilderChatRequest builderChatRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Stream Chat With Builder
         /// </summary>
@@ -299,6 +351,159 @@ namespace HiroAi.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Chat With Builder Advance one turn of the conversational builder (interview → proposal).  Resolves the same canvas, agent brief and prior-draft flag the streaming twin does, so both endpoints offer the model the same tools — see :mod:&#x60;hiro_ai.services.builder_turn_setup&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="builderChatRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>BuilderChatOut</returns>
+        public BuilderChatOut ChatWithBuilderV1AgentBuilderChatPost(BuilderChatRequest builderChatRequest, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<BuilderChatOut> localVarResponse = ChatWithBuilderV1AgentBuilderChatPostWithHttpInfo(builderChatRequest, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Chat With Builder Advance one turn of the conversational builder (interview → proposal).  Resolves the same canvas, agent brief and prior-draft flag the streaming twin does, so both endpoints offer the model the same tools — see :mod:&#x60;hiro_ai.services.builder_turn_setup&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="builderChatRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of BuilderChatOut</returns>
+        public HiroAi.Client.ApiResponse<BuilderChatOut> ChatWithBuilderV1AgentBuilderChatPostWithHttpInfo(BuilderChatRequest builderChatRequest, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'builderChatRequest' is set
+            if (builderChatRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'builderChatRequest' when calling AgentBuilderApi->ChatWithBuilderV1AgentBuilderChatPost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = builderChatRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<BuilderChatOut>("/v1/agent-builder/chat", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ChatWithBuilderV1AgentBuilderChatPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Chat With Builder Advance one turn of the conversational builder (interview → proposal).  Resolves the same canvas, agent brief and prior-draft flag the streaming twin does, so both endpoints offer the model the same tools — see :mod:&#x60;hiro_ai.services.builder_turn_setup&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="builderChatRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BuilderChatOut</returns>
+        public async System.Threading.Tasks.Task<BuilderChatOut> ChatWithBuilderV1AgentBuilderChatPostAsync(BuilderChatRequest builderChatRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<BuilderChatOut> localVarResponse = await ChatWithBuilderV1AgentBuilderChatPostWithHttpInfoAsync(builderChatRequest, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Chat With Builder Advance one turn of the conversational builder (interview → proposal).  Resolves the same canvas, agent brief and prior-draft flag the streaming twin does, so both endpoints offer the model the same tools — see :mod:&#x60;hiro_ai.services.builder_turn_setup&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="builderChatRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BuilderChatOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<BuilderChatOut>> ChatWithBuilderV1AgentBuilderChatPostWithHttpInfoAsync(BuilderChatRequest builderChatRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'builderChatRequest' is set
+            if (builderChatRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'builderChatRequest' when calling AgentBuilderApi->ChatWithBuilderV1AgentBuilderChatPost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = builderChatRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BuilderChatOut>("/v1/agent-builder/chat", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ChatWithBuilderV1AgentBuilderChatPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

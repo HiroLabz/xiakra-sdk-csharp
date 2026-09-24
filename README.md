@@ -178,10 +178,16 @@ Also unlike chat completions, the agent id here rides in the request body
 (`BuilderChatRequest.AgentId`) rather than a header, and is genuinely optional — with
 none, the assistant answers about the platform and workspace instead of a specific agent.
 
+`/v1/agent-builder/chat` — the buffered twin of the stream above, one turn in, one
+`BuilderChatOut` back — is also included, via the *generated*
+`ChatWithBuilderV1AgentBuilderChatPostAsync`. It needed no hand-written companion:
+unlike the SSE endpoints, its response is a plain typed model, not a stream, so OpenAPI
+Generator already produces a fully usable method for it.
+
 ## Validation and limits
 
-The recording transport exercises all 367 generated async operations and records
-257 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
+The recording transport exercises all 368 generated async operations and records
+258 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
 agent array, full agent configuration decoding, bearer authentication, 401 errors,
 cancellation and replacing the default transport through interfaces.
 
