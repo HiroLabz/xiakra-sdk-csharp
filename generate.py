@@ -130,42 +130,9 @@ def main() -> None:
 
 UNITY_MIRRORED_FOLDERS = ("Api", "Model", "Client", "Streaming")
 
-UNITY_EXCLUDED_FILES = frozenset(
-    {
-        "Client/ApiClient.cs",
-        "Client/RetryConfiguration.cs",
-        "Client/ApiClient.Streaming.cs",
-    }
-)
-"""Files inside UNITY_MIRRORED_FOLDERS that exist in the .NET package but must never
-reach the Unity mirror.
-
-All three are the plain-.NET, HttpClient-based default transport (ApiClient) and its
-Polly-based retry-policy hook (RetryConfiguration) -- confirmed unused by every actual
-consumer: nothing constructs `new ApiClient(...)` or references `RetryConfiguration`
-anywhere in this repo's tests or in dojo-game-app, which always uses
-UnityWebRequestClient instead, for both buffered and streaming calls (retry behavior
-for real callers lives in dojo-game-app's own domain layer, e.g. HiroAgentChat's
-three-attempt loop, entirely independent of Polly).
-
-Mirroring them pulled Polly/Polly.Core into the Unity assembly for a code path nothing
-used, and Polly.Core's own transitive dependencies then either duplicated types
-Unity's NET Standard 2.1 profile already supplies (Microsoft.Bcl.AsyncInterfaces,
-CS0433 -- see unity/Runtime/Plugins/README.md's "Removed" section) or were never
-vendored at all and failed Unity's plugin assembly-reference validation outright
-(System.Runtime.CompilerServices.Unsafe). Excluding the only three files that ever
-referenced Polly removes the dependency at its root instead of chasing its graph.
-
-ApiClient.Streaming.cs doesn't itself reference Polly, but it's `partial class
-ApiClient` and cannot compile without ApiClient.cs's own declaration (constructors,
-Configuration/Client fields) in the same assembly, so it is excluded alongside the
-other two rather than left to fail on its own.
-"""
-
 
 def mirror_unity_package(destination: Path) -> None:
-    """Keep unity/Runtime/Generated a straight copy of the Api/Model/Client folders,
-    minus UNITY_EXCLUDED_FILES.
+    """Keep unity/Runtime/Generated a straight copy of the Api/Model/Client folders.
 
     Not the whole src/HiroAi tree: HiroAi.csproj and any future project-root files
     are .NET build plumbing Unity's asmdef-based compilation never reads. Deletes
@@ -176,12 +143,7 @@ def mirror_unity_package(destination: Path) -> None:
     for folder in UNITY_MIRRORED_FOLDERS:
         source_folder = destination / folder
         mirror_folder = mirror_root / folder
-        current_files = {
-            p.relative_to(source_folder).as_posix()
-            for p in source_folder.rglob("*.cs")
-            if p.is_file()
-            and f"{folder}/{p.relative_to(source_folder).as_posix()}" not in UNITY_EXCLUDED_FILES
-        }
+        current_files = {p.relative_to(source_folder).as_posix() for p in source_folder.rglob("*.cs") if p.is_file()}
         if mirror_folder.exists():
             # Only .cs files are ever mirrored from source_folder, so only .cs files
             # can be stale generator output. .meta files (and anything else Unity
@@ -195,13 +157,6 @@ def mirror_unity_package(destination: Path) -> None:
                 meta = (mirror_folder / name).with_suffix((mirror_folder / name).suffix + ".meta")
                 meta.unlink(missing_ok=True)
         shutil.copytree(source_folder, mirror_folder, dirs_exist_ok=True)
-        for excluded in UNITY_EXCLUDED_FILES:
-            excluded_folder, _, excluded_name = excluded.partition("/")
-            if excluded_folder != folder:
-                continue
-            target = mirror_folder / excluded_name
-            target.unlink(missing_ok=True)
-            target.with_suffix(target.suffix + ".meta").unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

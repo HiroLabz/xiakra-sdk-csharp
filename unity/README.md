@@ -42,10 +42,10 @@ synchronously at all.
 
 | Path | What | Regenerated how |
 |---|---|---|
-| `Runtime/Generated/{Api,Model,Client,Streaming}` | Mirror of `../src/HiroAi`'s own folders, minus `ApiClient.cs`/`RetryConfiguration.cs`/`ApiClient.Streaming.cs` (`Client/`'s Polly-dependent, plain-.NET-only default transport — see `Runtime/Plugins/README.md`) | Automatically, by `../generate.py` — never hand-edit these |
+| `Runtime/Generated/{Api,Model,Client,Streaming}` | Mirror of `../src/HiroAi`'s own folders | Automatically, by `../generate.py` — never hand-edit these |
 | `Runtime/Transport/UnityWebRequestClient.cs` | The buffered + streaming transport adapter | Hand-written; not touched by regeneration |
 | `Runtime/Transport/SseDownloadHandler.cs` | `UnityWebRequest`'s incremental-read hook, for streaming | Hand-written; not touched by regeneration |
-| `Runtime/Plugins/` | Vendored `System.ComponentModel.Annotations`/`JsonSubTypes` binaries | Hand-updated only if a dependency's version changes — see `Runtime/Plugins/README.md` |
+| `Runtime/Plugins/` | Vendored `Polly`/`Polly.Core`/`System.ComponentModel.Annotations`/`JsonSubTypes` binaries | Hand-updated only if a dependency's version changes — see `Runtime/Plugins/README.md` |
 | `Runtime/HiroAi.Unity.asmdef` | One assembly covering both `Generated` and `Transport` | Hand-written |
 | `package.json` | UPM manifest | Hand-written |
 
