@@ -69,26 +69,37 @@ It contains:
   `IAsynchronousClient` implementation on `UnityWebRequest`, so this runs on WebGL
   (where `HttpClient` does not work) and every other Unity build target. Sync calls
   throw `NotSupportedException` rather than blocking Unity's main thread.
-- `Runtime/Plugins/` — vendored `Polly.dll`/`Polly.Core.dll`/
-  `System.ComponentModel.Annotations.dll`/`JsonSubTypes.dll` (UPM cannot restore
-  `.csproj` `PackageReference`s), with `Newtonsoft.Json` instead resolved through
-  this project's `com.unity.nuget.newtonsoft-json` dependency rather than vendored,
-  to avoid duplicate-defining types Unity's own package already provides —
-  `Microsoft.Bcl.AsyncInterfaces` was vendored here too once, for the same reason,
-  and removed for the same reason: see `Runtime/Plugins/README.md`.
+- `Runtime/Plugins/` — vendored `System.ComponentModel.Annotations.dll`/
+  `JsonSubTypes.dll` (UPM cannot restore `.csproj` `PackageReference`s), with
+  `Newtonsoft.Json` instead resolved through this project's
+  `com.unity.nuget.newtonsoft-json` dependency rather than vendored, to avoid
+  duplicate-defining types Unity's own package already provides. `Polly`/`Polly.Core`
+  are **not** vendored here despite being a real dependency of the plain .NET package:
+  the only two files that reference them (`Client/ApiClient.cs`/`RetryConfiguration.cs`
+  — the default, non-Unity transport, never constructed by anything Unity uses) are
+  excluded from the Unity mirror by `generate.py` instead, after vendoring their own
+  transitive dependency (`Microsoft.Bcl.AsyncInterfaces`) turned out to both
+  duplicate-define types Unity's NET Standard 2.1 profile already supplies *and* fail
+  Unity's plugin assembly-reference validation once that duplicate was removed. See
+  `Runtime/Plugins/README.md`.
 
 **Editor compilation was confirmed working on Unity 6000.6.2f1** for the base SDK
 surface (agent listing, buffered chat completions) after the `.meta` files and the
 `Runtime/Plugins/` set were both in place — see `unity/Runtime/Plugins/README.md` for
 exactly what that testing found and corrected. That test predates the streaming
 addition below: a later report against **Unity 6000.3.23f1** found a real `CS0433`
-duplicate-type conflict from a vendored dependency once the streaming code (which
-uses `IAsyncEnumerable<T>`) was in place, fixed by removing that dependency — see the
-"Removed" section in `unity/Runtime/Plugins/README.md` for the full analysis. That fix
-has **not yet been re-confirmed against a live Unity Editor session**, on 6000.3.23f1
-or 6000.6, since none is available in the environment that made it. **IL2CPP/WebGL
-runtime behavior is still not certified** either — only Editor compilation has ever
-been exercised, and even that not for every change.
+duplicate-type conflict once the streaming code (which uses `IAsyncEnumerable<T>`) was
+in place, then — after that was fixed by deleting the vendored dependency causing
+it — a *second* failure one layer down: Unity's plugin importer refused to load
+`Polly.Core.dll` at all, over assembly references (`Microsoft.Bcl.AsyncInterfaces`,
+`System.Runtime.CompilerServices.Unsafe`) that had never been fully resolved even
+before the first fix. The actual root cause was that Polly was never needed by
+anything Unity could reach in the first place — see "Polly is not vendored here" in
+`unity/Runtime/Plugins/README.md` for the full analysis of both failures and the fix.
+**Neither fix has yet been re-confirmed against a live Unity Editor session**, on
+6000.3.23f1 or 6000.6, since none is available in the environment that made them.
+**IL2CPP/WebGL runtime behavior is still not certified** either — only Editor
+compilation has ever been exercised, and even that not for every change.
 
 ## Regenerate
 
