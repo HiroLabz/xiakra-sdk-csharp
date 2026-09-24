@@ -70,17 +70,25 @@ It contains:
   (where `HttpClient` does not work) and every other Unity build target. Sync calls
   throw `NotSupportedException` rather than blocking Unity's main thread.
 - `Runtime/Plugins/` — vendored `Polly.dll`/`Polly.Core.dll`/
-  `Microsoft.Bcl.AsyncInterfaces.dll`/`System.ComponentModel.Annotations.dll` (UPM
-  cannot restore `.csproj` `PackageReference`s), with `Newtonsoft.Json` instead
-  resolved through this project's `com.unity.nuget.newtonsoft-json` dependency
-  rather than vendored, to avoid duplicate-defining types Unity's own package
-  already provides.
+  `System.ComponentModel.Annotations.dll`/`JsonSubTypes.dll` (UPM cannot restore
+  `.csproj` `PackageReference`s), with `Newtonsoft.Json` instead resolved through
+  this project's `com.unity.nuget.newtonsoft-json` dependency rather than vendored,
+  to avoid duplicate-defining types Unity's own package already provides —
+  `Microsoft.Bcl.AsyncInterfaces` was vendored here too once, for the same reason,
+  and removed for the same reason: see `Runtime/Plugins/README.md`.
 
-**Editor compilation is confirmed working** — a real Unity 6000.6.2f1 session
-compiled this package clean after the `.meta` files and the full `Runtime/Plugins/`
-set (below) were both in place; see `unity/Runtime/Plugins/README.md` for exactly
-what that testing found and corrected. **IL2CPP/WebGL runtime behavior is still not
-certified** — only Editor compilation has been exercised.
+**Editor compilation was confirmed working on Unity 6000.6.2f1** for the base SDK
+surface (agent listing, buffered chat completions) after the `.meta` files and the
+`Runtime/Plugins/` set were both in place — see `unity/Runtime/Plugins/README.md` for
+exactly what that testing found and corrected. That test predates the streaming
+addition below: a later report against **Unity 6000.3.23f1** found a real `CS0433`
+duplicate-type conflict from a vendored dependency once the streaming code (which
+uses `IAsyncEnumerable<T>`) was in place, fixed by removing that dependency — see the
+"Removed" section in `unity/Runtime/Plugins/README.md` for the full analysis. That fix
+has **not yet been re-confirmed against a live Unity Editor session**, on 6000.3.23f1
+or 6000.6, since none is available in the environment that made it. **IL2CPP/WebGL
+runtime behavior is still not certified** either — only Editor compilation has ever
+been exercised, and even that not for every change.
 
 ## Regenerate
 

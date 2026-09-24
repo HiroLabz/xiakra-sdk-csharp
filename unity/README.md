@@ -45,7 +45,7 @@ synchronously at all.
 | `Runtime/Generated/{Api,Model,Client,Streaming}` | Mirror of `../src/HiroAi`'s own folders | Automatically, by `../generate.py` — never hand-edit these |
 | `Runtime/Transport/UnityWebRequestClient.cs` | The buffered + streaming transport adapter | Hand-written; not touched by regeneration |
 | `Runtime/Transport/SseDownloadHandler.cs` | `UnityWebRequest`'s incremental-read hook, for streaming | Hand-written; not touched by regeneration |
-| `Runtime/Plugins/` | Vendored `Polly`/`Polly.Core`/`Microsoft.Bcl.AsyncInterfaces`/`System.ComponentModel.Annotations` binaries | Hand-updated only if a dependency's version changes — see `Runtime/Plugins/README.md` |
+| `Runtime/Plugins/` | Vendored `Polly`/`Polly.Core`/`System.ComponentModel.Annotations`/`JsonSubTypes` binaries | Hand-updated only if a dependency's version changes — see `Runtime/Plugins/README.md` |
 | `Runtime/HiroAi.Unity.asmdef` | One assembly covering both `Generated` and `Transport` | Hand-written |
 | `package.json` | UPM manifest | Hand-written |
 
