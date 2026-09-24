@@ -70,25 +70,31 @@ It contains:
   (where `HttpClient` does not work) and every other Unity build target. Sync calls
   throw `NotSupportedException` rather than blocking Unity's main thread.
 - `Runtime/Plugins/` — vendored `Polly.dll`/`Polly.Core.dll`/
+  `Microsoft.Bcl.AsyncInterfaces.dll`/`System.Runtime.CompilerServices.Unsafe.dll`/
   `System.ComponentModel.Annotations.dll`/`JsonSubTypes.dll` (UPM cannot restore
   `.csproj` `PackageReference`s), with `Newtonsoft.Json` instead resolved through
   this project's `com.unity.nuget.newtonsoft-json` dependency rather than vendored,
-  to avoid duplicate-defining types Unity's own package already provides —
-  `Microsoft.Bcl.AsyncInterfaces` was vendored here too once, for the same reason,
-  and removed for the same reason: see `Runtime/Plugins/README.md`.
+  to avoid duplicate-defining types Unity's own package already provides. Getting
+  the middle two right took two separate real-Unity bug reports and two corrections —
+  see `Runtime/Plugins/README.md`, particularly "Two versions of the same package" and
+  "Two things that looked like fixes and were not", before touching this folder again.
 
 **Editor compilation was confirmed working on Unity 6000.6.2f1** for the base SDK
 surface (agent listing, buffered chat completions) after the `.meta` files and the
 `Runtime/Plugins/` set were both in place — see `unity/Runtime/Plugins/README.md` for
 exactly what that testing found and corrected. That test predates the streaming
 addition below: a later report against **Unity 6000.3.23f1** found a real `CS0433`
-duplicate-type conflict from a vendored dependency once the streaming code (which
-uses `IAsyncEnumerable<T>`) was in place, fixed by removing that dependency — see the
-"Removed" section in `unity/Runtime/Plugins/README.md` for the full analysis. That fix
-has **not yet been re-confirmed against a live Unity Editor session**, on 6000.3.23f1
-or 6000.6, since none is available in the environment that made it. **IL2CPP/WebGL
-runtime behavior is still not certified** either — only Editor compilation has ever
-been exercised, and even that not for every change.
+duplicate-type conflict once the streaming code (which uses `IAsyncEnumerable<T>`) was
+in place, then — after an incorrect fix attempt broke every generated API class a
+different way, reverted in full — a proper fix resolving the complete dependency
+chain: the right *variant* of `Microsoft.Bcl.AsyncInterfaces` (one that defines no
+types, so nothing to duplicate) and the right *version* of
+`System.Runtime.CompilerServices.Unsafe` (matching exactly what `Polly.Core.dll`'s own
+metadata asks for). See `unity/Runtime/Plugins/README.md` for the full two-part
+analysis. **That fix has not yet been re-confirmed against a live Unity Editor
+session**, on 6000.3.23f1 or 6000.6, since none is available in the environment that
+made it. **IL2CPP/WebGL runtime behavior is still not certified** either — only Editor
+compilation has ever been exercised, and even that not for every change.
 
 ## Regenerate
 
