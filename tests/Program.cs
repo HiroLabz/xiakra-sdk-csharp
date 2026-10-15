@@ -90,6 +90,21 @@ var probe = (TransportProbe)(object)asyncTransport;
 Assert(probe.Path == "/v1/agents" && probe.Options!.HeaderParameters["Authorization"].Single() == "Bearer test-token",
     "Custom transport receives path and authentication");
 
+// Streaming wrappers: GET when there is no body, POST with one, frames parsed as they arrive.
+recorder.Status = HttpStatusCode.OK;
+recorder.ResponseBody = "event: presence\ndata: {\"n\":1}\n\nevent: presence\ndata: {\"n\":2}\n\n";
+using var fleet = new FleetApi(http, configuration);
+var frames = new List<(string, string)>();
+await foreach (var frame in fleet.StreamFleetPresenceAsync()) frames.Add(frame);
+Assert(frames.Count == 2 && frames[1] == ("presence", "{\"n\":2}"), "SSE frames");
+Assert(recorder.Last!.Method == "GET" && recorder.Last.Path == "/v1/fleet/presence/stream"
+    && recorder.Last.Authorization == "Bearer test-token", "Streaming GET");
+using var workflow = new WorkflowApi(http, configuration);
+await foreach (var _ in workflow.StreamWorkflowExecutionAsync(Guid.Empty, Guid.Empty, fromEventId: 3)) { }
+Assert(recorder.Last!.Method == "GET" && recorder.Last.Path == "/v1/agents/*/workflow/executions/*/stream", "Streaming GET with path");
+await foreach (var _ in workflow.StreamWorkflowAsync(Guid.Empty, new WorkflowExecuteRequest())) { }
+Assert(recorder.Last!.Method == "POST" && recorder.Last.Body != null, "Streaming POST");
+
 var manifest = JsonSerializer.Serialize(new
 {
     facade = recorder.Operations.Select(o => o[(o.IndexOf(' ') + 1)..]).Distinct().Order(StringComparer.Ordinal).ToArray(),

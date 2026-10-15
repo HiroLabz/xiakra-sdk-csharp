@@ -210,7 +210,9 @@ namespace HiroAi.Client
             var signal = new SemaphoreSlim(0);
             var done = false;
 
-            using var request = BuildRequest(UnityWebRequest.kHttpVerbPOST, builder.GetFullUri(), options);
+            using var request = BuildRequest(
+                options.Data != null ? UnityWebRequest.kHttpVerbPOST : UnityWebRequest.kHttpVerbGET,
+                builder.GetFullUri(), options); // every SDK stream with a body is a POST, every one without is a GET
             ApplyHeaders(request, options, configuration);
             request.SetRequestHeader("Accept", "text/event-stream");
             var handler = new SseDownloadHandler((eventName, data) =>

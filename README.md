@@ -192,6 +192,20 @@ Also unlike chat completions, the agent id here rides in the request body
 (`BuilderChatRequest.AgentId`) rather than a header, and is genuinely optional — with
 none, the assistant answers about the platform and workspace instead of a specific agent.
 
+The remaining SSE endpoints have hand-written companions that yield raw
+`(EventName, Data)` frames; parse `Data` as JSON for the event you care about:
+
+| Endpoint | Method |
+|---|---|
+| `POST /v1/agent/stream` | `AgentApi.StreamAgentAsync` |
+| `GET /v1/agents/{agent_id}/plans/{plan_id}/ledger/stream` | `AgentPlansApi.StreamLedgerAsync` |
+| `GET /v1/fleet/presence/stream` | `FleetApi.StreamFleetPresenceAsync` |
+| `POST /v1/agents/{agent_id}/workflow/stream` | `WorkflowApi.StreamWorkflowAsync` |
+| `GET /v1/agents/{agent_id}/workflow/executions/{execution_id}/stream` | `WorkflowApi.StreamWorkflowExecutionAsync` |
+
+The ledger and presence streams stay open until cancelled, so pass a `CancellationToken`.
+Both transports send a GET when a streamed call has no body and a POST when it has one.
+
 `/v1/agent-builder/chat` — the buffered twin of the stream above, one turn in, one
 `BuilderChatOut` back — is also included, via the *generated*
 `ChatWithBuilderV1AgentBuilderChatPostAsync`. It needed no hand-written companion:
