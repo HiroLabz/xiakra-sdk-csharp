@@ -169,30 +169,7 @@ parsing logic in `Streaming/SseEventAccumulator.cs` — ported from, and only re
 because of, the same parser already proven in production in `dojo-game-app`'s
 `RESTCommunicationService.SseDownloadHandler`.
 
-`/v1/agent-builder/chat/stream` is also covered, via `StreamBuilderChatAsync`
-(`Api/AgentBuilderApi.Streaming.cs`). It is still tagged `agent-builder` in
-`hiro-ai-api`'s `CONSOLE_ONLY_TAGS` — the tag alone would exclude it from the SDK, the
-same as every other console-only route — but `hiro-ai-api`'s `SDK_INCLUDED_DESPITE_TAG`
-carries this one path through anyway, because it technically accepts API-key auth (this
-was confirmed by reading the handler, not assumed from the tag). Unlike chat completions,
-this endpoint dispatches seven distinct *named* SSE events (`status`, `token`, `result`,
-`thinking`, `tool`, `needs_input`, `error`) instead of one unnamed delta shape, so the
-parsed result is `BuilderChatEvent` — check `EventName`, then read whichever one typed
-property is non-null for that kind:
-
-```csharp
-await foreach (var evt in agentBuilder.StreamBuilderChatAsync(message, agentId, threadId, cancellationToken))
-{
-    if (evt.EventName == "token") Console.Write(evt.Token?.Text);
-    else if (evt.EventName == "result") Console.WriteLine(evt.Result?.Answer);
-}
-```
-
-Also unlike chat completions, the agent id here rides in the request body
-(`BuilderChatRequest.AgentId`) rather than a header, and is genuinely optional — with
-none, the assistant answers about the platform and workspace instead of a specific agent.
-
-The remaining SSE endpoints have hand-written companions that yield raw
+The other SSE endpoints have hand-written companions that yield raw
 `(EventName, Data)` frames; parse `Data` as JSON for the event you care about:
 
 | Endpoint | Method |
@@ -202,30 +179,24 @@ The remaining SSE endpoints have hand-written companions that yield raw
 | `GET /v1/fleet/presence/stream` | `FleetApi.StreamFleetPresenceAsync` |
 | `POST /v1/agents/{agent_id}/workflow/stream` | `WorkflowApi.StreamWorkflowAsync` |
 | `GET /v1/agents/{agent_id}/workflow/executions/{execution_id}/stream` | `WorkflowApi.StreamWorkflowExecutionAsync` |
+| `GET /v1/dev-space/projects/{dev_project_id}/changes/stream` | `DevSpaceApi.StreamChangesAsync` |
 
-The ledger and presence streams stay open until cancelled, so pass a `CancellationToken`.
+The ledger, presence and dev-space change streams stay open until cancelled, so pass a `CancellationToken`.
 Both transports send a GET when a streamed call has no body and a POST when it has one.
-
-`/v1/agent-builder/chat` — the buffered twin of the stream above, one turn in, one
-`BuilderChatOut` back — is also included, via the *generated*
-`ChatWithBuilderV1AgentBuilderChatPostAsync`. It needed no hand-written companion:
-unlike the SSE endpoints, its response is a plain typed model, not a stream, so OpenAPI
-Generator already produces a fully usable method for it.
 
 ## Validation and limits
 
-The recording transport exercises all 368 generated async operations and records
-258 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
+The recording transport exercises all 511 generated async operations and records
+368 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
 agent array, full agent configuration decoding, bearer authentication, 401 errors,
 cancellation and replacing the default transport through interfaces.
 
 Coverage proves request reachability, not every server-side business validation or
 response variant. Probes use synthetic request bodies and make no network calls, and
-none of them exercise `StreamChatCompletionsAsync` or `StreamBuilderChatAsync` — those
-paths are proven separately, by a real network call against the live API (see
+none of them exercise `StreamChatCompletionsAsync` — that path is proven separately, by a real network call against the live API (see
 "Streaming" above); the coverage gate itself only checks that `/v1/chat/completions`
-and `/v1/agent-builder/chat/stream` are reachable at all, via their generated buffered
-methods, which was already true before streaming support existed for either.
+is reachable at all, via its generated buffered method. The other streaming wrappers are
+checked against a fake HTTP handler for verb, path, auth and frame parsing.
 Do not treat the full `AgentOut` response as a restricted public agent view.
 
 `hiro-ai-api`'s own `tests/test_sdk_coverage.py` gate (Linux/WSL) still lists this

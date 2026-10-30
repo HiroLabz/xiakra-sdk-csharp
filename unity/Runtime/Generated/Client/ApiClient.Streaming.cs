@@ -59,7 +59,8 @@ namespace HiroAi.Client
                 builder.AddQueryParameters(options.QueryParameters);
             }
 
-            using var request = new HttpRequestMessage(HttpMethod.Post, builder.GetFullUri());
+            using var request = new HttpRequestMessage(
+                options.Data != null ? HttpMethod.Post : HttpMethod.Get, builder.GetFullUri()); // every SDK stream with a body is a POST, every one without is a GET
             request.Headers.Accept.ParseAdd("text/event-stream");
 
             if (configuration.DefaultHeaders != null)

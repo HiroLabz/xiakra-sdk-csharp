@@ -66,7 +66,7 @@ Assert(recorder.Last!.Authorization == "Bearer test-token", "Bearer credential")
 recorder.ResponseBody = """
     [{"id":"11111111-1111-1111-1111-111111111111","slug":"example","name":"Example",
       "description":null,"status":"active","system_prompt":"Full config","memory_enabled":false,
-      "approval_required_tools":[],"created_at":"2026-09-24T00:00:00Z","updated_at":"2026-09-24T00:00:00Z"}]
+      "avatar":{"kind":"preset"},"approval_required_tools":[],"created_at":"2026-09-24T00:00:00Z","updated_at":"2026-09-24T00:00:00Z"}]
     """;
 var list = await agents.ListAgentsV1AgentsGetAsync();
 Assert(list.Count == 1 && list[0].Name == "Example" && list[0].SystemPrompt == "Full config", "Agent decoding");
@@ -104,6 +104,9 @@ await foreach (var _ in workflow.StreamWorkflowExecutionAsync(Guid.Empty, Guid.E
 Assert(recorder.Last!.Method == "GET" && recorder.Last.Path == "/v1/agents/*/workflow/executions/*/stream", "Streaming GET with path");
 await foreach (var _ in workflow.StreamWorkflowAsync(Guid.Empty, new WorkflowExecuteRequest())) { }
 Assert(recorder.Last!.Method == "POST" && recorder.Last.Body != null, "Streaming POST");
+using var devSpace = new DevSpaceApi(http, configuration);
+await foreach (var _ in devSpace.StreamChangesAsync(Guid.Empty, since: 5)) { }
+Assert(recorder.Last!.Method == "GET" && recorder.Last.Path == "/v1/dev-space/projects/*/changes/stream", "Dev-space changes stream");
 
 var manifest = JsonSerializer.Serialize(new
 {
