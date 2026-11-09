@@ -15,7 +15,8 @@ while (root != null && !File.Exists(Path.Combine(root.FullName, "generator.json"
     root = root.Parent;
 if (root == null) throw new Exception("Cannot locate SDK root");
 using var spec = JsonDocument.Parse(File.ReadAllText(Path.Combine(root.FullName, "openapi.json")));
-var recorder = new Recorder(spec.RootElement.GetProperty("paths").EnumerateObject().Select(p => p.Name));
+var recorder = new Recorder(spec.RootElement.GetProperty("paths").EnumerateObject()
+    .Select(p => (p.Name, p.Value.EnumerateObject().Select(o => o.Name.ToUpperInvariant()).ToHashSet())));
 using var http = new HttpClient(recorder);
 var configuration = new Configuration { BasePath = "https://sdk.invalid", AccessToken = "test-token" };
 var failures = new List<string>();
@@ -107,6 +108,9 @@ Assert(recorder.Last!.Method == "POST" && recorder.Last.Body != null, "Streaming
 using var devSpace = new DevSpaceApi(http, configuration);
 await foreach (var _ in devSpace.StreamChangesAsync(Guid.Empty, since: 5)) { }
 Assert(recorder.Last!.Method == "GET" && recorder.Last.Path == "/v1/dev-space/projects/*/changes/stream", "Dev-space changes stream");
+using var agentEvents = new AgentEventsApi(http, configuration);
+await foreach (var _ in agentEvents.StreamAgentEventsAsync(Guid.Empty, lastEventId: "7")) { }
+Assert(recorder.Last!.Method == "GET" && recorder.Last.Path == "/v1/agents/*/events/stream", "Agent events stream");
 
 var manifest = JsonSerializer.Serialize(new
 {
@@ -161,12 +165,13 @@ public class TransportProbe : DispatchProxy
 sealed record Observation(string Method, string Path, string? Authorization, string? Body);
 sealed class Recorder : HttpMessageHandler
 {
-    private readonly (Regex Pattern, string Path)[] routes;
-    public Recorder(IEnumerable<string> templates)
+    private readonly (Regex Pattern, string Path, HashSet<string> Methods)[] routes;
+    // Method-aware: a literal path (PUT .../channels/telegram) must not swallow a templated one (DELETE .../channels/{channel}).
+    public Recorder(IEnumerable<(string Path, HashSet<string> Methods)> templates)
     {
-        routes = templates.OrderBy(p => p.Count(c => c == '{')).Select(path => (
-            new Regex("^" + string.Join("/", path.Split('/').Select(p => p.StartsWith('{') ? "[^/]+" : Regex.Escape(p))) + "$"),
-            string.Join("/", path.Split('/').Select(p => p.StartsWith('{') ? "*" : p)))).ToArray();
+        routes = templates.OrderBy(t => t.Path.Count(c => c == '{')).Select(t => (
+            new Regex("^" + string.Join("/", t.Path.Split('/').Select(p => p.StartsWith('{') ? "[^/]+" : Regex.Escape(p))) + "$"),
+            string.Join("/", t.Path.Split('/').Select(p => p.StartsWith('{') ? "*" : p)), t.Methods)).ToArray();
     }
     public readonly HashSet<string> Operations = new(StringComparer.Ordinal);
     public Observation? Last;
@@ -177,7 +182,7 @@ sealed class Recorder : HttpMessageHandler
     {
         cancellationToken.ThrowIfCancellationRequested();
         var rawPath = request.RequestUri!.AbsolutePath;
-        var matches = routes.Where(r => r.Pattern.IsMatch(rawPath)).ToArray();
+        var matches = routes.Where(r => r.Methods.Contains(request.Method.Method) && r.Pattern.IsMatch(rawPath)).ToArray();
         var path = matches.Length == 0 ? rawPath : matches[0].Path;
         Last = new(request.Method.Method, path, request.Headers.Authorization?.ToString(),
             request.Content == null ? null : await request.Content.ReadAsStringAsync(cancellationToken));

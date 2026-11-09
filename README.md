@@ -180,14 +180,16 @@ The other SSE endpoints have hand-written companions that yield raw
 | `POST /v1/agents/{agent_id}/workflow/stream` | `WorkflowApi.StreamWorkflowAsync` |
 | `GET /v1/agents/{agent_id}/workflow/executions/{execution_id}/stream` | `WorkflowApi.StreamWorkflowExecutionAsync` |
 | `GET /v1/dev-space/projects/{dev_project_id}/changes/stream` | `DevSpaceApi.StreamChangesAsync` |
+| `GET /v1/events/stream` | `AgentEventsApi.StreamEventsAsync` |
+| `GET /v1/agents/{agent_id}/events/stream` | `AgentEventsApi.StreamAgentEventsAsync` |
 
-The ledger, presence and dev-space change streams stay open until cancelled, so pass a `CancellationToken`.
+The ledger, presence, dev-space change and event streams stay open until cancelled, so pass a `CancellationToken`.
 Both transports send a GET when a streamed call has no body and a POST when it has one.
 
 ## Validation and limits
 
-The recording transport exercises all 511 generated async operations and records
-368 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
+The recording transport exercises all 550 generated async operations and records
+399 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
 agent array, full agent configuration decoding, bearer authentication, 401 errors,
 cancellation and replacing the default transport through interfaces.
 
