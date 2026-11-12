@@ -48,12 +48,16 @@ namespace HiroAi.Model
         /// <param name="temperature">temperature.</param>
         /// <param name="stream">stream (default to false).</param>
         /// <param name="maxTokens">maxTokens.</param>
+        /// <param name="maxCompletionTokens">maxCompletionTokens.</param>
+        /// <param name="stop">stop.</param>
+        /// <param name="tools">tools.</param>
+        /// <param name="toolChoice">toolChoice.</param>
         /// <param name="module">Hiro extension: capability to run..</param>
         /// <param name="user">Stable end-user id. Required when the agent isolates data per end user..</param>
         /// <param name="newConversation">Hiro extension: start a fresh conversation for this user instead of continuing their current one, which is closed but keeps its history. The &#39;new chat&#39; action; OpenAI SDKs send it through extra_body. (default to false).</param>
         /// <param name="outputSchema">Hiro extension: name of a schema in the agent&#39;s output_schemas registry. Shapes the answer and returns it JSON-serialized as the assistant message content. Rejected with stream&#x3D;true; the agent&#39;s own default schema (when one is configured) still applies to a streamed call, unshaped..</param>
         /// <param name="responseFormat">Standard OpenAI structured output. &#x60;json_schema&#x60; shapes the answer into that schema exactly as the native &#x60;output_schema_inline&#x60; does (secret keys and console sessions only) and returns it JSON-serialized as the message content. &#x60;json_object&#x60; is not supported; rejected with stream&#x3D;true and with &#x60;output_schema&#x60;..</param>
-        public ChatCompletionRequest(List<ChatMessage> messages = default, string model = default, decimal? temperature = default, bool stream = false, int? maxTokens = default, string module = default, string user = default, bool newConversation = false, string outputSchema = default, ResponseFormat responseFormat = default)
+        public ChatCompletionRequest(List<ChatMessage> messages = default, string model = default, decimal? temperature = default, bool stream = false, int? maxTokens = default, int? maxCompletionTokens = default, List<string> stop = default, List<Dictionary<string, Object>> tools = default, Object toolChoice = default, string module = default, string user = default, bool newConversation = false, string outputSchema = default, ResponseFormat responseFormat = default)
         {
             // to ensure "messages" is required (not null)
             if (messages == null)
@@ -65,6 +69,10 @@ namespace HiroAi.Model
             this.Temperature = temperature;
             this.Stream = stream;
             this.MaxTokens = maxTokens;
+            this.MaxCompletionTokens = maxCompletionTokens;
+            this.Stop = stop;
+            this.Tools = tools;
+            this.ToolChoice = toolChoice;
             this.Module = module;
             this.User = user;
             this.NewConversation = newConversation;
@@ -102,6 +110,30 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "max_tokens", EmitDefaultValue = true)]
         public int? MaxTokens { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MaxCompletionTokens
+        /// </summary>
+        [DataMember(Name = "max_completion_tokens", EmitDefaultValue = true)]
+        public int? MaxCompletionTokens { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Stop
+        /// </summary>
+        [DataMember(Name = "stop", EmitDefaultValue = true)]
+        public List<string> Stop { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Tools
+        /// </summary>
+        [DataMember(Name = "tools", EmitDefaultValue = true)]
+        public List<Dictionary<string, Object>> Tools { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ToolChoice
+        /// </summary>
+        [DataMember(Name = "tool_choice", EmitDefaultValue = true)]
+        public Object ToolChoice { get; set; }
 
         /// <summary>
         /// Hiro extension: capability to run.
@@ -157,6 +189,10 @@ namespace HiroAi.Model
             sb.Append("  Temperature: ").Append(Temperature).Append("\n");
             sb.Append("  Stream: ").Append(Stream).Append("\n");
             sb.Append("  MaxTokens: ").Append(MaxTokens).Append("\n");
+            sb.Append("  MaxCompletionTokens: ").Append(MaxCompletionTokens).Append("\n");
+            sb.Append("  Stop: ").Append(Stop).Append("\n");
+            sb.Append("  Tools: ").Append(Tools).Append("\n");
+            sb.Append("  ToolChoice: ").Append(ToolChoice).Append("\n");
             sb.Append("  Module: ").Append(Module).Append("\n");
             sb.Append("  User: ").Append(User).Append("\n");
             sb.Append("  NewConversation: ").Append(NewConversation).Append("\n");
@@ -205,6 +241,18 @@ namespace HiroAi.Model
             if (this.MaxTokens < (int?)1)
             {
                 yield return new ValidationResult("Invalid value for MaxTokens, must be a value greater than or equal to 1.", new [] { "MaxTokens" });
+            }
+
+            // MaxCompletionTokens (int?) maximum
+            if (this.MaxCompletionTokens > (int?)32000)
+            {
+                yield return new ValidationResult("Invalid value for MaxCompletionTokens, must be a value less than or equal to 32000.", new [] { "MaxCompletionTokens" });
+            }
+
+            // MaxCompletionTokens (int?) minimum
+            if (this.MaxCompletionTokens < (int?)1)
+            {
+                yield return new ValidationResult("Invalid value for MaxCompletionTokens, must be a value greater than or equal to 1.", new [] { "MaxCompletionTokens" });
             }
 
             // User (string) maxLength

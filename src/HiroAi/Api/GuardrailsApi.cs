@@ -28,6 +28,131 @@ namespace HiroAi.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Check Text
+        /// </summary>
+        /// <remarks>
+        /// Run guardrail policies on text for an external app, metered as one tool call.  An agent-bound key is refused by the permission guard: this is a workspace surface.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailCheckRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailCheckResponse</returns>
+        GuardrailCheckResponse CheckTextV1GuardrailsCheckPost(GuardrailCheckRequest guardrailCheckRequest, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Check Text
+        /// </summary>
+        /// <remarks>
+        /// Run guardrail policies on text for an external app, metered as one tool call.  An agent-bound key is refused by the permission guard: this is a workspace surface.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailCheckRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailCheckResponse</returns>
+        ApiResponse<GuardrailCheckResponse> CheckTextV1GuardrailsCheckPostWithHttpInfo(GuardrailCheckRequest guardrailCheckRequest, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Create Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Create a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailPolicyCreate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailPolicyOut</returns>
+        GuardrailPolicyOut CreateGuardrailPolicyV1GuardrailPoliciesPost(GuardrailPolicyCreate guardrailPolicyCreate, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Create Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Create a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailPolicyCreate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailPolicyOut</returns>
+        ApiResponse<GuardrailPolicyOut> CreateGuardrailPolicyV1GuardrailPoliciesPostWithHttpInfo(GuardrailPolicyCreate guardrailPolicyCreate, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Delete Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Delete a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns></returns>
+        void DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDelete(Guid policyId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Delete Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Delete a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        ApiResponse<Object> DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDeleteWithHttpInfo(Guid policyId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Duplicate Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Copy a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailPolicyOut</returns>
+        GuardrailPolicyOut DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePost(Guid policyId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Duplicate Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Copy a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailPolicyOut</returns>
+        ApiResponse<GuardrailPolicyOut> DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePostWithHttpInfo(Guid policyId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Get Guardrail Assignments
+        /// </summary>
+        /// <remarks>
+        /// Every policy that runs on this agent, with its overrides.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailAssignmentsOut</returns>
+        GuardrailAssignmentsOut GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGet(Guid agentId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Get Guardrail Assignments
+        /// </summary>
+        /// <remarks>
+        /// Every policy that runs on this agent, with its overrides.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailAssignmentsOut</returns>
+        ApiResponse<GuardrailAssignmentsOut> GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Get Guardrail Panel
         /// </summary>
         /// <remarks>
@@ -52,6 +177,31 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of GuardrailPanelOut</returns>
         ApiResponse<GuardrailPanelOut> GetGuardrailPanelV1AgentsAgentIdGuardrailsGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Get Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// One policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailPolicyOut</returns>
+        GuardrailPolicyOut GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGet(Guid policyId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Get Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// One policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailPolicyOut</returns>
+        ApiResponse<GuardrailPolicyOut> GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGetWithHttpInfo(Guid policyId, string authorization = default, string xApiKey = default);
         /// <summary>
         /// List Guardrail Events
         /// </summary>
@@ -79,6 +229,83 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of GuardrailEventsOut</returns>
         ApiResponse<GuardrailEventsOut> ListGuardrailEventsV1AgentsAgentIdGuardrailsEventsGetWithHttpInfo(Guid agentId, int? limit = default, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// List Guardrail Policies
+        /// </summary>
+        /// <remarks>
+        /// The workspace&#39;s named policies; each agent&#39;s defaults appear on that agent.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailPoliciesOut</returns>
+        GuardrailPoliciesOut ListGuardrailPoliciesV1GuardrailPoliciesGet(string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// List Guardrail Policies
+        /// </summary>
+        /// <remarks>
+        /// The workspace&#39;s named policies; each agent&#39;s defaults appear on that agent.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailPoliciesOut</returns>
+        ApiResponse<GuardrailPoliciesOut> ListGuardrailPoliciesV1GuardrailPoliciesGetWithHttpInfo(string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Put Guardrail Assignments
+        /// </summary>
+        /// <remarks>
+        /// Replace this agent&#39;s assignments and overrides.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="guardrailAssignmentsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailAssignmentsOut</returns>
+        GuardrailAssignmentsOut PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPut(Guid agentId, GuardrailAssignmentsIn guardrailAssignmentsIn, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Put Guardrail Assignments
+        /// </summary>
+        /// <remarks>
+        /// Replace this agent&#39;s assignments and overrides.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="guardrailAssignmentsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailAssignmentsOut</returns>
+        ApiResponse<GuardrailAssignmentsOut> PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPutWithHttpInfo(Guid agentId, GuardrailAssignmentsIn guardrailAssignmentsIn, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Update Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Change a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="guardrailPolicyUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailPolicyOut</returns>
+        GuardrailPolicyOut UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatch(Guid policyId, GuardrailPolicyUpdate guardrailPolicyUpdate, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Update Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Change a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="guardrailPolicyUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailPolicyOut</returns>
+        ApiResponse<GuardrailPolicyOut> UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatchWithHttpInfo(Guid policyId, GuardrailPolicyUpdate guardrailPolicyUpdate, string authorization = default, string xApiKey = default);
         #endregion Synchronous Operations
     }
 
@@ -88,6 +315,141 @@ namespace HiroAi.Api
     public interface IGuardrailsApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Check Text
+        /// </summary>
+        /// <remarks>
+        /// Run guardrail policies on text for an external app, metered as one tool call.  An agent-bound key is refused by the permission guard: this is a workspace surface.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailCheckRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailCheckResponse</returns>
+        System.Threading.Tasks.Task<GuardrailCheckResponse> CheckTextV1GuardrailsCheckPostAsync(GuardrailCheckRequest guardrailCheckRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Check Text
+        /// </summary>
+        /// <remarks>
+        /// Run guardrail policies on text for an external app, metered as one tool call.  An agent-bound key is refused by the permission guard: this is a workspace surface.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailCheckRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailCheckResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GuardrailCheckResponse>> CheckTextV1GuardrailsCheckPostWithHttpInfoAsync(GuardrailCheckRequest guardrailCheckRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Create Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Create a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailPolicyCreate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailPolicyOut</returns>
+        System.Threading.Tasks.Task<GuardrailPolicyOut> CreateGuardrailPolicyV1GuardrailPoliciesPostAsync(GuardrailPolicyCreate guardrailPolicyCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Create a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailPolicyCreate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailPolicyOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GuardrailPolicyOut>> CreateGuardrailPolicyV1GuardrailPoliciesPostWithHttpInfoAsync(GuardrailPolicyCreate guardrailPolicyCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Delete Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Delete a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        System.Threading.Tasks.Task DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDeleteAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Delete a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDeleteWithHttpInfoAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Duplicate Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Copy a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailPolicyOut</returns>
+        System.Threading.Tasks.Task<GuardrailPolicyOut> DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePostAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Duplicate Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Copy a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailPolicyOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GuardrailPolicyOut>> DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePostWithHttpInfoAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get Guardrail Assignments
+        /// </summary>
+        /// <remarks>
+        /// Every policy that runs on this agent, with its overrides.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailAssignmentsOut</returns>
+        System.Threading.Tasks.Task<GuardrailAssignmentsOut> GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Guardrail Assignments
+        /// </summary>
+        /// <remarks>
+        /// Every policy that runs on this agent, with its overrides.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailAssignmentsOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GuardrailAssignmentsOut>> GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Guardrail Panel
         /// </summary>
@@ -115,6 +477,33 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (GuardrailPanelOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<GuardrailPanelOut>> GetGuardrailPanelV1AgentsAgentIdGuardrailsGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// One policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailPolicyOut</returns>
+        System.Threading.Tasks.Task<GuardrailPolicyOut> GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGetAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// One policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailPolicyOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GuardrailPolicyOut>> GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGetWithHttpInfoAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Guardrail Events
         /// </summary>
@@ -144,6 +533,89 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (GuardrailEventsOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<GuardrailEventsOut>> ListGuardrailEventsV1AgentsAgentIdGuardrailsEventsGetWithHttpInfoAsync(Guid agentId, int? limit = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List Guardrail Policies
+        /// </summary>
+        /// <remarks>
+        /// The workspace&#39;s named policies; each agent&#39;s defaults appear on that agent.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailPoliciesOut</returns>
+        System.Threading.Tasks.Task<GuardrailPoliciesOut> ListGuardrailPoliciesV1GuardrailPoliciesGetAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List Guardrail Policies
+        /// </summary>
+        /// <remarks>
+        /// The workspace&#39;s named policies; each agent&#39;s defaults appear on that agent.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailPoliciesOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GuardrailPoliciesOut>> ListGuardrailPoliciesV1GuardrailPoliciesGetWithHttpInfoAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Put Guardrail Assignments
+        /// </summary>
+        /// <remarks>
+        /// Replace this agent&#39;s assignments and overrides.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="guardrailAssignmentsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailAssignmentsOut</returns>
+        System.Threading.Tasks.Task<GuardrailAssignmentsOut> PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPutAsync(Guid agentId, GuardrailAssignmentsIn guardrailAssignmentsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Put Guardrail Assignments
+        /// </summary>
+        /// <remarks>
+        /// Replace this agent&#39;s assignments and overrides.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="guardrailAssignmentsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailAssignmentsOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GuardrailAssignmentsOut>> PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPutWithHttpInfoAsync(Guid agentId, GuardrailAssignmentsIn guardrailAssignmentsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Update Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Change a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="guardrailPolicyUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailPolicyOut</returns>
+        System.Threading.Tasks.Task<GuardrailPolicyOut> UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatchAsync(Guid policyId, GuardrailPolicyUpdate guardrailPolicyUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update Guardrail Policy
+        /// </summary>
+        /// <remarks>
+        /// Change a named policy.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="guardrailPolicyUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailPolicyOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GuardrailPolicyOut>> UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatchWithHttpInfoAsync(Guid policyId, GuardrailPolicyUpdate guardrailPolicyUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -358,6 +830,739 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Check Text Run guardrail policies on text for an external app, metered as one tool call.  An agent-bound key is refused by the permission guard: this is a workspace surface.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailCheckRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailCheckResponse</returns>
+        public GuardrailCheckResponse CheckTextV1GuardrailsCheckPost(GuardrailCheckRequest guardrailCheckRequest, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailCheckResponse> localVarResponse = CheckTextV1GuardrailsCheckPostWithHttpInfo(guardrailCheckRequest, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Check Text Run guardrail policies on text for an external app, metered as one tool call.  An agent-bound key is refused by the permission guard: this is a workspace surface.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailCheckRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailCheckResponse</returns>
+        public HiroAi.Client.ApiResponse<GuardrailCheckResponse> CheckTextV1GuardrailsCheckPostWithHttpInfo(GuardrailCheckRequest guardrailCheckRequest, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'guardrailCheckRequest' is set
+            if (guardrailCheckRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'guardrailCheckRequest' when calling GuardrailsApi->CheckTextV1GuardrailsCheckPost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = guardrailCheckRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<GuardrailCheckResponse>("/v1/guardrails/check", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CheckTextV1GuardrailsCheckPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Check Text Run guardrail policies on text for an external app, metered as one tool call.  An agent-bound key is refused by the permission guard: this is a workspace surface.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailCheckRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailCheckResponse</returns>
+        public async System.Threading.Tasks.Task<GuardrailCheckResponse> CheckTextV1GuardrailsCheckPostAsync(GuardrailCheckRequest guardrailCheckRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailCheckResponse> localVarResponse = await CheckTextV1GuardrailsCheckPostWithHttpInfoAsync(guardrailCheckRequest, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Check Text Run guardrail policies on text for an external app, metered as one tool call.  An agent-bound key is refused by the permission guard: this is a workspace surface.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailCheckRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailCheckResponse)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<GuardrailCheckResponse>> CheckTextV1GuardrailsCheckPostWithHttpInfoAsync(GuardrailCheckRequest guardrailCheckRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'guardrailCheckRequest' is set
+            if (guardrailCheckRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'guardrailCheckRequest' when calling GuardrailsApi->CheckTextV1GuardrailsCheckPost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = guardrailCheckRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<GuardrailCheckResponse>("/v1/guardrails/check", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CheckTextV1GuardrailsCheckPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create Guardrail Policy Create a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailPolicyCreate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailPolicyOut</returns>
+        public GuardrailPolicyOut CreateGuardrailPolicyV1GuardrailPoliciesPost(GuardrailPolicyCreate guardrailPolicyCreate, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailPolicyOut> localVarResponse = CreateGuardrailPolicyV1GuardrailPoliciesPostWithHttpInfo(guardrailPolicyCreate, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create Guardrail Policy Create a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailPolicyCreate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailPolicyOut</returns>
+        public HiroAi.Client.ApiResponse<GuardrailPolicyOut> CreateGuardrailPolicyV1GuardrailPoliciesPostWithHttpInfo(GuardrailPolicyCreate guardrailPolicyCreate, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'guardrailPolicyCreate' is set
+            if (guardrailPolicyCreate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'guardrailPolicyCreate' when calling GuardrailsApi->CreateGuardrailPolicyV1GuardrailPoliciesPost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = guardrailPolicyCreate;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<GuardrailPolicyOut>("/v1/guardrail-policies", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateGuardrailPolicyV1GuardrailPoliciesPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create Guardrail Policy Create a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailPolicyCreate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailPolicyOut</returns>
+        public async System.Threading.Tasks.Task<GuardrailPolicyOut> CreateGuardrailPolicyV1GuardrailPoliciesPostAsync(GuardrailPolicyCreate guardrailPolicyCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailPolicyOut> localVarResponse = await CreateGuardrailPolicyV1GuardrailPoliciesPostWithHttpInfoAsync(guardrailPolicyCreate, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create Guardrail Policy Create a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="guardrailPolicyCreate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailPolicyOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<GuardrailPolicyOut>> CreateGuardrailPolicyV1GuardrailPoliciesPostWithHttpInfoAsync(GuardrailPolicyCreate guardrailPolicyCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'guardrailPolicyCreate' is set
+            if (guardrailPolicyCreate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'guardrailPolicyCreate' when calling GuardrailsApi->CreateGuardrailPolicyV1GuardrailPoliciesPost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = guardrailPolicyCreate;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<GuardrailPolicyOut>("/v1/guardrail-policies", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateGuardrailPolicyV1GuardrailPoliciesPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete Guardrail Policy Delete a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns></returns>
+        public void DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDelete(Guid policyId, string authorization = default, string xApiKey = default)
+        {
+            DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDeleteWithHttpInfo(policyId, authorization, xApiKey);
+        }
+
+        /// <summary>
+        /// Delete Guardrail Policy Delete a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        public HiroAi.Client.ApiResponse<Object> DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDeleteWithHttpInfo(Guid policyId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("policy_id", HiroAi.Client.ClientUtils.ParameterToString(policyId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<Object>("/v1/guardrail-policies/{policy_id}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete Guardrail Policy Delete a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        public async System.Threading.Tasks.Task DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDeleteAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            await DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDeleteWithHttpInfoAsync(policyId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Delete Guardrail Policy Delete a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<Object>> DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDeleteWithHttpInfoAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("policy_id", HiroAi.Client.ClientUtils.ParameterToString(policyId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<Object>("/v1/guardrail-policies/{policy_id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteGuardrailPolicyV1GuardrailPoliciesPolicyIdDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Duplicate Guardrail Policy Copy a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailPolicyOut</returns>
+        public GuardrailPolicyOut DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePost(Guid policyId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailPolicyOut> localVarResponse = DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePostWithHttpInfo(policyId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Duplicate Guardrail Policy Copy a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailPolicyOut</returns>
+        public HiroAi.Client.ApiResponse<GuardrailPolicyOut> DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePostWithHttpInfo(Guid policyId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("policy_id", HiroAi.Client.ClientUtils.ParameterToString(policyId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<GuardrailPolicyOut>("/v1/guardrail-policies/{policy_id}/duplicate", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Duplicate Guardrail Policy Copy a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailPolicyOut</returns>
+        public async System.Threading.Tasks.Task<GuardrailPolicyOut> DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePostAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailPolicyOut> localVarResponse = await DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePostWithHttpInfoAsync(policyId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Duplicate Guardrail Policy Copy a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailPolicyOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<GuardrailPolicyOut>> DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePostWithHttpInfoAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("policy_id", HiroAi.Client.ClientUtils.ParameterToString(policyId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<GuardrailPolicyOut>("/v1/guardrail-policies/{policy_id}/duplicate", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DuplicateGuardrailPolicyV1GuardrailPoliciesPolicyIdDuplicatePost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Guardrail Assignments Every policy that runs on this agent, with its overrides.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailAssignmentsOut</returns>
+        public GuardrailAssignmentsOut GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGet(Guid agentId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailAssignmentsOut> localVarResponse = GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGetWithHttpInfo(agentId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Guardrail Assignments Every policy that runs on this agent, with its overrides.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailAssignmentsOut</returns>
+        public HiroAi.Client.ApiResponse<GuardrailAssignmentsOut> GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<GuardrailAssignmentsOut>("/v1/agents/{agent_id}/guardrail-assignments", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Guardrail Assignments Every policy that runs on this agent, with its overrides.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailAssignmentsOut</returns>
+        public async System.Threading.Tasks.Task<GuardrailAssignmentsOut> GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailAssignmentsOut> localVarResponse = await GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGetWithHttpInfoAsync(agentId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Guardrail Assignments Every policy that runs on this agent, with its overrides.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailAssignmentsOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<GuardrailAssignmentsOut>> GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<GuardrailAssignmentsOut>("/v1/agents/{agent_id}/guardrail-assignments", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Get Guardrail Panel The check catalog (registry defaults) plus this agent&#39;s raw guardrail config.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -494,6 +1699,149 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetGuardrailPanelV1AgentsAgentIdGuardrailsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Guardrail Policy One policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailPolicyOut</returns>
+        public GuardrailPolicyOut GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGet(Guid policyId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailPolicyOut> localVarResponse = GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGetWithHttpInfo(policyId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Guardrail Policy One policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailPolicyOut</returns>
+        public HiroAi.Client.ApiResponse<GuardrailPolicyOut> GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGetWithHttpInfo(Guid policyId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("policy_id", HiroAi.Client.ClientUtils.ParameterToString(policyId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<GuardrailPolicyOut>("/v1/guardrail-policies/{policy_id}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Guardrail Policy One policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailPolicyOut</returns>
+        public async System.Threading.Tasks.Task<GuardrailPolicyOut> GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGetAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailPolicyOut> localVarResponse = await GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGetWithHttpInfoAsync(policyId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Guardrail Policy One policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailPolicyOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<GuardrailPolicyOut>> GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGetWithHttpInfoAsync(Guid policyId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("policy_id", HiroAi.Client.ClientUtils.ParameterToString(policyId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<GuardrailPolicyOut>("/v1/guardrail-policies/{policy_id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetGuardrailPolicyV1GuardrailPoliciesPolicyIdGet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -649,6 +1997,461 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ListGuardrailEventsV1AgentsAgentIdGuardrailsEventsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Guardrail Policies The workspace&#39;s named policies; each agent&#39;s defaults appear on that agent.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailPoliciesOut</returns>
+        public GuardrailPoliciesOut ListGuardrailPoliciesV1GuardrailPoliciesGet(string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailPoliciesOut> localVarResponse = ListGuardrailPoliciesV1GuardrailPoliciesGetWithHttpInfo(authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Guardrail Policies The workspace&#39;s named policies; each agent&#39;s defaults appear on that agent.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailPoliciesOut</returns>
+        public HiroAi.Client.ApiResponse<GuardrailPoliciesOut> ListGuardrailPoliciesV1GuardrailPoliciesGetWithHttpInfo(string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<GuardrailPoliciesOut>("/v1/guardrail-policies", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListGuardrailPoliciesV1GuardrailPoliciesGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Guardrail Policies The workspace&#39;s named policies; each agent&#39;s defaults appear on that agent.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailPoliciesOut</returns>
+        public async System.Threading.Tasks.Task<GuardrailPoliciesOut> ListGuardrailPoliciesV1GuardrailPoliciesGetAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailPoliciesOut> localVarResponse = await ListGuardrailPoliciesV1GuardrailPoliciesGetWithHttpInfoAsync(authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Guardrail Policies The workspace&#39;s named policies; each agent&#39;s defaults appear on that agent.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailPoliciesOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<GuardrailPoliciesOut>> ListGuardrailPoliciesV1GuardrailPoliciesGetWithHttpInfoAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<GuardrailPoliciesOut>("/v1/guardrail-policies", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListGuardrailPoliciesV1GuardrailPoliciesGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Put Guardrail Assignments Replace this agent&#39;s assignments and overrides.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="guardrailAssignmentsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailAssignmentsOut</returns>
+        public GuardrailAssignmentsOut PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPut(Guid agentId, GuardrailAssignmentsIn guardrailAssignmentsIn, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailAssignmentsOut> localVarResponse = PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPutWithHttpInfo(agentId, guardrailAssignmentsIn, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Put Guardrail Assignments Replace this agent&#39;s assignments and overrides.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="guardrailAssignmentsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailAssignmentsOut</returns>
+        public HiroAi.Client.ApiResponse<GuardrailAssignmentsOut> PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPutWithHttpInfo(Guid agentId, GuardrailAssignmentsIn guardrailAssignmentsIn, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'guardrailAssignmentsIn' is set
+            if (guardrailAssignmentsIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'guardrailAssignmentsIn' when calling GuardrailsApi->PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPut");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = guardrailAssignmentsIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<GuardrailAssignmentsOut>("/v1/agents/{agent_id}/guardrail-assignments", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Put Guardrail Assignments Replace this agent&#39;s assignments and overrides.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="guardrailAssignmentsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailAssignmentsOut</returns>
+        public async System.Threading.Tasks.Task<GuardrailAssignmentsOut> PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPutAsync(Guid agentId, GuardrailAssignmentsIn guardrailAssignmentsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailAssignmentsOut> localVarResponse = await PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPutWithHttpInfoAsync(agentId, guardrailAssignmentsIn, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Put Guardrail Assignments Replace this agent&#39;s assignments and overrides.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="guardrailAssignmentsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailAssignmentsOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<GuardrailAssignmentsOut>> PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPutWithHttpInfoAsync(Guid agentId, GuardrailAssignmentsIn guardrailAssignmentsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'guardrailAssignmentsIn' is set
+            if (guardrailAssignmentsIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'guardrailAssignmentsIn' when calling GuardrailsApi->PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPut");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = guardrailAssignmentsIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<GuardrailAssignmentsOut>("/v1/agents/{agent_id}/guardrail-assignments", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PutGuardrailAssignmentsV1AgentsAgentIdGuardrailAssignmentsPut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update Guardrail Policy Change a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="guardrailPolicyUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>GuardrailPolicyOut</returns>
+        public GuardrailPolicyOut UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatch(Guid policyId, GuardrailPolicyUpdate guardrailPolicyUpdate, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailPolicyOut> localVarResponse = UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatchWithHttpInfo(policyId, guardrailPolicyUpdate, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update Guardrail Policy Change a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="guardrailPolicyUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of GuardrailPolicyOut</returns>
+        public HiroAi.Client.ApiResponse<GuardrailPolicyOut> UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatchWithHttpInfo(Guid policyId, GuardrailPolicyUpdate guardrailPolicyUpdate, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'guardrailPolicyUpdate' is set
+            if (guardrailPolicyUpdate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'guardrailPolicyUpdate' when calling GuardrailsApi->UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatch");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("policy_id", HiroAi.Client.ClientUtils.ParameterToString(policyId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = guardrailPolicyUpdate;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Patch<GuardrailPolicyOut>("/v1/guardrail-policies/{policy_id}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatch", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update Guardrail Policy Change a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="guardrailPolicyUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GuardrailPolicyOut</returns>
+        public async System.Threading.Tasks.Task<GuardrailPolicyOut> UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatchAsync(Guid policyId, GuardrailPolicyUpdate guardrailPolicyUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<GuardrailPolicyOut> localVarResponse = await UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatchWithHttpInfoAsync(policyId, guardrailPolicyUpdate, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update Guardrail Policy Change a named policy.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="policyId"></param>
+        /// <param name="guardrailPolicyUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GuardrailPolicyOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<GuardrailPolicyOut>> UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatchWithHttpInfoAsync(Guid policyId, GuardrailPolicyUpdate guardrailPolicyUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'guardrailPolicyUpdate' is set
+            if (guardrailPolicyUpdate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'guardrailPolicyUpdate' when calling GuardrailsApi->UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatch");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("policy_id", HiroAi.Client.ClientUtils.ParameterToString(policyId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = guardrailPolicyUpdate;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PatchAsync<GuardrailPolicyOut>("/v1/guardrail-policies/{policy_id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateGuardrailPolicyV1GuardrailPoliciesPolicyIdPatch", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

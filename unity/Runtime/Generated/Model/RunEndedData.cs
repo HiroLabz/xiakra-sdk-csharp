@@ -37,10 +37,14 @@ namespace HiroAi.Model
         /// </summary>
         /// <param name="outcome">outcome.</param>
         /// <param name="reason">reason.</param>
-        public RunEndedData(string outcome = default, string reason = default)
+        /// <param name="citationCount">citationCount.</param>
+        /// <param name="citations">citations.</param>
+        public RunEndedData(string outcome = default, string reason = default, int? citationCount = default, List<RunEndedCitation> citations = default)
         {
             this.Outcome = outcome;
             this.Reason = reason;
+            this.CitationCount = citationCount;
+            this.Citations = citations;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -55,6 +59,18 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "reason", EmitDefaultValue = true)]
         public string Reason { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CitationCount
+        /// </summary>
+        [DataMember(Name = "citation_count", EmitDefaultValue = true)]
+        public int? CitationCount { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Citations
+        /// </summary>
+        [DataMember(Name = "citations", EmitDefaultValue = true)]
+        public List<RunEndedCitation> Citations { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -72,6 +88,8 @@ namespace HiroAi.Model
             sb.Append("class RunEndedData {\n");
             sb.Append("  Outcome: ").Append(Outcome).Append("\n");
             sb.Append("  Reason: ").Append(Reason).Append("\n");
+            sb.Append("  CitationCount: ").Append(CitationCount).Append("\n");
+            sb.Append("  Citations: ").Append(Citations).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

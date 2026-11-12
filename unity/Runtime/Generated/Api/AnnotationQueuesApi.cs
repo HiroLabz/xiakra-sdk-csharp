@@ -31,7 +31,7 @@ namespace HiroAi.Api
         /// Add Items
         /// </summary>
         /// <remarks>
-        /// Add runs to the queue. Runs already queued are skipped, so re-adding is safe.
+        /// Add runs to the queue. Runs already queued are skipped, so re-adding is safe.  &#x60;&#x60;source&#x60;&#x60; is &#x60;&#x60;manual&#x60;&#x60; or &#x60;&#x60;logs&#x60;&#x60; for a console caller; a machine key&#39;s items read &#x60;&#x60;api&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -46,7 +46,7 @@ namespace HiroAi.Api
         /// Add Items
         /// </summary>
         /// <remarks>
-        /// Add runs to the queue. Runs already queued are skipped, so re-adding is safe.
+        /// Add runs to the queue. Runs already queued are skipped, so re-adding is safe.  &#x60;&#x60;source&#x60;&#x60; is &#x60;&#x60;manual&#x60;&#x60; or &#x60;&#x60;logs&#x60;&#x60; for a console caller; a machine key&#39;s items read &#x60;&#x60;api&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -87,7 +87,7 @@ namespace HiroAi.Api
         /// Create Queue
         /// </summary>
         /// <remarks>
-        /// Create a review queue. Feedback tags must already exist on the agent.
+        /// Create a review queue. Its score types and reviewers must already exist.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -101,7 +101,7 @@ namespace HiroAi.Api
         /// Create Queue
         /// </summary>
         /// <remarks>
-        /// Create a review queue. Feedback tags must already exist on the agent.
+        /// Create a review queue. Its score types and reviewers must already exist.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -111,10 +111,37 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of AnnotationQueueOut</returns>
         ApiResponse<AnnotationQueueOut> CreateQueueV1AgentsAgentIdAnnotationQueuesPostWithHttpInfo(Guid agentId, AnnotationQueueCreate annotationQueueCreate, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Create Share Link
+        /// </summary>
+        /// <remarks>
+        /// Mint the queue&#39;s share link. Anyone who opens it joins with the Reviewer role.  Minting again retires the previous link.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>HiroAiSchemasAnnotationQueueShareLinkOut</returns>
+        HiroAiSchemasAnnotationQueueShareLinkOut CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPost(Guid agentId, Guid queueId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Create Share Link
+        /// </summary>
+        /// <remarks>
+        /// Mint the queue&#39;s share link. Anyone who opens it joins with the Reviewer role.  Minting again retires the previous link.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of HiroAiSchemasAnnotationQueueShareLinkOut</returns>
+        ApiResponse<HiroAiSchemasAnnotationQueueShareLinkOut> CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPostWithHttpInfo(Guid agentId, Guid queueId, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Delete Queue
         /// </summary>
         /// <remarks>
-        /// Delete a queue and its items. Collected labels survive as feedback events.
+        /// Delete a queue and its items. Collected labels survive as feedback events.  Members its share link let in leave the workspace with it, unless another queue lists them.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -128,7 +155,7 @@ namespace HiroAi.Api
         /// Delete Queue
         /// </summary>
         /// <remarks>
-        /// Delete a queue and its items. Collected labels survive as feedback events.
+        /// Delete a queue and its items. Collected labels survive as feedback events.  Members its share link let in leave the workspace with it, unless another queue lists them.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -137,6 +164,99 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> DeleteQueueV1AgentsAgentIdAnnotationQueuesQueueIdDeleteWithHttpInfo(Guid agentId, Guid queueId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Edit Assignment
+        /// </summary>
+        /// <remarks>
+        /// Change a processed item&#39;s scores or comment. Its reviewer, or a manager, may.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="assignmentId"></param>
+        /// <param name="assignmentEdit"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ReviewAssignmentOut</returns>
+        ReviewAssignmentOut EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatch(Guid agentId, Guid queueId, Guid itemId, Guid assignmentId, AssignmentEdit assignmentEdit, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Edit Assignment
+        /// </summary>
+        /// <remarks>
+        /// Change a processed item&#39;s scores or comment. Its reviewer, or a manager, may.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="assignmentId"></param>
+        /// <param name="assignmentEdit"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ReviewAssignmentOut</returns>
+        ApiResponse<ReviewAssignmentOut> EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatchWithHttpInfo(Guid agentId, Guid queueId, Guid itemId, Guid assignmentId, AssignmentEdit assignmentEdit, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Export Items
+        /// </summary>
+        /// <remarks>
+        /// Download the queue&#39;s items and their reviews as CSV (one row per review) or JSON.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="format"> (optional)</param>
+        /// <param name="reviewedOnly"> (optional, default to false)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>Object</returns>
+        Object ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGet(Guid agentId, Guid queueId, HiroAiDomainAnnotationExportFormat? format = default, bool? reviewedOnly = default, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Export Items
+        /// </summary>
+        /// <remarks>
+        /// Download the queue&#39;s items and their reviews as CSV (one row per review) or JSON.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="format"> (optional)</param>
+        /// <param name="reviewedOnly"> (optional, default to false)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        ApiResponse<Object> ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGetWithHttpInfo(Guid agentId, Guid queueId, HiroAiDomainAnnotationExportFormat? format = default, bool? reviewedOnly = default, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Get Item
+        /// </summary>
+        /// <remarks>
+        /// One item as the review screen shows it, without claiming it, and the caller&#39;s review.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>AnnotationClaimOut</returns>
+        AnnotationClaimOut GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGet(Guid agentId, Guid queueId, Guid itemId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Get Item
+        /// </summary>
+        /// <remarks>
+        /// One item as the review screen shows it, without claiming it, and the caller&#39;s review.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of AnnotationClaimOut</returns>
+        ApiResponse<AnnotationClaimOut> GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGetWithHttpInfo(Guid agentId, Guid queueId, Guid itemId, string authorization = default, string xApiKey = default);
         /// <summary>
         /// Get Queue
         /// </summary>
@@ -196,10 +316,47 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of List&lt;AnnotationAssignmentOut&gt;</returns>
         ApiResponse<List<AnnotationAssignmentOut>> ListAssignmentsV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsGetWithHttpInfo(Guid agentId, Guid queueId, Guid itemId, int? limit = default, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// List Items
+        /// </summary>
+        /// <remarks>
+        /// The queue&#39;s items, newest first: source, status, reviewers, scores and comments.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="reviewerId"> (optional)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ReviewItemPage</returns>
+        ReviewItemPage ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGet(Guid agentId, Guid queueId, ReviewItemStatus? status = default, ReviewItemSource? source = default, Guid? reviewerId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// List Items
+        /// </summary>
+        /// <remarks>
+        /// The queue&#39;s items, newest first: source, status, reviewers, scores and comments.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="reviewerId"> (optional)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ReviewItemPage</returns>
+        ApiResponse<ReviewItemPage> ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGetWithHttpInfo(Guid agentId, Guid queueId, ReviewItemStatus? status = default, ReviewItemSource? source = default, Guid? reviewerId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// List Queues
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s review queues, newest first.
+        /// This agent&#39;s review queues, newest first, with item counts by status.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -212,7 +369,7 @@ namespace HiroAi.Api
         /// List Queues
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s review queues, newest first.
+        /// This agent&#39;s review queues, newest first, with item counts by status.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -220,6 +377,54 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of List&lt;AnnotationQueueOut&gt;</returns>
         ApiResponse<List<AnnotationQueueOut>> ListQueuesV1AgentsAgentIdAnnotationQueuesGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// List Workspace Queues
+        /// </summary>
+        /// <remarks>
+        /// Every review queue of the workspace, newest first, with its agent&#39;s name.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>List&lt;AnnotationQueueOut&gt;</returns>
+        List<AnnotationQueueOut> ListWorkspaceQueuesV1AnnotationQueuesGet(string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// List Workspace Queues
+        /// </summary>
+        /// <remarks>
+        /// Every review queue of the workspace, newest first, with its agent&#39;s name.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of List&lt;AnnotationQueueOut&gt;</returns>
+        ApiResponse<List<AnnotationQueueOut>> ListWorkspaceQueuesV1AnnotationQueuesGetWithHttpInfo(string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Open Review Link
+        /// </summary>
+        /// <remarks>
+        /// Join the queue behind a share link; 404 once the link is replaced, expired or deleted.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="token"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ReviewJoinOut</returns>
+        ReviewJoinOut OpenReviewLinkV1ReviewTokenGet(string token, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Open Review Link
+        /// </summary>
+        /// <remarks>
+        /// Join the queue behind a share link; 404 once the link is replaced, expired or deleted.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="token"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ReviewJoinOut</returns>
+        ApiResponse<ReviewJoinOut> OpenReviewLinkV1ReviewTokenGetWithHttpInfo(string token, string authorization = default, string xApiKey = default);
         /// <summary>
         /// Queue Progress
         /// </summary>
@@ -277,10 +482,39 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> ReleaseClaimedItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdReleasePostWithHttpInfo(Guid agentId, Guid queueId, Guid itemId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Remove Items
+        /// </summary>
+        /// <remarks>
+        /// Remove items from the queue. Scores already given stay on their runs.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemsRemove"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ItemsRemoved</returns>
+        ItemsRemoved RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDelete(Guid agentId, Guid queueId, ItemsRemove itemsRemove, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Remove Items
+        /// </summary>
+        /// <remarks>
+        /// Remove items from the queue. Scores already given stay on their runs.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemsRemove"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ItemsRemoved</returns>
+        ApiResponse<ItemsRemoved> RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDeleteWithHttpInfo(Guid agentId, Guid queueId, ItemsRemove itemsRemove, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Submit Review
         /// </summary>
         /// <remarks>
-        /// Record this reviewer&#39;s labels and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion.
+        /// Record this reviewer&#39;s typed scores and comment, and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion. &#x60;&#x60;skip&#x60;&#x60; hands the item back instead and answers &#x60;&#x60;null&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -296,7 +530,7 @@ namespace HiroAi.Api
         /// Submit Review
         /// </summary>
         /// <remarks>
-        /// Record this reviewer&#39;s labels and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion.
+        /// Record this reviewer&#39;s typed scores and comment, and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion. &#x60;&#x60;skip&#x60;&#x60; hands the item back instead and answers &#x60;&#x60;null&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -349,7 +583,7 @@ namespace HiroAi.Api
         /// Add Items
         /// </summary>
         /// <remarks>
-        /// Add runs to the queue. Runs already queued are skipped, so re-adding is safe.
+        /// Add runs to the queue. Runs already queued are skipped, so re-adding is safe.  &#x60;&#x60;source&#x60;&#x60; is &#x60;&#x60;manual&#x60;&#x60; or &#x60;&#x60;logs&#x60;&#x60; for a console caller; a machine key&#39;s items read &#x60;&#x60;api&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -365,7 +599,7 @@ namespace HiroAi.Api
         /// Add Items
         /// </summary>
         /// <remarks>
-        /// Add runs to the queue. Runs already queued are skipped, so re-adding is safe.
+        /// Add runs to the queue. Runs already queued are skipped, so re-adding is safe.  &#x60;&#x60;source&#x60;&#x60; is &#x60;&#x60;manual&#x60;&#x60; or &#x60;&#x60;logs&#x60;&#x60; for a console caller; a machine key&#39;s items read &#x60;&#x60;api&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -409,7 +643,7 @@ namespace HiroAi.Api
         /// Create Queue
         /// </summary>
         /// <remarks>
-        /// Create a review queue. Feedback tags must already exist on the agent.
+        /// Create a review queue. Its score types and reviewers must already exist.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -424,7 +658,7 @@ namespace HiroAi.Api
         /// Create Queue
         /// </summary>
         /// <remarks>
-        /// Create a review queue. Feedback tags must already exist on the agent.
+        /// Create a review queue. Its score types and reviewers must already exist.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -435,10 +669,39 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (AnnotationQueueOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<AnnotationQueueOut>> CreateQueueV1AgentsAgentIdAnnotationQueuesPostWithHttpInfoAsync(Guid agentId, AnnotationQueueCreate annotationQueueCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Create Share Link
+        /// </summary>
+        /// <remarks>
+        /// Mint the queue&#39;s share link. Anyone who opens it joins with the Reviewer role.  Minting again retires the previous link.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of HiroAiSchemasAnnotationQueueShareLinkOut</returns>
+        System.Threading.Tasks.Task<HiroAiSchemasAnnotationQueueShareLinkOut> CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPostAsync(Guid agentId, Guid queueId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create Share Link
+        /// </summary>
+        /// <remarks>
+        /// Mint the queue&#39;s share link. Anyone who opens it joins with the Reviewer role.  Minting again retires the previous link.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (HiroAiSchemasAnnotationQueueShareLinkOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<HiroAiSchemasAnnotationQueueShareLinkOut>> CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPostWithHttpInfoAsync(Guid agentId, Guid queueId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Delete Queue
         /// </summary>
         /// <remarks>
-        /// Delete a queue and its items. Collected labels survive as feedback events.
+        /// Delete a queue and its items. Collected labels survive as feedback events.  Members its share link let in leave the workspace with it, unless another queue lists them.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -453,7 +716,7 @@ namespace HiroAi.Api
         /// Delete Queue
         /// </summary>
         /// <remarks>
-        /// Delete a queue and its items. Collected labels survive as feedback events.
+        /// Delete a queue and its items. Collected labels survive as feedback events.  Members its share link let in leave the workspace with it, unless another queue lists them.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -463,6 +726,105 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteQueueV1AgentsAgentIdAnnotationQueuesQueueIdDeleteWithHttpInfoAsync(Guid agentId, Guid queueId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Edit Assignment
+        /// </summary>
+        /// <remarks>
+        /// Change a processed item&#39;s scores or comment. Its reviewer, or a manager, may.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="assignmentId"></param>
+        /// <param name="assignmentEdit"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReviewAssignmentOut</returns>
+        System.Threading.Tasks.Task<ReviewAssignmentOut> EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatchAsync(Guid agentId, Guid queueId, Guid itemId, Guid assignmentId, AssignmentEdit assignmentEdit, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Edit Assignment
+        /// </summary>
+        /// <remarks>
+        /// Change a processed item&#39;s scores or comment. Its reviewer, or a manager, may.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="assignmentId"></param>
+        /// <param name="assignmentEdit"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReviewAssignmentOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ReviewAssignmentOut>> EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatchWithHttpInfoAsync(Guid agentId, Guid queueId, Guid itemId, Guid assignmentId, AssignmentEdit assignmentEdit, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Export Items
+        /// </summary>
+        /// <remarks>
+        /// Download the queue&#39;s items and their reviews as CSV (one row per review) or JSON.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="format"> (optional)</param>
+        /// <param name="reviewedOnly"> (optional, default to false)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        System.Threading.Tasks.Task<Object> ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGetAsync(Guid agentId, Guid queueId, HiroAiDomainAnnotationExportFormat? format = default, bool? reviewedOnly = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Export Items
+        /// </summary>
+        /// <remarks>
+        /// Download the queue&#39;s items and their reviews as CSV (one row per review) or JSON.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="format"> (optional)</param>
+        /// <param name="reviewedOnly"> (optional, default to false)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGetWithHttpInfoAsync(Guid agentId, Guid queueId, HiroAiDomainAnnotationExportFormat? format = default, bool? reviewedOnly = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get Item
+        /// </summary>
+        /// <remarks>
+        /// One item as the review screen shows it, without claiming it, and the caller&#39;s review.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AnnotationClaimOut</returns>
+        System.Threading.Tasks.Task<AnnotationClaimOut> GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGetAsync(Guid agentId, Guid queueId, Guid itemId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Item
+        /// </summary>
+        /// <remarks>
+        /// One item as the review screen shows it, without claiming it, and the caller&#39;s review.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AnnotationClaimOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AnnotationClaimOut>> GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGetWithHttpInfoAsync(Guid agentId, Guid queueId, Guid itemId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Queue
         /// </summary>
@@ -526,10 +888,49 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (List&lt;AnnotationAssignmentOut&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<AnnotationAssignmentOut>>> ListAssignmentsV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsGetWithHttpInfoAsync(Guid agentId, Guid queueId, Guid itemId, int? limit = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// List Items
+        /// </summary>
+        /// <remarks>
+        /// The queue&#39;s items, newest first: source, status, reviewers, scores and comments.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="reviewerId"> (optional)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReviewItemPage</returns>
+        System.Threading.Tasks.Task<ReviewItemPage> ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGetAsync(Guid agentId, Guid queueId, ReviewItemStatus? status = default, ReviewItemSource? source = default, Guid? reviewerId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List Items
+        /// </summary>
+        /// <remarks>
+        /// The queue&#39;s items, newest first: source, status, reviewers, scores and comments.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="reviewerId"> (optional)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReviewItemPage)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ReviewItemPage>> ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGetWithHttpInfoAsync(Guid agentId, Guid queueId, ReviewItemStatus? status = default, ReviewItemSource? source = default, Guid? reviewerId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// List Queues
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s review queues, newest first.
+        /// This agent&#39;s review queues, newest first, with item counts by status.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -543,7 +944,7 @@ namespace HiroAi.Api
         /// List Queues
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s review queues, newest first.
+        /// This agent&#39;s review queues, newest first, with item counts by status.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -552,6 +953,58 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;AnnotationQueueOut&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<AnnotationQueueOut>>> ListQueuesV1AgentsAgentIdAnnotationQueuesGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List Workspace Queues
+        /// </summary>
+        /// <remarks>
+        /// Every review queue of the workspace, newest first, with its agent&#39;s name.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;AnnotationQueueOut&gt;</returns>
+        System.Threading.Tasks.Task<List<AnnotationQueueOut>> ListWorkspaceQueuesV1AnnotationQueuesGetAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List Workspace Queues
+        /// </summary>
+        /// <remarks>
+        /// Every review queue of the workspace, newest first, with its agent&#39;s name.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;AnnotationQueueOut&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<AnnotationQueueOut>>> ListWorkspaceQueuesV1AnnotationQueuesGetWithHttpInfoAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Open Review Link
+        /// </summary>
+        /// <remarks>
+        /// Join the queue behind a share link; 404 once the link is replaced, expired or deleted.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="token"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReviewJoinOut</returns>
+        System.Threading.Tasks.Task<ReviewJoinOut> OpenReviewLinkV1ReviewTokenGetAsync(string token, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open Review Link
+        /// </summary>
+        /// <remarks>
+        /// Join the queue behind a share link; 404 once the link is replaced, expired or deleted.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="token"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReviewJoinOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ReviewJoinOut>> OpenReviewLinkV1ReviewTokenGetWithHttpInfoAsync(string token, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Queue Progress
         /// </summary>
@@ -613,10 +1066,41 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> ReleaseClaimedItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdReleasePostWithHttpInfoAsync(Guid agentId, Guid queueId, Guid itemId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Remove Items
+        /// </summary>
+        /// <remarks>
+        /// Remove items from the queue. Scores already given stay on their runs.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemsRemove"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ItemsRemoved</returns>
+        System.Threading.Tasks.Task<ItemsRemoved> RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDeleteAsync(Guid agentId, Guid queueId, ItemsRemove itemsRemove, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Remove Items
+        /// </summary>
+        /// <remarks>
+        /// Remove items from the queue. Scores already given stay on their runs.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemsRemove"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ItemsRemoved)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ItemsRemoved>> RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDeleteWithHttpInfoAsync(Guid agentId, Guid queueId, ItemsRemove itemsRemove, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Submit Review
         /// </summary>
         /// <remarks>
-        /// Record this reviewer&#39;s labels and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion.
+        /// Record this reviewer&#39;s typed scores and comment, and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion. &#x60;&#x60;skip&#x60;&#x60; hands the item back instead and answers &#x60;&#x60;null&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -633,7 +1117,7 @@ namespace HiroAi.Api
         /// Submit Review
         /// </summary>
         /// <remarks>
-        /// Record this reviewer&#39;s labels and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion.
+        /// Record this reviewer&#39;s typed scores and comment, and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion. &#x60;&#x60;skip&#x60;&#x60; hands the item back instead and answers &#x60;&#x60;null&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -890,7 +1374,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Add Items Add runs to the queue. Runs already queued are skipped, so re-adding is safe.
+        /// Add Items Add runs to the queue. Runs already queued are skipped, so re-adding is safe.  &#x60;&#x60;source&#x60;&#x60; is &#x60;&#x60;manual&#x60;&#x60; or &#x60;&#x60;logs&#x60;&#x60; for a console caller; a machine key&#39;s items read &#x60;&#x60;api&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -906,7 +1390,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Add Items Add runs to the queue. Runs already queued are skipped, so re-adding is safe.
+        /// Add Items Add runs to the queue. Runs already queued are skipped, so re-adding is safe.  &#x60;&#x60;source&#x60;&#x60; is &#x60;&#x60;manual&#x60;&#x60; or &#x60;&#x60;logs&#x60;&#x60; for a console caller; a machine key&#39;s items read &#x60;&#x60;api&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -970,7 +1454,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Add Items Add runs to the queue. Runs already queued are skipped, so re-adding is safe.
+        /// Add Items Add runs to the queue. Runs already queued are skipped, so re-adding is safe.  &#x60;&#x60;source&#x60;&#x60; is &#x60;&#x60;manual&#x60;&#x60; or &#x60;&#x60;logs&#x60;&#x60; for a console caller; a machine key&#39;s items read &#x60;&#x60;api&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -987,7 +1471,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Add Items Add runs to the queue. Runs already queued are skipped, so re-adding is safe.
+        /// Add Items Add runs to the queue. Runs already queued are skipped, so re-adding is safe.  &#x60;&#x60;source&#x60;&#x60; is &#x60;&#x60;manual&#x60;&#x60; or &#x60;&#x60;logs&#x60;&#x60; for a console caller; a machine key&#39;s items read &#x60;&#x60;api&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1204,7 +1688,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Queue Create a review queue. Feedback tags must already exist on the agent.
+        /// Create Queue Create a review queue. Its score types and reviewers must already exist.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1219,7 +1703,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Queue Create a review queue. Feedback tags must already exist on the agent.
+        /// Create Queue Create a review queue. Its score types and reviewers must already exist.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1281,7 +1765,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Queue Create a review queue. Feedback tags must already exist on the agent.
+        /// Create Queue Create a review queue. Its score types and reviewers must already exist.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1297,7 +1781,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Queue Create a review queue. Feedback tags must already exist on the agent.
+        /// Create Queue Create a review queue. Its score types and reviewers must already exist.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1363,7 +1847,156 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Delete Queue Delete a queue and its items. Collected labels survive as feedback events.
+        /// Create Share Link Mint the queue&#39;s share link. Anyone who opens it joins with the Reviewer role.  Minting again retires the previous link.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>HiroAiSchemasAnnotationQueueShareLinkOut</returns>
+        public HiroAiSchemasAnnotationQueueShareLinkOut CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPost(Guid agentId, Guid queueId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<HiroAiSchemasAnnotationQueueShareLinkOut> localVarResponse = CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPostWithHttpInfo(agentId, queueId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create Share Link Mint the queue&#39;s share link. Anyone who opens it joins with the Reviewer role.  Minting again retires the previous link.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of HiroAiSchemasAnnotationQueueShareLinkOut</returns>
+        public HiroAi.Client.ApiResponse<HiroAiSchemasAnnotationQueueShareLinkOut> CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPostWithHttpInfo(Guid agentId, Guid queueId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<HiroAiSchemasAnnotationQueueShareLinkOut>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/share-link", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create Share Link Mint the queue&#39;s share link. Anyone who opens it joins with the Reviewer role.  Minting again retires the previous link.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of HiroAiSchemasAnnotationQueueShareLinkOut</returns>
+        public async System.Threading.Tasks.Task<HiroAiSchemasAnnotationQueueShareLinkOut> CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPostAsync(Guid agentId, Guid queueId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<HiroAiSchemasAnnotationQueueShareLinkOut> localVarResponse = await CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPostWithHttpInfoAsync(agentId, queueId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create Share Link Mint the queue&#39;s share link. Anyone who opens it joins with the Reviewer role.  Minting again retires the previous link.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (HiroAiSchemasAnnotationQueueShareLinkOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<HiroAiSchemasAnnotationQueueShareLinkOut>> CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPostWithHttpInfoAsync(Guid agentId, Guid queueId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<HiroAiSchemasAnnotationQueueShareLinkOut>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/share-link", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateShareLinkV1AgentsAgentIdAnnotationQueuesQueueIdShareLinkPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete Queue Delete a queue and its items. Collected labels survive as feedback events.  Members its share link let in leave the workspace with it, unless another queue lists them.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1377,7 +2010,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Delete Queue Delete a queue and its items. Collected labels survive as feedback events.
+        /// Delete Queue Delete a queue and its items. Collected labels survive as feedback events.  Members its share link let in leave the workspace with it, unless another queue lists them.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1434,7 +2067,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Delete Queue Delete a queue and its items. Collected labels survive as feedback events.
+        /// Delete Queue Delete a queue and its items. Collected labels survive as feedback events.  Members its share link let in leave the workspace with it, unless another queue lists them.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1449,7 +2082,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Delete Queue Delete a queue and its items. Collected labels survive as feedback events.
+        /// Delete Queue Delete a queue and its items. Collected labels survive as feedback events.  Members its share link let in leave the workspace with it, unless another queue lists them.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1503,6 +2136,511 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("DeleteQueueV1AgentsAgentIdAnnotationQueuesQueueIdDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Edit Assignment Change a processed item&#39;s scores or comment. Its reviewer, or a manager, may.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="assignmentId"></param>
+        /// <param name="assignmentEdit"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ReviewAssignmentOut</returns>
+        public ReviewAssignmentOut EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatch(Guid agentId, Guid queueId, Guid itemId, Guid assignmentId, AssignmentEdit assignmentEdit, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<ReviewAssignmentOut> localVarResponse = EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatchWithHttpInfo(agentId, queueId, itemId, assignmentId, assignmentEdit, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Edit Assignment Change a processed item&#39;s scores or comment. Its reviewer, or a manager, may.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="assignmentId"></param>
+        /// <param name="assignmentEdit"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ReviewAssignmentOut</returns>
+        public HiroAi.Client.ApiResponse<ReviewAssignmentOut> EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatchWithHttpInfo(Guid agentId, Guid queueId, Guid itemId, Guid assignmentId, AssignmentEdit assignmentEdit, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'assignmentEdit' is set
+            if (assignmentEdit == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'assignmentEdit' when calling AnnotationQueuesApi->EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatch");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("item_id", HiroAi.Client.ClientUtils.ParameterToString(itemId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("assignment_id", HiroAi.Client.ClientUtils.ParameterToString(assignmentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = assignmentEdit;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Patch<ReviewAssignmentOut>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/items/{item_id}/assignments/{assignment_id}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatch", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Edit Assignment Change a processed item&#39;s scores or comment. Its reviewer, or a manager, may.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="assignmentId"></param>
+        /// <param name="assignmentEdit"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReviewAssignmentOut</returns>
+        public async System.Threading.Tasks.Task<ReviewAssignmentOut> EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatchAsync(Guid agentId, Guid queueId, Guid itemId, Guid assignmentId, AssignmentEdit assignmentEdit, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<ReviewAssignmentOut> localVarResponse = await EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatchWithHttpInfoAsync(agentId, queueId, itemId, assignmentId, assignmentEdit, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Edit Assignment Change a processed item&#39;s scores or comment. Its reviewer, or a manager, may.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="assignmentId"></param>
+        /// <param name="assignmentEdit"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReviewAssignmentOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ReviewAssignmentOut>> EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatchWithHttpInfoAsync(Guid agentId, Guid queueId, Guid itemId, Guid assignmentId, AssignmentEdit assignmentEdit, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'assignmentEdit' is set
+            if (assignmentEdit == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'assignmentEdit' when calling AnnotationQueuesApi->EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatch");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("item_id", HiroAi.Client.ClientUtils.ParameterToString(itemId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("assignment_id", HiroAi.Client.ClientUtils.ParameterToString(assignmentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = assignmentEdit;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PatchAsync<ReviewAssignmentOut>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/items/{item_id}/assignments/{assignment_id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("EditAssignmentV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdAssignmentsAssignmentIdPatch", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Export Items Download the queue&#39;s items and their reviews as CSV (one row per review) or JSON.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="format"> (optional)</param>
+        /// <param name="reviewedOnly"> (optional, default to false)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>Object</returns>
+        public Object ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGet(Guid agentId, Guid queueId, HiroAiDomainAnnotationExportFormat? format = default, bool? reviewedOnly = default, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<Object> localVarResponse = ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGetWithHttpInfo(agentId, queueId, format, reviewedOnly, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Export Items Download the queue&#39;s items and their reviews as CSV (one row per review) or JSON.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="format"> (optional)</param>
+        /// <param name="reviewedOnly"> (optional, default to false)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        public HiroAi.Client.ApiResponse<Object> ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGetWithHttpInfo(Guid agentId, Guid queueId, HiroAiDomainAnnotationExportFormat? format = default, bool? reviewedOnly = default, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            if (reviewedOnly != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "reviewed_only", reviewedOnly));
+            }
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<Object>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/export", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Export Items Download the queue&#39;s items and their reviews as CSV (one row per review) or JSON.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="format"> (optional)</param>
+        /// <param name="reviewedOnly"> (optional, default to false)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        public async System.Threading.Tasks.Task<Object> ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGetAsync(Guid agentId, Guid queueId, HiroAiDomainAnnotationExportFormat? format = default, bool? reviewedOnly = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<Object> localVarResponse = await ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGetWithHttpInfoAsync(agentId, queueId, format, reviewedOnly, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Export Items Download the queue&#39;s items and their reviews as CSV (one row per review) or JSON.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="format"> (optional)</param>
+        /// <param name="reviewedOnly"> (optional, default to false)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<Object>> ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGetWithHttpInfoAsync(Guid agentId, Guid queueId, HiroAiDomainAnnotationExportFormat? format = default, bool? reviewedOnly = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            if (reviewedOnly != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "reviewed_only", reviewedOnly));
+            }
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<Object>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/export", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportItemsV1AgentsAgentIdAnnotationQueuesQueueIdExportGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Item One item as the review screen shows it, without claiming it, and the caller&#39;s review.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>AnnotationClaimOut</returns>
+        public AnnotationClaimOut GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGet(Guid agentId, Guid queueId, Guid itemId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<AnnotationClaimOut> localVarResponse = GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGetWithHttpInfo(agentId, queueId, itemId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Item One item as the review screen shows it, without claiming it, and the caller&#39;s review.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of AnnotationClaimOut</returns>
+        public HiroAi.Client.ApiResponse<AnnotationClaimOut> GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGetWithHttpInfo(Guid agentId, Guid queueId, Guid itemId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("item_id", HiroAi.Client.ClientUtils.ParameterToString(itemId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<AnnotationClaimOut>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/items/{item_id}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Item One item as the review screen shows it, without claiming it, and the caller&#39;s review.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AnnotationClaimOut</returns>
+        public async System.Threading.Tasks.Task<AnnotationClaimOut> GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGetAsync(Guid agentId, Guid queueId, Guid itemId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<AnnotationClaimOut> localVarResponse = await GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGetWithHttpInfoAsync(agentId, queueId, itemId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Item One item as the review screen shows it, without claiming it, and the caller&#39;s review.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AnnotationClaimOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<AnnotationClaimOut>> GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGetWithHttpInfoAsync(Guid agentId, Guid queueId, Guid itemId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("item_id", HiroAi.Client.ClientUtils.ParameterToString(itemId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<AnnotationClaimOut>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/items/{item_id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetItemV1AgentsAgentIdAnnotationQueuesQueueIdItemsItemIdGet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -1826,7 +2964,216 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Queues This agent&#39;s review queues, newest first.
+        /// List Items The queue&#39;s items, newest first: source, status, reviewers, scores and comments.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="reviewerId"> (optional)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ReviewItemPage</returns>
+        public ReviewItemPage ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGet(Guid agentId, Guid queueId, ReviewItemStatus? status = default, ReviewItemSource? source = default, Guid? reviewerId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<ReviewItemPage> localVarResponse = ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGetWithHttpInfo(agentId, queueId, status, source, reviewerId, limit, offset, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Items The queue&#39;s items, newest first: source, status, reviewers, scores and comments.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="reviewerId"> (optional)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ReviewItemPage</returns>
+        public HiroAi.Client.ApiResponse<ReviewItemPage> ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGetWithHttpInfo(Guid agentId, Guid queueId, ReviewItemStatus? status = default, ReviewItemSource? source = default, Guid? reviewerId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            if (status != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "status", status));
+            }
+            if (source != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "source", source));
+            }
+            if (reviewerId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "reviewer_id", reviewerId));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ReviewItemPage>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/items", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Items The queue&#39;s items, newest first: source, status, reviewers, scores and comments.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="reviewerId"> (optional)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReviewItemPage</returns>
+        public async System.Threading.Tasks.Task<ReviewItemPage> ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGetAsync(Guid agentId, Guid queueId, ReviewItemStatus? status = default, ReviewItemSource? source = default, Guid? reviewerId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<ReviewItemPage> localVarResponse = await ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGetWithHttpInfoAsync(agentId, queueId, status, source, reviewerId, limit, offset, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Items The queue&#39;s items, newest first: source, status, reviewers, scores and comments.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="reviewerId"> (optional)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReviewItemPage)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ReviewItemPage>> ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGetWithHttpInfoAsync(Guid agentId, Guid queueId, ReviewItemStatus? status = default, ReviewItemSource? source = default, Guid? reviewerId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            if (status != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "status", status));
+            }
+            if (source != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "source", source));
+            }
+            if (reviewerId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "reviewer_id", reviewerId));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ReviewItemPage>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/items", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Queues This agent&#39;s review queues, newest first, with item counts by status.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1840,7 +3187,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Queues This agent&#39;s review queues, newest first.
+        /// List Queues This agent&#39;s review queues, newest first, with item counts by status.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1895,7 +3242,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Queues This agent&#39;s review queues, newest first.
+        /// List Queues This agent&#39;s review queues, newest first, with item counts by status.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1910,7 +3257,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Queues This agent&#39;s review queues, newest first.
+        /// List Queues This agent&#39;s review queues, newest first, with item counts by status.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1962,6 +3309,294 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ListQueuesV1AgentsAgentIdAnnotationQueuesGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Workspace Queues Every review queue of the workspace, newest first, with its agent&#39;s name.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>List&lt;AnnotationQueueOut&gt;</returns>
+        public List<AnnotationQueueOut> ListWorkspaceQueuesV1AnnotationQueuesGet(string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<List<AnnotationQueueOut>> localVarResponse = ListWorkspaceQueuesV1AnnotationQueuesGetWithHttpInfo(authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Workspace Queues Every review queue of the workspace, newest first, with its agent&#39;s name.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of List&lt;AnnotationQueueOut&gt;</returns>
+        public HiroAi.Client.ApiResponse<List<AnnotationQueueOut>> ListWorkspaceQueuesV1AnnotationQueuesGetWithHttpInfo(string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<List<AnnotationQueueOut>>("/v1/annotation-queues", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListWorkspaceQueuesV1AnnotationQueuesGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Workspace Queues Every review queue of the workspace, newest first, with its agent&#39;s name.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;AnnotationQueueOut&gt;</returns>
+        public async System.Threading.Tasks.Task<List<AnnotationQueueOut>> ListWorkspaceQueuesV1AnnotationQueuesGetAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<List<AnnotationQueueOut>> localVarResponse = await ListWorkspaceQueuesV1AnnotationQueuesGetWithHttpInfoAsync(authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Workspace Queues Every review queue of the workspace, newest first, with its agent&#39;s name.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;AnnotationQueueOut&gt;)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<List<AnnotationQueueOut>>> ListWorkspaceQueuesV1AnnotationQueuesGetWithHttpInfoAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<List<AnnotationQueueOut>>("/v1/annotation-queues", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListWorkspaceQueuesV1AnnotationQueuesGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open Review Link Join the queue behind a share link; 404 once the link is replaced, expired or deleted.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="token"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ReviewJoinOut</returns>
+        public ReviewJoinOut OpenReviewLinkV1ReviewTokenGet(string token, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<ReviewJoinOut> localVarResponse = OpenReviewLinkV1ReviewTokenGetWithHttpInfo(token, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open Review Link Join the queue behind a share link; 404 once the link is replaced, expired or deleted.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="token"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ReviewJoinOut</returns>
+        public HiroAi.Client.ApiResponse<ReviewJoinOut> OpenReviewLinkV1ReviewTokenGetWithHttpInfo(string token, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'token' is set
+            if (token == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'token' when calling AnnotationQueuesApi->OpenReviewLinkV1ReviewTokenGet");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("token", HiroAi.Client.ClientUtils.ParameterToString(token)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ReviewJoinOut>("/v1/review/{token}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpenReviewLinkV1ReviewTokenGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open Review Link Join the queue behind a share link; 404 once the link is replaced, expired or deleted.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="token"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReviewJoinOut</returns>
+        public async System.Threading.Tasks.Task<ReviewJoinOut> OpenReviewLinkV1ReviewTokenGetAsync(string token, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<ReviewJoinOut> localVarResponse = await OpenReviewLinkV1ReviewTokenGetWithHttpInfoAsync(token, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open Review Link Join the queue behind a share link; 404 once the link is replaced, expired or deleted.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="token"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReviewJoinOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ReviewJoinOut>> OpenReviewLinkV1ReviewTokenGetWithHttpInfoAsync(string token, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'token' is set
+            if (token == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'token' when calling AnnotationQueuesApi->OpenReviewLinkV1ReviewTokenGet");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("token", HiroAi.Client.ClientUtils.ParameterToString(token)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ReviewJoinOut>("/v1/review/{token}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpenReviewLinkV1ReviewTokenGet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -2271,7 +3906,172 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Submit Review Record this reviewer&#39;s labels and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion.
+        /// Remove Items Remove items from the queue. Scores already given stay on their runs.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemsRemove"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ItemsRemoved</returns>
+        public ItemsRemoved RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDelete(Guid agentId, Guid queueId, ItemsRemove itemsRemove, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<ItemsRemoved> localVarResponse = RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDeleteWithHttpInfo(agentId, queueId, itemsRemove, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove Items Remove items from the queue. Scores already given stay on their runs.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemsRemove"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ItemsRemoved</returns>
+        public HiroAi.Client.ApiResponse<ItemsRemoved> RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDeleteWithHttpInfo(Guid agentId, Guid queueId, ItemsRemove itemsRemove, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'itemsRemove' is set
+            if (itemsRemove == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'itemsRemove' when calling AnnotationQueuesApi->RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDelete");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = itemsRemove;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<ItemsRemoved>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/items", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove Items Remove items from the queue. Scores already given stay on their runs.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemsRemove"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ItemsRemoved</returns>
+        public async System.Threading.Tasks.Task<ItemsRemoved> RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDeleteAsync(Guid agentId, Guid queueId, ItemsRemove itemsRemove, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<ItemsRemoved> localVarResponse = await RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDeleteWithHttpInfoAsync(agentId, queueId, itemsRemove, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove Items Remove items from the queue. Scores already given stay on their runs.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="queueId"></param>
+        /// <param name="itemsRemove"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ItemsRemoved)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ItemsRemoved>> RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDeleteWithHttpInfoAsync(Guid agentId, Guid queueId, ItemsRemove itemsRemove, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'itemsRemove' is set
+            if (itemsRemove == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'itemsRemove' when calling AnnotationQueuesApi->RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDelete");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("queue_id", HiroAi.Client.ClientUtils.ParameterToString(queueId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = itemsRemove;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<ItemsRemoved>("/v1/agents/{agent_id}/annotation-queues/{queue_id}/items", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RemoveItemsV1AgentsAgentIdAnnotationQueuesQueueIdItemsDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Submit Review Record this reviewer&#39;s typed scores and comment, and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion. &#x60;&#x60;skip&#x60;&#x60; hands the item back instead and answers &#x60;&#x60;null&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2288,7 +4088,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Submit Review Record this reviewer&#39;s labels and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion.
+        /// Submit Review Record this reviewer&#39;s typed scores and comment, and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion. &#x60;&#x60;skip&#x60;&#x60; hands the item back instead and answers &#x60;&#x60;null&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2354,7 +4154,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Submit Review Record this reviewer&#39;s labels and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion.
+        /// Submit Review Record this reviewer&#39;s typed scores and comment, and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion. &#x60;&#x60;skip&#x60;&#x60; hands the item back instead and answers &#x60;&#x60;null&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2372,7 +4172,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Submit Review Record this reviewer&#39;s labels and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion.
+        /// Submit Review Record this reviewer&#39;s typed scores and comment, and release their hold on the item.  A second submission from the same reviewer is a 409, not a second opinion. &#x60;&#x60;skip&#x60;&#x60; hands the item back instead and answers &#x60;&#x60;null&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>

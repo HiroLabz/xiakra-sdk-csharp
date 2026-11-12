@@ -27,7 +27,7 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// Create a review queue for one agent.
+    /// Create a review queue with its reviewers, score types, rules and visible fields.
     /// </summary>
     [DataContract(Name = "AnnotationQueueCreate")]
     public partial class AnnotationQueueCreate : IValidatableObject
@@ -55,7 +55,11 @@ namespace HiroAi.Model
         /// <param name="lockTimeoutSeconds">lockTimeoutSeconds (default to 900).</param>
         /// <param name="commentsEnabled">commentsEnabled (default to true).</param>
         /// <param name="evaluatorId">evaluatorId.</param>
-        public AnnotationQueueCreate(string name = default, string description = default, string instructions = default, AnnotationScope? scope = default, List<string> feedbackTags = default, int annotatorsPerItem = 1, int lockTimeoutSeconds = 900, bool commentsEnabled = true, Guid? evaluatorId = default)
+        /// <param name="reviewerIds">reviewerIds.</param>
+        /// <param name="scoreTypeIds">scoreTypeIds.</param>
+        /// <param name="autoRules">autoRules.</param>
+        /// <param name="visibleFields">visibleFields.</param>
+        public AnnotationQueueCreate(string name = default, string description = default, string instructions = default, AnnotationScope? scope = default, List<string> feedbackTags = default, int annotatorsPerItem = 1, int lockTimeoutSeconds = 900, bool commentsEnabled = true, Guid? evaluatorId = default, List<Guid> reviewerIds = default, List<Guid> scoreTypeIds = default, AutoRules autoRules = default, List<ReviewField> visibleFields = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -71,6 +75,10 @@ namespace HiroAi.Model
             this.LockTimeoutSeconds = lockTimeoutSeconds;
             this.CommentsEnabled = commentsEnabled;
             this.EvaluatorId = evaluatorId;
+            this.ReviewerIds = reviewerIds;
+            this.ScoreTypeIds = scoreTypeIds;
+            this.AutoRules = autoRules;
+            this.VisibleFields = visibleFields;
         }
 
         /// <summary>
@@ -122,6 +130,30 @@ namespace HiroAi.Model
         public Guid? EvaluatorId { get; set; }
 
         /// <summary>
+        /// Gets or Sets ReviewerIds
+        /// </summary>
+        [DataMember(Name = "reviewer_ids", EmitDefaultValue = false)]
+        public List<Guid> ReviewerIds { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ScoreTypeIds
+        /// </summary>
+        [DataMember(Name = "score_type_ids", EmitDefaultValue = false)]
+        public List<Guid> ScoreTypeIds { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AutoRules
+        /// </summary>
+        [DataMember(Name = "auto_rules", EmitDefaultValue = true)]
+        public AutoRules AutoRules { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VisibleFields
+        /// </summary>
+        [DataMember(Name = "visible_fields", EmitDefaultValue = false)]
+        public List<ReviewField> VisibleFields { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -138,6 +170,10 @@ namespace HiroAi.Model
             sb.Append("  LockTimeoutSeconds: ").Append(LockTimeoutSeconds).Append("\n");
             sb.Append("  CommentsEnabled: ").Append(CommentsEnabled).Append("\n");
             sb.Append("  EvaluatorId: ").Append(EvaluatorId).Append("\n");
+            sb.Append("  ReviewerIds: ").Append(ReviewerIds).Append("\n");
+            sb.Append("  ScoreTypeIds: ").Append(ScoreTypeIds).Append("\n");
+            sb.Append("  AutoRules: ").Append(AutoRules).Append("\n");
+            sb.Append("  VisibleFields: ").Append(VisibleFields).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

@@ -139,13 +139,13 @@ namespace HiroAi.Model
         /// <param name="systemPrompt">systemPrompt.</param>
         /// <param name="defaultModule">defaultModule.</param>
         /// <param name="memoryEnabled">memoryEnabled.</param>
-        /// <param name="guardrails">guardrails.</param>
+        /// <param name="guardrails">A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;..</param>
         /// <param name="enabledModules">enabledModules.</param>
         /// <param name="enabledTools">enabledTools.</param>
         /// <param name="enabledSkillIds">enabledSkillIds.</param>
         /// <param name="approvalRequiredTools">approvalRequiredTools.</param>
         /// <param name="approvalForm">approvalForm.</param>
-        /// <param name="toolSettings">toolSettings.</param>
+        /// <param name="toolSettings">A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;..</param>
         /// <param name="approvalNotifyEmail">approvalNotifyEmail.</param>
         /// <param name="isolationMode">isolationMode.</param>
         /// <param name="modelProfileId">modelProfileId.</param>
@@ -167,7 +167,7 @@ namespace HiroAi.Model
         /// <param name="attachmentsEnabled">attachmentsEnabled.</param>
         /// <param name="allowedAttachmentTypes">allowedAttachmentTypes.</param>
         /// <param name="maxAttachmentMb">maxAttachmentMb.</param>
-        /// <param name="workflowGraph">workflowGraph.</param>
+        /// <param name="workflowGraph">A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;..</param>
         /// <param name="subagents">subagents.</param>
         /// <param name="testScenarios">testScenarios.</param>
         /// <param name="evaluators">evaluators.</param>
@@ -262,8 +262,9 @@ namespace HiroAi.Model
         public bool? MemoryEnabled { get; set; }
 
         /// <summary>
-        /// Gets or Sets Guardrails
+        /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
         /// </summary>
+        /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
         [DataMember(Name = "guardrails", EmitDefaultValue = true)]
         public Dictionary<string, Object> Guardrails { get; set; }
 
@@ -298,8 +299,9 @@ namespace HiroAi.Model
         public List<OutputFieldInput> ApprovalForm { get; set; }
 
         /// <summary>
-        /// Gets or Sets ToolSettings
+        /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
         /// </summary>
+        /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
         [DataMember(Name = "tool_settings", EmitDefaultValue = true)]
         public Dictionary<string, Object> ToolSettings { get; set; }
 
@@ -400,8 +402,9 @@ namespace HiroAi.Model
         public int? MaxAttachmentMb { get; set; }
 
         /// <summary>
-        /// Gets or Sets WorkflowGraph
+        /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
         /// </summary>
+        /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
         [DataMember(Name = "workflow_graph", EmitDefaultValue = true)]
         public Dictionary<string, Object> WorkflowGraph { get; set; }
 

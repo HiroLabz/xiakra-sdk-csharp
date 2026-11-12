@@ -69,13 +69,23 @@ namespace HiroAi.Model
         /// <param name="parentRunId">parentRunId.</param>
         /// <param name="rootRunId">rootRunId.</param>
         /// <param name="handoffDepth">handoffDepth (default to 0).</param>
+        /// <param name="varEnvironment">varEnvironment.</param>
+        /// <param name="tags">tags.</param>
+        /// <param name="metadata">metadata.</param>
+        /// <param name="inputPreview">inputPreview.</param>
+        /// <param name="outputPreview">outputPreview.</param>
+        /// <param name="testRunId">testRunId.</param>
+        /// <param name="flow">A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;..</param>
+        /// <param name="costSource">costSource.</param>
         /// <param name="spans">spans.</param>
         /// <param name="guardrailEvents">guardrailEvents.</param>
         /// <param name="modelAttempts">modelAttempts.</param>
         /// <param name="resourceExposures">resourceExposures.</param>
         /// <param name="askedByAgentId">askedByAgentId.</param>
         /// <param name="askedByAgentName">askedByAgentName.</param>
-        public AgentRunDetailOut(Guid id = default, Guid? principalId = default, Guid? conversationId = default, string requestId = default, string sessionRef = default, Guid? agentVersionId = default, Guid? promptVersionId = default, string configFingerprint = default, int? versionNumber = default, string configSource = default, string module = default, string status = default, string source = default, string message = default, int latencyMs = default, int promptTokens = 0, int completionTokens = 0, int totalTokens = 0, decimal? costUsd = default, string outputSchemaName = default, string shapingStatus = default, bool livemode = default, DateTime createdAt = default, Guid? parentRunId = default, Guid? rootRunId = default, int handoffDepth = 0, List<SpanOut> spans = default, List<GuardrailEventOut> guardrailEvents = default, List<ModelAttemptOut> modelAttempts = default, List<ResourceExposureOut> resourceExposures = default, Guid? askedByAgentId = default, string askedByAgentName = default)
+        /// <param name="redacted">redacted (default to false).</param>
+        /// <param name="checks">checks.</param>
+        public AgentRunDetailOut(Guid id = default, Guid? principalId = default, Guid? conversationId = default, string requestId = default, string sessionRef = default, Guid? agentVersionId = default, Guid? promptVersionId = default, string configFingerprint = default, int? versionNumber = default, string configSource = default, string module = default, string status = default, string source = default, string message = default, int latencyMs = default, int promptTokens = 0, int completionTokens = 0, int totalTokens = 0, decimal? costUsd = default, string outputSchemaName = default, string shapingStatus = default, bool livemode = default, DateTime createdAt = default, Guid? parentRunId = default, Guid? rootRunId = default, int handoffDepth = 0, string varEnvironment = default, List<string> tags = default, Dictionary<string, Object> metadata = default, string inputPreview = default, string outputPreview = default, Guid? testRunId = default, Dictionary<string, Object> flow = default, string costSource = default, List<SpanOut> spans = default, List<GuardrailEventOut> guardrailEvents = default, List<ModelAttemptOut> modelAttempts = default, List<ResourceExposureOut> resourceExposures = default, Guid? askedByAgentId = default, string askedByAgentName = default, bool redacted = false, List<RunCheckOut> checks = default)
         {
             this.Id = id;
             // to ensure "module" is required (not null)
@@ -123,12 +133,22 @@ namespace HiroAi.Model
             this.ParentRunId = parentRunId;
             this.RootRunId = rootRunId;
             this.HandoffDepth = handoffDepth;
+            this.VarEnvironment = varEnvironment;
+            this.Tags = tags;
+            this.Metadata = metadata;
+            this.InputPreview = inputPreview;
+            this.OutputPreview = outputPreview;
+            this.TestRunId = testRunId;
+            this.Flow = flow;
+            this.CostSource = costSource;
             this.Spans = spans;
             this.GuardrailEvents = guardrailEvents;
             this.ModelAttempts = modelAttempts;
             this.ResourceExposures = resourceExposures;
             this.AskedByAgentId = askedByAgentId;
             this.AskedByAgentName = askedByAgentName;
+            this.Redacted = redacted;
+            this.Checks = checks;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -289,6 +309,55 @@ namespace HiroAi.Model
         public int HandoffDepth { get; set; }
 
         /// <summary>
+        /// Gets or Sets VarEnvironment
+        /// </summary>
+        [DataMember(Name = "environment", EmitDefaultValue = true)]
+        public string VarEnvironment { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Tags
+        /// </summary>
+        [DataMember(Name = "tags", EmitDefaultValue = false)]
+        public List<string> Tags { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Metadata
+        /// </summary>
+        [DataMember(Name = "metadata", EmitDefaultValue = false)]
+        public Dictionary<string, Object> Metadata { get; set; }
+
+        /// <summary>
+        /// Gets or Sets InputPreview
+        /// </summary>
+        [DataMember(Name = "input_preview", EmitDefaultValue = true)]
+        public string InputPreview { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OutputPreview
+        /// </summary>
+        [DataMember(Name = "output_preview", EmitDefaultValue = true)]
+        public string OutputPreview { get; set; }
+
+        /// <summary>
+        /// Gets or Sets TestRunId
+        /// </summary>
+        [DataMember(Name = "test_run_id", EmitDefaultValue = true)]
+        public Guid? TestRunId { get; set; }
+
+        /// <summary>
+        /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
+        /// </summary>
+        /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
+        [DataMember(Name = "flow", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Flow { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CostSource
+        /// </summary>
+        [DataMember(Name = "cost_source", EmitDefaultValue = true)]
+        public string CostSource { get; set; }
+
+        /// <summary>
         /// Gets or Sets Spans
         /// </summary>
         [DataMember(Name = "spans", EmitDefaultValue = false)]
@@ -323,6 +392,18 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "asked_by_agent_name", EmitDefaultValue = true)]
         public string AskedByAgentName { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Redacted
+        /// </summary>
+        [DataMember(Name = "redacted", EmitDefaultValue = true)]
+        public bool Redacted { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Checks
+        /// </summary>
+        [DataMember(Name = "checks", EmitDefaultValue = false)]
+        public List<RunCheckOut> Checks { get; set; }
 
         /// <summary>
         /// Fold the spans into the header counters (span count, errors, totals).
@@ -379,12 +460,22 @@ namespace HiroAi.Model
             sb.Append("  ParentRunId: ").Append(ParentRunId).Append("\n");
             sb.Append("  RootRunId: ").Append(RootRunId).Append("\n");
             sb.Append("  HandoffDepth: ").Append(HandoffDepth).Append("\n");
+            sb.Append("  VarEnvironment: ").Append(VarEnvironment).Append("\n");
+            sb.Append("  Tags: ").Append(Tags).Append("\n");
+            sb.Append("  Metadata: ").Append(Metadata).Append("\n");
+            sb.Append("  InputPreview: ").Append(InputPreview).Append("\n");
+            sb.Append("  OutputPreview: ").Append(OutputPreview).Append("\n");
+            sb.Append("  TestRunId: ").Append(TestRunId).Append("\n");
+            sb.Append("  Flow: ").Append(Flow).Append("\n");
+            sb.Append("  CostSource: ").Append(CostSource).Append("\n");
             sb.Append("  Spans: ").Append(Spans).Append("\n");
             sb.Append("  GuardrailEvents: ").Append(GuardrailEvents).Append("\n");
             sb.Append("  ModelAttempts: ").Append(ModelAttempts).Append("\n");
             sb.Append("  ResourceExposures: ").Append(ResourceExposures).Append("\n");
             sb.Append("  AskedByAgentId: ").Append(AskedByAgentId).Append("\n");
             sb.Append("  AskedByAgentName: ").Append(AskedByAgentName).Append("\n");
+            sb.Append("  Redacted: ").Append(Redacted).Append("\n");
+            sb.Append("  Checks: ").Append(Checks).Append("\n");
             sb.Append("  Rollup: ").Append(Rollup).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");

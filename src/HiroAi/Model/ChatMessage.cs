@@ -27,7 +27,7 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// One OpenAI chat message.  &#x60;&#x60;role&#x60;&#x60; is length-bounded rather than a strict enum so unusual-but-valid SDK roles (&#x60;&#x60;developer&#x60;&#x60;/&#x60;&#x60;function&#x60;&#x60;/&#x60;&#x60;tool&#x60;&#x60;) are not rejected on the compat path.
+    /// One OpenAI chat message.  &#x60;&#x60;role&#x60;&#x60; is length-bounded rather than a strict enum so unusual-but-valid SDK roles (&#x60;&#x60;function&#x60;&#x60;/&#x60;&#x60;tool&#x60;&#x60;) are not rejected on the compat path. &#x60;&#x60;developer&#x60;&#x60; is OpenAI&#39;s newer name for &#x60;&#x60;system&#x60;&#x60; and is read as it. &#x60;&#x60;content&#x60;&#x60; may be a string or an array of text parts (see :func:&#x60;flatten_content_parts&#x60;).
     /// </summary>
     [DataContract(Name = "ChatMessage")]
     public partial class ChatMessage : IValidatableObject

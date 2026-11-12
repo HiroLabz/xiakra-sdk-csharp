@@ -53,7 +53,7 @@ namespace HiroAi.Model
         /// <param name="status">status (required).</param>
         /// <param name="revision">revision (required).</param>
         /// <param name="testedRevision">testedRevision (required).</param>
-        /// <param name="testReport">testReport (required).</param>
+        /// <param name="testReport">A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;. (required).</param>
         /// <param name="testedAt">testedAt (required).</param>
         /// <param name="approvedAt">approvedAt (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
@@ -206,8 +206,9 @@ namespace HiroAi.Model
         public int? TestedRevision { get; set; }
 
         /// <summary>
-        /// Gets or Sets TestReport
+        /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
         /// </summary>
+        /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
         [DataMember(Name = "test_report", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, Object> TestReport { get; set; }
 

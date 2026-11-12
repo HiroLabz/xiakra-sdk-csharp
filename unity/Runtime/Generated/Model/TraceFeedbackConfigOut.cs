@@ -60,7 +60,7 @@ namespace HiroAi.Model
         /// <param name="isActive">isActive (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public TraceFeedbackConfigOut(string tag = default, string description = default, TraceFeedbackType valueType = default, string minimum = default, string maximum = default, List<string> categories = default, Guid id = default, Guid agentId = default, bool isActive = default, DateTime createdAt = default, DateTime updatedAt = default)
+        public TraceFeedbackConfigOut(string tag = default, string description = default, TraceFeedbackType valueType = default, string minimum = default, string maximum = default, List<string> categories = default, Guid id = default, Guid? agentId = default, bool isActive = default, DateTime createdAt = default, DateTime updatedAt = default)
         {
             // to ensure "tag" is required (not null)
             if (tag == null)
@@ -70,6 +70,11 @@ namespace HiroAi.Model
             this.Tag = tag;
             this.ValueType = valueType;
             this.Id = id;
+            // to ensure "agentId" is required (not null)
+            if (agentId == null)
+            {
+                throw new ArgumentNullException("agentId is a required property for TraceFeedbackConfigOut and cannot be null");
+            }
             this.AgentId = agentId;
             this.IsActive = isActive;
             this.CreatedAt = createdAt;
@@ -121,7 +126,7 @@ namespace HiroAi.Model
         /// Gets or Sets AgentId
         /// </summary>
         [DataMember(Name = "agent_id", IsRequired = true, EmitDefaultValue = true)]
-        public Guid AgentId { get; set; }
+        public Guid? AgentId { get; set; }
 
         /// <summary>
         /// Gets or Sets IsActive

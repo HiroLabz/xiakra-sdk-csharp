@@ -135,29 +135,29 @@ namespace HiroAi.Api
         /// Stream
         /// </summary>
         /// <remarks>
-        /// Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Auth, product-mismatch, unknown product/module, and a skill the agent is not enabled for all fail here — before the 200 stream opens — as ordinary HTTP 401/403/404/422 responses. A blank &#x60;&#x60;message&#x60;&#x60; with no attachment or resume answer is refused the same way. Once the stream has started, a capability failure becomes an &#x60;&#x60;error&#x60;&#x60; frame followed by &#x60;&#x60;done&#x60;&#x60;.  An agent whose canvas says more than the projected default streams that canvas&#39;s run instead, degraded to a buffered execution behind the same frame vocabulary and the same terminal recorder — incremental block streaming is a later plan.  A repeat under a known &#x60;&#x60;Idempotency-Key&#x60;&#x60; does not run: it streams the stored terminal frames (&#x60;&#x60;status&#x60;&#x60;, &#x60;&#x60;result&#x60;&#x60;/&#x60;&#x60;needs_input&#x60;&#x60;, &#x60;&#x60;done&#x60;&#x60;) back instead.
+        /// Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Request failures are HTTP errors before the stream opens; later ones are &#x60;&#x60;error&#x60;&#x60; frames. A known &#x60;&#x60;Idempotency-Key&#x60;&#x60; replays the stored terminal frames. The Playground&#39;s fields (&#x60;&#x60;playground&#x60;&#x60;, prompt mode, &#x60;&#x60;revision&#x60;&#x60;) are applied by :func:&#x60;open_playground&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="invokeRequest"></param>
+        /// <param name="playgroundStreamRequest"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <returns>Object</returns>
-        Object StreamV1AgentStreamPost(InvokeRequest invokeRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default);
+        Object StreamV1AgentStreamPost(PlaygroundStreamRequest playgroundStreamRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default);
 
         /// <summary>
         /// Stream
         /// </summary>
         /// <remarks>
-        /// Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Auth, product-mismatch, unknown product/module, and a skill the agent is not enabled for all fail here — before the 200 stream opens — as ordinary HTTP 401/403/404/422 responses. A blank &#x60;&#x60;message&#x60;&#x60; with no attachment or resume answer is refused the same way. Once the stream has started, a capability failure becomes an &#x60;&#x60;error&#x60;&#x60; frame followed by &#x60;&#x60;done&#x60;&#x60;.  An agent whose canvas says more than the projected default streams that canvas&#39;s run instead, degraded to a buffered execution behind the same frame vocabulary and the same terminal recorder — incremental block streaming is a later plan.  A repeat under a known &#x60;&#x60;Idempotency-Key&#x60;&#x60; does not run: it streams the stored terminal frames (&#x60;&#x60;status&#x60;&#x60;, &#x60;&#x60;result&#x60;&#x60;/&#x60;&#x60;needs_input&#x60;&#x60;, &#x60;&#x60;done&#x60;&#x60;) back instead.
+        /// Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Request failures are HTTP errors before the stream opens; later ones are &#x60;&#x60;error&#x60;&#x60; frames. A known &#x60;&#x60;Idempotency-Key&#x60;&#x60; replays the stored terminal frames. The Playground&#39;s fields (&#x60;&#x60;playground&#x60;&#x60;, prompt mode, &#x60;&#x60;revision&#x60;&#x60;) are applied by :func:&#x60;open_playground&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="invokeRequest"></param>
+        /// <param name="playgroundStreamRequest"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> StreamV1AgentStreamPostWithHttpInfo(InvokeRequest invokeRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default);
+        ApiResponse<Object> StreamV1AgentStreamPostWithHttpInfo(PlaygroundStreamRequest playgroundStreamRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -283,31 +283,31 @@ namespace HiroAi.Api
         /// Stream
         /// </summary>
         /// <remarks>
-        /// Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Auth, product-mismatch, unknown product/module, and a skill the agent is not enabled for all fail here — before the 200 stream opens — as ordinary HTTP 401/403/404/422 responses. A blank &#x60;&#x60;message&#x60;&#x60; with no attachment or resume answer is refused the same way. Once the stream has started, a capability failure becomes an &#x60;&#x60;error&#x60;&#x60; frame followed by &#x60;&#x60;done&#x60;&#x60;.  An agent whose canvas says more than the projected default streams that canvas&#39;s run instead, degraded to a buffered execution behind the same frame vocabulary and the same terminal recorder — incremental block streaming is a later plan.  A repeat under a known &#x60;&#x60;Idempotency-Key&#x60;&#x60; does not run: it streams the stored terminal frames (&#x60;&#x60;status&#x60;&#x60;, &#x60;&#x60;result&#x60;&#x60;/&#x60;&#x60;needs_input&#x60;&#x60;, &#x60;&#x60;done&#x60;&#x60;) back instead.
+        /// Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Request failures are HTTP errors before the stream opens; later ones are &#x60;&#x60;error&#x60;&#x60; frames. A known &#x60;&#x60;Idempotency-Key&#x60;&#x60; replays the stored terminal frames. The Playground&#39;s fields (&#x60;&#x60;playground&#x60;&#x60;, prompt mode, &#x60;&#x60;revision&#x60;&#x60;) are applied by :func:&#x60;open_playground&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="invokeRequest"></param>
+        /// <param name="playgroundStreamRequest"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> StreamV1AgentStreamPostAsync(InvokeRequest invokeRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> StreamV1AgentStreamPostAsync(PlaygroundStreamRequest playgroundStreamRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Stream
         /// </summary>
         /// <remarks>
-        /// Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Auth, product-mismatch, unknown product/module, and a skill the agent is not enabled for all fail here — before the 200 stream opens — as ordinary HTTP 401/403/404/422 responses. A blank &#x60;&#x60;message&#x60;&#x60; with no attachment or resume answer is refused the same way. Once the stream has started, a capability failure becomes an &#x60;&#x60;error&#x60;&#x60; frame followed by &#x60;&#x60;done&#x60;&#x60;.  An agent whose canvas says more than the projected default streams that canvas&#39;s run instead, degraded to a buffered execution behind the same frame vocabulary and the same terminal recorder — incremental block streaming is a later plan.  A repeat under a known &#x60;&#x60;Idempotency-Key&#x60;&#x60; does not run: it streams the stored terminal frames (&#x60;&#x60;status&#x60;&#x60;, &#x60;&#x60;result&#x60;&#x60;/&#x60;&#x60;needs_input&#x60;&#x60;, &#x60;&#x60;done&#x60;&#x60;) back instead.
+        /// Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Request failures are HTTP errors before the stream opens; later ones are &#x60;&#x60;error&#x60;&#x60; frames. A known &#x60;&#x60;Idempotency-Key&#x60;&#x60; replays the stored terminal frames. The Playground&#39;s fields (&#x60;&#x60;playground&#x60;&#x60;, prompt mode, &#x60;&#x60;revision&#x60;&#x60;) are applied by :func:&#x60;open_playground&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="invokeRequest"></param>
+        /// <param name="playgroundStreamRequest"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> StreamV1AgentStreamPostWithHttpInfoAsync(InvokeRequest invokeRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> StreamV1AgentStreamPostWithHttpInfoAsync(PlaygroundStreamRequest playgroundStreamRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -1148,34 +1148,34 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Stream Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Auth, product-mismatch, unknown product/module, and a skill the agent is not enabled for all fail here — before the 200 stream opens — as ordinary HTTP 401/403/404/422 responses. A blank &#x60;&#x60;message&#x60;&#x60; with no attachment or resume answer is refused the same way. Once the stream has started, a capability failure becomes an &#x60;&#x60;error&#x60;&#x60; frame followed by &#x60;&#x60;done&#x60;&#x60;.  An agent whose canvas says more than the projected default streams that canvas&#39;s run instead, degraded to a buffered execution behind the same frame vocabulary and the same terminal recorder — incremental block streaming is a later plan.  A repeat under a known &#x60;&#x60;Idempotency-Key&#x60;&#x60; does not run: it streams the stored terminal frames (&#x60;&#x60;status&#x60;&#x60;, &#x60;&#x60;result&#x60;&#x60;/&#x60;&#x60;needs_input&#x60;&#x60;, &#x60;&#x60;done&#x60;&#x60;) back instead.
+        /// Stream Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Request failures are HTTP errors before the stream opens; later ones are &#x60;&#x60;error&#x60;&#x60; frames. A known &#x60;&#x60;Idempotency-Key&#x60;&#x60; replays the stored terminal frames. The Playground&#39;s fields (&#x60;&#x60;playground&#x60;&#x60;, prompt mode, &#x60;&#x60;revision&#x60;&#x60;) are applied by :func:&#x60;open_playground&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="invokeRequest"></param>
+        /// <param name="playgroundStreamRequest"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <returns>Object</returns>
-        public Object StreamV1AgentStreamPost(InvokeRequest invokeRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default)
+        public Object StreamV1AgentStreamPost(PlaygroundStreamRequest playgroundStreamRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default)
         {
-            HiroAi.Client.ApiResponse<Object> localVarResponse = StreamV1AgentStreamPostWithHttpInfo(invokeRequest, authorization, xApiKey, idempotencyKey);
+            HiroAi.Client.ApiResponse<Object> localVarResponse = StreamV1AgentStreamPostWithHttpInfo(playgroundStreamRequest, authorization, xApiKey, idempotencyKey);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Stream Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Auth, product-mismatch, unknown product/module, and a skill the agent is not enabled for all fail here — before the 200 stream opens — as ordinary HTTP 401/403/404/422 responses. A blank &#x60;&#x60;message&#x60;&#x60; with no attachment or resume answer is refused the same way. Once the stream has started, a capability failure becomes an &#x60;&#x60;error&#x60;&#x60; frame followed by &#x60;&#x60;done&#x60;&#x60;.  An agent whose canvas says more than the projected default streams that canvas&#39;s run instead, degraded to a buffered execution behind the same frame vocabulary and the same terminal recorder — incremental block streaming is a later plan.  A repeat under a known &#x60;&#x60;Idempotency-Key&#x60;&#x60; does not run: it streams the stored terminal frames (&#x60;&#x60;status&#x60;&#x60;, &#x60;&#x60;result&#x60;&#x60;/&#x60;&#x60;needs_input&#x60;&#x60;, &#x60;&#x60;done&#x60;&#x60;) back instead.
+        /// Stream Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Request failures are HTTP errors before the stream opens; later ones are &#x60;&#x60;error&#x60;&#x60; frames. A known &#x60;&#x60;Idempotency-Key&#x60;&#x60; replays the stored terminal frames. The Playground&#39;s fields (&#x60;&#x60;playground&#x60;&#x60;, prompt mode, &#x60;&#x60;revision&#x60;&#x60;) are applied by :func:&#x60;open_playground&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="invokeRequest"></param>
+        /// <param name="playgroundStreamRequest"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public HiroAi.Client.ApiResponse<Object> StreamV1AgentStreamPostWithHttpInfo(InvokeRequest invokeRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default)
+        public HiroAi.Client.ApiResponse<Object> StreamV1AgentStreamPostWithHttpInfo(PlaygroundStreamRequest playgroundStreamRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default)
         {
-            // verify the required parameter 'invokeRequest' is set
-            if (invokeRequest == null)
-                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'invokeRequest' when calling AgentApi->StreamV1AgentStreamPost");
+            // verify the required parameter 'playgroundStreamRequest' is set
+            if (playgroundStreamRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'playgroundStreamRequest' when calling AgentApi->StreamV1AgentStreamPost");
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -1206,7 +1206,7 @@ namespace HiroAi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", HiroAi.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
             }
-            localVarRequestOptions.Data = invokeRequest;
+            localVarRequestOptions.Data = playgroundStreamRequest;
 
             // authentication (BearerAuth) required
             // bearer authentication required
@@ -1228,36 +1228,36 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Stream Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Auth, product-mismatch, unknown product/module, and a skill the agent is not enabled for all fail here — before the 200 stream opens — as ordinary HTTP 401/403/404/422 responses. A blank &#x60;&#x60;message&#x60;&#x60; with no attachment or resume answer is refused the same way. Once the stream has started, a capability failure becomes an &#x60;&#x60;error&#x60;&#x60; frame followed by &#x60;&#x60;done&#x60;&#x60;.  An agent whose canvas says more than the projected default streams that canvas&#39;s run instead, degraded to a buffered execution behind the same frame vocabulary and the same terminal recorder — incremental block streaming is a later plan.  A repeat under a known &#x60;&#x60;Idempotency-Key&#x60;&#x60; does not run: it streams the stored terminal frames (&#x60;&#x60;status&#x60;&#x60;, &#x60;&#x60;result&#x60;&#x60;/&#x60;&#x60;needs_input&#x60;&#x60;, &#x60;&#x60;done&#x60;&#x60;) back instead.
+        /// Stream Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Request failures are HTTP errors before the stream opens; later ones are &#x60;&#x60;error&#x60;&#x60; frames. A known &#x60;&#x60;Idempotency-Key&#x60;&#x60; replays the stored terminal frames. The Playground&#39;s fields (&#x60;&#x60;playground&#x60;&#x60;, prompt mode, &#x60;&#x60;revision&#x60;&#x60;) are applied by :func:&#x60;open_playground&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="invokeRequest"></param>
+        /// <param name="playgroundStreamRequest"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> StreamV1AgentStreamPostAsync(InvokeRequest invokeRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> StreamV1AgentStreamPostAsync(PlaygroundStreamRequest playgroundStreamRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<Object> localVarResponse = await StreamV1AgentStreamPostWithHttpInfoAsync(invokeRequest, authorization, xApiKey, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<Object> localVarResponse = await StreamV1AgentStreamPostWithHttpInfoAsync(playgroundStreamRequest, authorization, xApiKey, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Stream Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Auth, product-mismatch, unknown product/module, and a skill the agent is not enabled for all fail here — before the 200 stream opens — as ordinary HTTP 401/403/404/422 responses. A blank &#x60;&#x60;message&#x60;&#x60; with no attachment or resume answer is refused the same way. Once the stream has started, a capability failure becomes an &#x60;&#x60;error&#x60;&#x60; frame followed by &#x60;&#x60;done&#x60;&#x60;.  An agent whose canvas says more than the projected default streams that canvas&#39;s run instead, degraded to a buffered execution behind the same frame vocabulary and the same terminal recorder — incremental block streaming is a later plan.  A repeat under a known &#x60;&#x60;Idempotency-Key&#x60;&#x60; does not run: it streams the stored terminal frames (&#x60;&#x60;status&#x60;&#x60;, &#x60;&#x60;result&#x60;&#x60;/&#x60;&#x60;needs_input&#x60;&#x60;, &#x60;&#x60;done&#x60;&#x60;) back instead.
+        /// Stream Same request contract as &#x60;&#x60;/invoke&#x60;&#x60;, streamed as named SSE frames.  Request failures are HTTP errors before the stream opens; later ones are &#x60;&#x60;error&#x60;&#x60; frames. A known &#x60;&#x60;Idempotency-Key&#x60;&#x60; replays the stored terminal frames. The Playground&#39;s fields (&#x60;&#x60;playground&#x60;&#x60;, prompt mode, &#x60;&#x60;revision&#x60;&#x60;) are applied by :func:&#x60;open_playground&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="invokeRequest"></param>
+        /// <param name="playgroundStreamRequest"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<Object>> StreamV1AgentStreamPostWithHttpInfoAsync(InvokeRequest invokeRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<Object>> StreamV1AgentStreamPostWithHttpInfoAsync(PlaygroundStreamRequest playgroundStreamRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'invokeRequest' is set
-            if (invokeRequest == null)
-                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'invokeRequest' when calling AgentApi->StreamV1AgentStreamPost");
+            // verify the required parameter 'playgroundStreamRequest' is set
+            if (playgroundStreamRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'playgroundStreamRequest' when calling AgentApi->StreamV1AgentStreamPost");
 
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -1290,7 +1290,7 @@ namespace HiroAi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", HiroAi.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
             }
-            localVarRequestOptions.Data = invokeRequest;
+            localVarRequestOptions.Data = playgroundStreamRequest;
 
             // authentication (BearerAuth) required
             // bearer authentication required

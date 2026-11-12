@@ -112,7 +112,7 @@ namespace HiroAi.Api
         /// Get Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// One workflow run belonging to this tenant.
+        /// One workflow run of this agent.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -126,7 +126,7 @@ namespace HiroAi.Api
         /// Get Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// One workflow run belonging to this tenant.
+        /// One workflow run of this agent.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -295,7 +295,7 @@ namespace HiroAi.Api
         /// Resume Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// Queue the release of one pause point on a paused run.
+        /// Queue the release of one pause point on a paused run (refused for a stopped agent).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -310,7 +310,7 @@ namespace HiroAi.Api
         /// Resume Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// Queue the release of one pause point on a paused run.
+        /// Queue the release of one pause point on a paused run (refused for a stopped agent).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -530,7 +530,7 @@ namespace HiroAi.Api
         /// Get Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// One workflow run belonging to this tenant.
+        /// One workflow run of this agent.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -545,7 +545,7 @@ namespace HiroAi.Api
         /// Get Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// One workflow run belonging to this tenant.
+        /// One workflow run of this agent.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -727,7 +727,7 @@ namespace HiroAi.Api
         /// Resume Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// Queue the release of one pause point on a paused run.
+        /// Queue the release of one pause point on a paused run (refused for a stopped agent).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -743,7 +743,7 @@ namespace HiroAi.Api
         /// Resume Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// Queue the release of one pause point on a paused run.
+        /// Queue the release of one pause point on a paused run (refused for a stopped agent).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1549,7 +1549,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Get Agent Workflow Execution One workflow run belonging to this tenant.
+        /// Get Agent Workflow Execution One workflow run of this agent.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1564,7 +1564,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Get Agent Workflow Execution One workflow run belonging to this tenant.
+        /// Get Agent Workflow Execution One workflow run of this agent.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1621,7 +1621,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Get Agent Workflow Execution One workflow run belonging to this tenant.
+        /// Get Agent Workflow Execution One workflow run of this agent.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1637,7 +1637,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Get Agent Workflow Execution One workflow run belonging to this tenant.
+        /// Get Agent Workflow Execution One workflow run of this agent.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2618,7 +2618,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Resume Agent Workflow Execution Queue the release of one pause point on a paused run.
+        /// Resume Agent Workflow Execution Queue the release of one pause point on a paused run (refused for a stopped agent).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2634,7 +2634,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Resume Agent Workflow Execution Queue the release of one pause point on a paused run.
+        /// Resume Agent Workflow Execution Queue the release of one pause point on a paused run (refused for a stopped agent).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2698,7 +2698,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Resume Agent Workflow Execution Queue the release of one pause point on a paused run.
+        /// Resume Agent Workflow Execution Queue the release of one pause point on a paused run (refused for a stopped agent).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2715,7 +2715,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Resume Agent Workflow Execution Queue the release of one pause point on a paused run.
+        /// Resume Agent Workflow Execution Queue the release of one pause point on a paused run (refused for a stopped agent).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>

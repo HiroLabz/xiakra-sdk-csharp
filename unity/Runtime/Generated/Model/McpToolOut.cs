@@ -54,7 +54,7 @@ namespace HiroAi.Model
         /// <param name="name">name (required).</param>
         /// <param name="key">key (default to &quot;&quot;).</param>
         /// <param name="description">description.</param>
-        /// <param name="inputSchema">inputSchema.</param>
+        /// <param name="inputSchema">A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;..</param>
         /// <param name="permissionClass">permissionClass.</param>
         /// <param name="paramVisibility">paramVisibility.</param>
         public McpToolOut(Guid serverId = default, string serverName = default, string name = default, string key = @"", string description = default, Dictionary<string, Object> inputSchema = default, PermissionClass? permissionClass = default, Dictionary<string, string> paramVisibility = default)
@@ -112,8 +112,9 @@ namespace HiroAi.Model
         public string Description { get; set; }
 
         /// <summary>
-        /// Gets or Sets InputSchema
+        /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
         /// </summary>
+        /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
         [DataMember(Name = "input_schema", EmitDefaultValue = true)]
         public Dictionary<string, Object> InputSchema { get; set; }
 

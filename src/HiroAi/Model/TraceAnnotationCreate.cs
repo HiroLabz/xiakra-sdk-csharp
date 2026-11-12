@@ -27,7 +27,7 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// One typed evaluator value attached to a run or span.
+    /// One typed evaluator value attached to a run, a step or a conversation.
     /// </summary>
     [DataContract(Name = "TraceAnnotationCreate")]
     public partial class TraceAnnotationCreate : IValidatableObject
@@ -44,21 +44,21 @@ namespace HiroAi.Model
         /// Initializes a new instance of the <see cref="TraceAnnotationCreate" /> class.
         /// </summary>
         /// <param name="configId">configId (required).</param>
-        /// <param name="runId">runId (required).</param>
+        /// <param name="runId">runId.</param>
         /// <param name="spanId">spanId.</param>
         /// <param name="conversationId">conversationId.</param>
         /// <param name="value">value (required).</param>
         /// <param name="comment">comment.</param>
-        public TraceAnnotationCreate(Guid configId = default, Guid runId = default, Guid? spanId = default, Guid? conversationId = default, Value value = default, string comment = default)
+        public TraceAnnotationCreate(Guid configId = default, Guid? runId = default, Guid? spanId = default, Guid? conversationId = default, Value2 value = default, string comment = default)
         {
             this.ConfigId = configId;
-            this.RunId = runId;
             // to ensure "value" is required (not null)
             if (value == null)
             {
                 throw new ArgumentNullException("value is a required property for TraceAnnotationCreate and cannot be null");
             }
             this.Value = value;
+            this.RunId = runId;
             this.SpanId = spanId;
             this.ConversationId = conversationId;
             this.Comment = comment;
@@ -74,8 +74,8 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets RunId
         /// </summary>
-        [DataMember(Name = "run_id", IsRequired = true, EmitDefaultValue = true)]
-        public Guid RunId { get; set; }
+        [DataMember(Name = "run_id", EmitDefaultValue = true)]
+        public Guid? RunId { get; set; }
 
         /// <summary>
         /// Gets or Sets SpanId
@@ -93,7 +93,7 @@ namespace HiroAi.Model
         /// Gets or Sets Value
         /// </summary>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
-        public Value Value { get; set; }
+        public Value2 Value { get; set; }
 
         /// <summary>
         /// Gets or Sets Comment

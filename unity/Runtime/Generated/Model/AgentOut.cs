@@ -100,6 +100,7 @@ namespace HiroAi.Model
         /// <param name="media">media.</param>
         /// <param name="goals">goals.</param>
         /// <param name="historySearch">historySearch.</param>
+        /// <param name="traceCapturePrompts">traceCapturePrompts.</param>
         /// <param name="createdByUserId">createdByUserId.</param>
         /// <param name="knowledgeManagers">knowledgeManagers.</param>
         /// <param name="spacesAccess">spacesAccess.</param>
@@ -163,14 +164,14 @@ namespace HiroAi.Model
         /// <param name="allowedAttachmentTypes">allowedAttachmentTypes.</param>
         /// <param name="maxAttachmentMb">maxAttachmentMb (default to 10).</param>
         /// <param name="knowledgeSearch">knowledgeSearch.</param>
-        /// <param name="draftConfig">draftConfig.</param>
+        /// <param name="draftConfig">A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;..</param>
         /// <param name="varSealed">varSealed.</param>
         /// <param name="layerOverrides">layerOverrides.</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
         /// <param name="sharedContext">sharedContext.</param>
         /// <param name="handoffTargets">handoffTargets.</param>
-        public AgentOut(MediaSettings media = default, GoalSettings goals = default, HistorySearchSettings historySearch = default, Guid? createdByUserId = default, KnowledgeManagers? knowledgeManagers = default, SpacesAccess? spacesAccess = default, bool allowSharing = true, bool chatWebSearchDefault = false, bool showSources = true, bool webSearchAvailable = false, bool webSearchProviderAvailable = false, string maxRunCostUsd = default, int? maxToolCallsPerRun = default, int? maxModelCallsPerRun = default, Dictionary<string, int> maxCallsPerTool = default, int? downgradeAtPct = default, string downgradeAlias = default, bool? semanticCacheEnabled = default, Guid id = default, string slug = default, string name = default, string description = default, AgentStatus status = default, AgentOrigin? origin = default, AgentKind? kind = default, string deploymentEnvironment = default, IsolationMode? isolationMode = default, string interaction = @"ask", string systemPrompt = default, string defaultModule = default, bool memoryEnabled = default, AgentAvatarOut avatar = default, Dictionary<string, Object> guardrails = default, List<string> enabledModules = default, List<string> enabledTools = default, bool toolAllowlistImplicit = false, List<string> enabledSkillIds = default, List<string> approvalRequiredTools = default, AutonomyLevel? autonomyLevel = default, Dictionary<string, Object> toolSettings = default, List<HiroAiSchemasStructuredIoOutputFieldOutput> approvalForm = default, string approvalNotifyEmail = default, Guid? businessOwnerId = default, Guid? technicalOwnerId = default, Guid? teamId = default, string businessOwnerName = default, string technicalOwnerName = default, string teamName = default, Guid? modelProfileId = default, int rateLimitRpm = 0, string budgetUsd = default, string budgetWindow = @"month", List<string> allowedModels = default, int tpmLimit = 0, int endUserRateLimitRpm = 0, string endUserBudgetUsd = default, string endUserBudgetWindow = @"day", int cacheTtlSeconds = 0, OptimizationTarget? optimizationTarget = default, List<OutputSchemaSpecOutput> outputSchemas = default, string defaultOutputSchema = default, int structuredTimeoutSeconds = 0, bool attachmentsEnabled = false, List<string> allowedAttachmentTypes = default, int maxAttachmentMb = 10, KnowledgeSearchSettings knowledgeSearch = default, Dictionary<string, Object> draftConfig = default, SealedAgentOut varSealed = default, LayerOverrides layerOverrides = default, DateTime createdAt = default, DateTime updatedAt = default, SharedContextMode? sharedContext = default, List<string> handoffTargets = default)
+        public AgentOut(MediaSettings media = default, GoalSettings goals = default, HistorySearchSettings historySearch = default, bool? traceCapturePrompts = default, Guid? createdByUserId = default, KnowledgeManagers? knowledgeManagers = default, SpacesAccess? spacesAccess = default, bool allowSharing = true, bool chatWebSearchDefault = false, bool showSources = true, bool webSearchAvailable = false, bool webSearchProviderAvailable = false, string maxRunCostUsd = default, int? maxToolCallsPerRun = default, int? maxModelCallsPerRun = default, Dictionary<string, int> maxCallsPerTool = default, int? downgradeAtPct = default, string downgradeAlias = default, bool? semanticCacheEnabled = default, Guid id = default, string slug = default, string name = default, string description = default, AgentStatus status = default, AgentOrigin? origin = default, AgentKind? kind = default, string deploymentEnvironment = default, IsolationMode? isolationMode = default, string interaction = @"ask", string systemPrompt = default, string defaultModule = default, bool memoryEnabled = default, AgentAvatarOut avatar = default, Dictionary<string, Object> guardrails = default, List<string> enabledModules = default, List<string> enabledTools = default, bool toolAllowlistImplicit = false, List<string> enabledSkillIds = default, List<string> approvalRequiredTools = default, AutonomyLevel? autonomyLevel = default, Dictionary<string, Object> toolSettings = default, List<HiroAiSchemasStructuredIoOutputFieldOutput> approvalForm = default, string approvalNotifyEmail = default, Guid? businessOwnerId = default, Guid? technicalOwnerId = default, Guid? teamId = default, string businessOwnerName = default, string technicalOwnerName = default, string teamName = default, Guid? modelProfileId = default, int rateLimitRpm = 0, string budgetUsd = default, string budgetWindow = @"month", List<string> allowedModels = default, int tpmLimit = 0, int endUserRateLimitRpm = 0, string endUserBudgetUsd = default, string endUserBudgetWindow = @"day", int cacheTtlSeconds = 0, OptimizationTarget? optimizationTarget = default, List<OutputSchemaSpecOutput> outputSchemas = default, string defaultOutputSchema = default, int structuredTimeoutSeconds = 0, bool attachmentsEnabled = false, List<string> allowedAttachmentTypes = default, int maxAttachmentMb = 10, KnowledgeSearchSettings knowledgeSearch = default, Dictionary<string, Object> draftConfig = default, SealedAgentOut varSealed = default, LayerOverrides layerOverrides = default, DateTime createdAt = default, DateTime updatedAt = default, SharedContextMode? sharedContext = default, List<string> handoffTargets = default)
         {
             this.Id = id;
             // to ensure "slug" is required (not null)
@@ -216,6 +217,7 @@ namespace HiroAi.Model
             this.Media = media;
             this.Goals = goals;
             this.HistorySearch = historySearch;
+            this.TraceCapturePrompts = traceCapturePrompts;
             this.CreatedByUserId = createdByUserId;
             this.KnowledgeManagers = knowledgeManagers;
             this.SpacesAccess = spacesAccess;
@@ -298,6 +300,12 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "history_search", EmitDefaultValue = false)]
         public HistorySearchSettings HistorySearch { get; set; }
+
+        /// <summary>
+        /// Gets or Sets TraceCapturePrompts
+        /// </summary>
+        [DataMember(Name = "trace_capture_prompts", EmitDefaultValue = true)]
+        public bool? TraceCapturePrompts { get; set; }
 
         /// <summary>
         /// Gets or Sets CreatedByUserId
@@ -631,8 +639,9 @@ namespace HiroAi.Model
         public KnowledgeSearchSettings KnowledgeSearch { get; set; }
 
         /// <summary>
-        /// Gets or Sets DraftConfig
+        /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
         /// </summary>
+        /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
         [DataMember(Name = "draft_config", EmitDefaultValue = true)]
         public Dictionary<string, Object> DraftConfig { get; set; }
 
@@ -683,6 +692,7 @@ namespace HiroAi.Model
             sb.Append("  Media: ").Append(Media).Append("\n");
             sb.Append("  Goals: ").Append(Goals).Append("\n");
             sb.Append("  HistorySearch: ").Append(HistorySearch).Append("\n");
+            sb.Append("  TraceCapturePrompts: ").Append(TraceCapturePrompts).Append("\n");
             sb.Append("  CreatedByUserId: ").Append(CreatedByUserId).Append("\n");
             sb.Append("  KnowledgeManagers: ").Append(KnowledgeManagers).Append("\n");
             sb.Append("  SpacesAccess: ").Append(SpacesAccess).Append("\n");

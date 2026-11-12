@@ -69,7 +69,15 @@ namespace HiroAi.Model
         /// <param name="parentRunId">parentRunId.</param>
         /// <param name="rootRunId">rootRunId.</param>
         /// <param name="handoffDepth">handoffDepth (default to 0).</param>
-        public AgentRunOut(Guid id = default, Guid? principalId = default, Guid? conversationId = default, string requestId = default, string sessionRef = default, Guid? agentVersionId = default, Guid? promptVersionId = default, string configFingerprint = default, int? versionNumber = default, string configSource = default, string module = default, string status = default, string source = default, string message = default, int latencyMs = default, int promptTokens = 0, int completionTokens = 0, int totalTokens = 0, decimal? costUsd = default, string outputSchemaName = default, string shapingStatus = default, bool livemode = default, DateTime createdAt = default, Guid? parentRunId = default, Guid? rootRunId = default, int handoffDepth = 0)
+        /// <param name="varEnvironment">varEnvironment.</param>
+        /// <param name="tags">tags.</param>
+        /// <param name="metadata">metadata.</param>
+        /// <param name="inputPreview">inputPreview.</param>
+        /// <param name="outputPreview">outputPreview.</param>
+        /// <param name="testRunId">testRunId.</param>
+        /// <param name="flow">flow.</param>
+        /// <param name="costSource">costSource.</param>
+        public AgentRunOut(Guid id = default, Guid? principalId = default, Guid? conversationId = default, string requestId = default, string sessionRef = default, Guid? agentVersionId = default, Guid? promptVersionId = default, string configFingerprint = default, int? versionNumber = default, string configSource = default, string module = default, string status = default, string source = default, string message = default, int latencyMs = default, int promptTokens = 0, int completionTokens = 0, int totalTokens = 0, decimal? costUsd = default, string outputSchemaName = default, string shapingStatus = default, bool livemode = default, DateTime createdAt = default, Guid? parentRunId = default, Guid? rootRunId = default, int handoffDepth = 0, string varEnvironment = default, List<string> tags = default, Dictionary<string, Object> metadata = default, string inputPreview = default, string outputPreview = default, Guid? testRunId = default, Dictionary<string, Object> flow = default, string costSource = default)
         {
             this.Id = id;
             // to ensure "module" is required (not null)
@@ -117,6 +125,14 @@ namespace HiroAi.Model
             this.ParentRunId = parentRunId;
             this.RootRunId = rootRunId;
             this.HandoffDepth = handoffDepth;
+            this.VarEnvironment = varEnvironment;
+            this.Tags = tags;
+            this.Metadata = metadata;
+            this.InputPreview = inputPreview;
+            this.OutputPreview = outputPreview;
+            this.TestRunId = testRunId;
+            this.Flow = flow;
+            this.CostSource = costSource;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -277,6 +293,54 @@ namespace HiroAi.Model
         public int HandoffDepth { get; set; }
 
         /// <summary>
+        /// Gets or Sets VarEnvironment
+        /// </summary>
+        [DataMember(Name = "environment", EmitDefaultValue = true)]
+        public string VarEnvironment { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Tags
+        /// </summary>
+        [DataMember(Name = "tags", EmitDefaultValue = false)]
+        public List<string> Tags { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Metadata
+        /// </summary>
+        [DataMember(Name = "metadata", EmitDefaultValue = false)]
+        public Dictionary<string, Object> Metadata { get; set; }
+
+        /// <summary>
+        /// Gets or Sets InputPreview
+        /// </summary>
+        [DataMember(Name = "input_preview", EmitDefaultValue = true)]
+        public string InputPreview { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OutputPreview
+        /// </summary>
+        [DataMember(Name = "output_preview", EmitDefaultValue = true)]
+        public string OutputPreview { get; set; }
+
+        /// <summary>
+        /// Gets or Sets TestRunId
+        /// </summary>
+        [DataMember(Name = "test_run_id", EmitDefaultValue = true)]
+        public Guid? TestRunId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Flow
+        /// </summary>
+        [DataMember(Name = "flow", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Flow { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CostSource
+        /// </summary>
+        [DataMember(Name = "cost_source", EmitDefaultValue = true)]
+        public string CostSource { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -316,6 +380,14 @@ namespace HiroAi.Model
             sb.Append("  ParentRunId: ").Append(ParentRunId).Append("\n");
             sb.Append("  RootRunId: ").Append(RootRunId).Append("\n");
             sb.Append("  HandoffDepth: ").Append(HandoffDepth).Append("\n");
+            sb.Append("  VarEnvironment: ").Append(VarEnvironment).Append("\n");
+            sb.Append("  Tags: ").Append(Tags).Append("\n");
+            sb.Append("  Metadata: ").Append(Metadata).Append("\n");
+            sb.Append("  InputPreview: ").Append(InputPreview).Append("\n");
+            sb.Append("  OutputPreview: ").Append(OutputPreview).Append("\n");
+            sb.Append("  TestRunId: ").Append(TestRunId).Append("\n");
+            sb.Append("  Flow: ").Append(Flow).Append("\n");
+            sb.Append("  CostSource: ").Append(CostSource).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

@@ -34,6 +34,12 @@ namespace HiroAi.Model
     {
 
         /// <summary>
+        /// Gets or Sets Scope
+        /// </summary>
+        [DataMember(Name = "scope", EmitDefaultValue = false)]
+        public CheckScope? Scope { get; set; }
+
+        /// <summary>
         /// Gets or Sets Kind
         /// </summary>
         [DataMember(Name = "kind", IsRequired = true, EmitDefaultValue = true)]
@@ -55,6 +61,19 @@ namespace HiroAi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="EvaluatorOut" /> class.
         /// </summary>
+        /// <param name="description">description.</param>
+        /// <param name="targets">targets.</param>
+        /// <param name="scope">scope.</param>
+        /// <param name="stepKinds">stepKinds.</param>
+        /// <param name="judgeModel">judgeModel.</param>
+        /// <param name="judgeTemperature">judgeTemperature.</param>
+        /// <param name="outputs">outputs.</param>
+        /// <param name="juryModels">juryModels.</param>
+        /// <param name="tools">tools.</param>
+        /// <param name="classifier">A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;..</param>
+        /// <param name="code">code.</param>
+        /// <param name="onFail">onFail.</param>
+        /// <param name="backfillPending">backfillPending (default to 0).</param>
         /// <param name="id">id (required).</param>
         /// <param name="name">name (required).</param>
         /// <param name="kind">kind (required).</param>
@@ -66,7 +85,7 @@ namespace HiroAi.Model
         /// <param name="runFilter">runFilter.</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public EvaluatorOut(Guid id = default, string name = default, EvaluatorKind kind = default, string templateKey = default, Dictionary<string, Object> config = default, EvaluatorMode mode = default, decimal sampleRate = default, bool isActive = default, EvaluatorRunFilter runFilter = default, DateTime createdAt = default, DateTime updatedAt = default)
+        public EvaluatorOut(string description = default, List<CheckTarget> targets = default, CheckScope? scope = default, List<string> stepKinds = default, string judgeModel = default, decimal? judgeTemperature = default, List<CheckOutput> outputs = default, List<string> juryModels = default, List<string> tools = default, Dictionary<string, Object> classifier = default, string code = default, OnFailConfig onFail = default, int backfillPending = 0, Guid id = default, string name = default, EvaluatorKind kind = default, string templateKey = default, Dictionary<string, Object> config = default, EvaluatorMode mode = default, decimal sampleRate = default, bool isActive = default, RunFilter runFilter = default, DateTime createdAt = default, DateTime updatedAt = default)
         {
             this.Id = id;
             // to ensure "name" is required (not null)
@@ -93,9 +112,95 @@ namespace HiroAi.Model
             this.IsActive = isActive;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
+            this.Description = description;
+            this.Targets = targets;
+            this.Scope = scope;
+            this.StepKinds = stepKinds;
+            this.JudgeModel = judgeModel;
+            this.JudgeTemperature = judgeTemperature;
+            this.Outputs = outputs;
+            this.JuryModels = juryModels;
+            this.Tools = tools;
+            this.Classifier = classifier;
+            this.Code = code;
+            this.OnFail = onFail;
+            this.BackfillPending = backfillPending;
             this.RunFilter = runFilter;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
+
+        /// <summary>
+        /// Gets or Sets Description
+        /// </summary>
+        [DataMember(Name = "description", EmitDefaultValue = true)]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Targets
+        /// </summary>
+        [DataMember(Name = "targets", EmitDefaultValue = false)]
+        public List<CheckTarget> Targets { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StepKinds
+        /// </summary>
+        [DataMember(Name = "step_kinds", EmitDefaultValue = true)]
+        public List<string> StepKinds { get; set; }
+
+        /// <summary>
+        /// Gets or Sets JudgeModel
+        /// </summary>
+        [DataMember(Name = "judge_model", EmitDefaultValue = true)]
+        public string JudgeModel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets JudgeTemperature
+        /// </summary>
+        [DataMember(Name = "judge_temperature", EmitDefaultValue = true)]
+        public decimal? JudgeTemperature { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Outputs
+        /// </summary>
+        [DataMember(Name = "outputs", EmitDefaultValue = false)]
+        public List<CheckOutput> Outputs { get; set; }
+
+        /// <summary>
+        /// Gets or Sets JuryModels
+        /// </summary>
+        [DataMember(Name = "jury_models", EmitDefaultValue = true)]
+        public List<string> JuryModels { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Tools
+        /// </summary>
+        [DataMember(Name = "tools", EmitDefaultValue = true)]
+        public List<string> Tools { get; set; }
+
+        /// <summary>
+        /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
+        /// </summary>
+        /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
+        [DataMember(Name = "classifier", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Classifier { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Code
+        /// </summary>
+        [DataMember(Name = "code", EmitDefaultValue = true)]
+        public string Code { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OnFail
+        /// </summary>
+        [DataMember(Name = "on_fail", EmitDefaultValue = true)]
+        public OnFailConfig OnFail { get; set; }
+
+        /// <summary>
+        /// Gets or Sets BackfillPending
+        /// </summary>
+        [DataMember(Name = "backfill_pending", EmitDefaultValue = false)]
+        public int BackfillPending { get; set; }
 
         /// <summary>
         /// Gets or Sets Id
@@ -137,7 +242,7 @@ namespace HiroAi.Model
         /// Gets or Sets RunFilter
         /// </summary>
         [DataMember(Name = "run_filter", EmitDefaultValue = true)]
-        public EvaluatorRunFilter RunFilter { get; set; }
+        public RunFilter RunFilter { get; set; }
 
         /// <summary>
         /// Gets or Sets CreatedAt
@@ -165,6 +270,19 @@ namespace HiroAi.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class EvaluatorOut {\n");
+            sb.Append("  Description: ").Append(Description).Append("\n");
+            sb.Append("  Targets: ").Append(Targets).Append("\n");
+            sb.Append("  Scope: ").Append(Scope).Append("\n");
+            sb.Append("  StepKinds: ").Append(StepKinds).Append("\n");
+            sb.Append("  JudgeModel: ").Append(JudgeModel).Append("\n");
+            sb.Append("  JudgeTemperature: ").Append(JudgeTemperature).Append("\n");
+            sb.Append("  Outputs: ").Append(Outputs).Append("\n");
+            sb.Append("  JuryModels: ").Append(JuryModels).Append("\n");
+            sb.Append("  Tools: ").Append(Tools).Append("\n");
+            sb.Append("  Classifier: ").Append(Classifier).Append("\n");
+            sb.Append("  Code: ").Append(Code).Append("\n");
+            sb.Append("  OnFail: ").Append(OnFail).Append("\n");
+            sb.Append("  BackfillPending: ").Append(BackfillPending).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");

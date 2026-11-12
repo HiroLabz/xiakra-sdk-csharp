@@ -78,6 +78,31 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> DeleteToolV1ToolsToolIdDeleteWithHttpInfo(Guid toolId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Draft Tool
+        /// </summary>
+        /// <remarks>
+        /// Hiro drafts a web request tool from a description; nothing is saved.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="toolDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ToolDraftReply</returns>
+        ToolDraftReply DraftToolV1ToolsDraftPost(ToolDraftRequest toolDraftRequest, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Draft Tool
+        /// </summary>
+        /// <remarks>
+        /// Hiro drafts a web request tool from a description; nothing is saved.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="toolDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ToolDraftReply</returns>
+        ApiResponse<ToolDraftReply> DraftToolV1ToolsDraftPostWithHttpInfo(ToolDraftRequest toolDraftRequest, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Get Tool
         /// </summary>
         /// <remarks>
@@ -294,6 +319,33 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteToolV1ToolsToolIdDeleteWithHttpInfoAsync(Guid toolId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Draft Tool
+        /// </summary>
+        /// <remarks>
+        /// Hiro drafts a web request tool from a description; nothing is saved.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="toolDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ToolDraftReply</returns>
+        System.Threading.Tasks.Task<ToolDraftReply> DraftToolV1ToolsDraftPostAsync(ToolDraftRequest toolDraftRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Draft Tool
+        /// </summary>
+        /// <remarks>
+        /// Hiro drafts a web request tool from a description; nothing is saved.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="toolDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ToolDraftReply)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ToolDraftReply>> DraftToolV1ToolsDraftPostWithHttpInfoAsync(ToolDraftRequest toolDraftRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Tool
         /// </summary>
@@ -961,6 +1013,159 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("DeleteToolV1ToolsToolIdDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Draft Tool Hiro drafts a web request tool from a description; nothing is saved.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="toolDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ToolDraftReply</returns>
+        public ToolDraftReply DraftToolV1ToolsDraftPost(ToolDraftRequest toolDraftRequest, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<ToolDraftReply> localVarResponse = DraftToolV1ToolsDraftPostWithHttpInfo(toolDraftRequest, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Draft Tool Hiro drafts a web request tool from a description; nothing is saved.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="toolDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ToolDraftReply</returns>
+        public HiroAi.Client.ApiResponse<ToolDraftReply> DraftToolV1ToolsDraftPostWithHttpInfo(ToolDraftRequest toolDraftRequest, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'toolDraftRequest' is set
+            if (toolDraftRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'toolDraftRequest' when calling ToolsApi->DraftToolV1ToolsDraftPost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = toolDraftRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ToolDraftReply>("/v1/tools/draft", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DraftToolV1ToolsDraftPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Draft Tool Hiro drafts a web request tool from a description; nothing is saved.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="toolDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ToolDraftReply</returns>
+        public async System.Threading.Tasks.Task<ToolDraftReply> DraftToolV1ToolsDraftPostAsync(ToolDraftRequest toolDraftRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<ToolDraftReply> localVarResponse = await DraftToolV1ToolsDraftPostWithHttpInfoAsync(toolDraftRequest, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Draft Tool Hiro drafts a web request tool from a description; nothing is saved.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="toolDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ToolDraftReply)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ToolDraftReply>> DraftToolV1ToolsDraftPostWithHttpInfoAsync(ToolDraftRequest toolDraftRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'toolDraftRequest' is set
+            if (toolDraftRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'toolDraftRequest' when calling ToolsApi->DraftToolV1ToolsDraftPost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = toolDraftRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ToolDraftReply>("/v1/tools/draft", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DraftToolV1ToolsDraftPost", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

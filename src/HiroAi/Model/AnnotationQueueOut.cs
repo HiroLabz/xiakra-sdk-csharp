@@ -27,7 +27,7 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// A queue as returned to the console.
+    /// A queue as the console shows it.  &#x60;&#x60;share_link_token&#x60;&#x60; is filled only for callers who may manage the queue: holding it lets anyone join the workspace as a Reviewer. It is named apart from the column so reading a row never fills it.
     /// </summary>
     [DataContract(Name = "AnnotationQueueOut")]
     public partial class AnnotationQueueOut : IValidatableObject
@@ -63,7 +63,14 @@ namespace HiroAi.Model
         /// <param name="evaluatorId">evaluatorId.</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public AnnotationQueueOut(Guid id = default, Guid agentId = default, string name = default, string description = default, string instructions = default, AnnotationScope scope = default, List<string> feedbackTags = default, int annotatorsPerItem = default, int lockTimeoutSeconds = default, bool commentsEnabled = default, bool isActive = default, Guid? evaluatorId = default, DateTime createdAt = default, DateTime updatedAt = default)
+        /// <param name="reviewerIds">reviewerIds.</param>
+        /// <param name="scoreTypeIds">scoreTypeIds.</param>
+        /// <param name="autoRules">autoRules.</param>
+        /// <param name="visibleFields">visibleFields.</param>
+        /// <param name="shareLinkToken">shareLinkToken.</param>
+        /// <param name="itemCounts">itemCounts.</param>
+        /// <param name="agentName">agentName.</param>
+        public AnnotationQueueOut(Guid id = default, Guid agentId = default, string name = default, string description = default, string instructions = default, AnnotationScope scope = default, List<string> feedbackTags = default, int annotatorsPerItem = default, int lockTimeoutSeconds = default, bool commentsEnabled = default, bool isActive = default, Guid? evaluatorId = default, DateTime createdAt = default, DateTime updatedAt = default, List<Guid> reviewerIds = default, List<Guid> scoreTypeIds = default, AutoRules autoRules = default, List<ReviewField> visibleFields = default, string shareLinkToken = default, ReviewItemCounts itemCounts = default, string agentName = default)
         {
             this.Id = id;
             this.AgentId = agentId;
@@ -99,6 +106,13 @@ namespace HiroAi.Model
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
             this.EvaluatorId = evaluatorId;
+            this.ReviewerIds = reviewerIds;
+            this.ScoreTypeIds = scoreTypeIds;
+            this.AutoRules = autoRules;
+            this.VisibleFields = visibleFields;
+            this.ShareLinkToken = shareLinkToken;
+            this.ItemCounts = itemCounts;
+            this.AgentName = agentName;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -181,6 +195,48 @@ namespace HiroAi.Model
         public DateTime UpdatedAt { get; set; }
 
         /// <summary>
+        /// Gets or Sets ReviewerIds
+        /// </summary>
+        [DataMember(Name = "reviewer_ids", EmitDefaultValue = false)]
+        public List<Guid> ReviewerIds { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ScoreTypeIds
+        /// </summary>
+        [DataMember(Name = "score_type_ids", EmitDefaultValue = false)]
+        public List<Guid> ScoreTypeIds { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AutoRules
+        /// </summary>
+        [DataMember(Name = "auto_rules", EmitDefaultValue = true)]
+        public AutoRules AutoRules { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VisibleFields
+        /// </summary>
+        [DataMember(Name = "visible_fields", EmitDefaultValue = false)]
+        public List<ReviewField> VisibleFields { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ShareLinkToken
+        /// </summary>
+        [DataMember(Name = "share_link_token", EmitDefaultValue = true)]
+        public string ShareLinkToken { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ItemCounts
+        /// </summary>
+        [DataMember(Name = "item_counts", EmitDefaultValue = true)]
+        public ReviewItemCounts ItemCounts { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AgentName
+        /// </summary>
+        [DataMember(Name = "agent_name", EmitDefaultValue = true)]
+        public string AgentName { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -208,6 +264,13 @@ namespace HiroAi.Model
             sb.Append("  EvaluatorId: ").Append(EvaluatorId).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
+            sb.Append("  ReviewerIds: ").Append(ReviewerIds).Append("\n");
+            sb.Append("  ScoreTypeIds: ").Append(ScoreTypeIds).Append("\n");
+            sb.Append("  AutoRules: ").Append(AutoRules).Append("\n");
+            sb.Append("  VisibleFields: ").Append(VisibleFields).Append("\n");
+            sb.Append("  ShareLinkToken: ").Append(ShareLinkToken).Append("\n");
+            sb.Append("  ItemCounts: ").Append(ItemCounts).Append("\n");
+            sb.Append("  AgentName: ").Append(AgentName).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

@@ -37,7 +37,7 @@ namespace HiroAi.Model
         /// </summary>
         /// <param name="persona">persona.</param>
         /// <param name="config">config.</param>
-        /// <param name="actionPolicy">actionPolicy.</param>
+        /// <param name="actionPolicy">A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;..</param>
         /// <param name="budgetUsd">budgetUsd.</param>
         public InstanceUpdate(string persona = default, Dictionary<string, Object> config = default, Dictionary<string, Object> actionPolicy = default, BudgetUsd1 budgetUsd = default)
         {
@@ -61,8 +61,9 @@ namespace HiroAi.Model
         public Dictionary<string, Object> Config { get; set; }
 
         /// <summary>
-        /// Gets or Sets ActionPolicy
+        /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
         /// </summary>
+        /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
         [DataMember(Name = "action_policy", EmitDefaultValue = true)]
         public Dictionary<string, Object> ActionPolicy { get; set; }
 

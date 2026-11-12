@@ -74,7 +74,7 @@ Assert(list.Count == 1 && list[0].Name == "Example" && list[0].SystemPrompt == "
 recorder.Status = HttpStatusCode.Unauthorized;
 recorder.ResponseBody = "{\"error\":{\"code\":\"unauthorized\",\"message\":\"Invalid token\"}}";
 try { await agents.ListAgentsV1AgentsGetAsync(); throw new Exception("Expected ApiException"); }
-catch (ApiException ex) { Assert(ex.ErrorCode == 401, "401 status"); }
+catch (ApiException ex) { Assert(ex.ErrorCode == 401 && ex.HiroCode == "unauthorized" && ex.HiroMessage == "Invalid token", "401 status and Hiro code"); }
 using var cancelled = new CancellationTokenSource();
 cancelled.Cancel();
 try { await agents.ListAgentsV1AgentsGetAsync(cancellationToken: cancelled.Token); throw new Exception("Expected cancellation"); }
@@ -112,6 +112,8 @@ using var agentEvents = new AgentEventsApi(http, configuration);
 await foreach (var _ in agentEvents.StreamAgentEventsAsync(Guid.Empty, lastEventId: "7")) { }
 Assert(recorder.Last!.Method == "GET" && recorder.Last.Path == "/v1/agents/*/events/stream", "Agent events stream");
 
+var signalChecks = await SignalTests.RunAsync(recorder, http, configuration);
+
 var manifest = JsonSerializer.Serialize(new
 {
     facade = recorder.Operations.Select(o => o[(o.IndexOf(' ') + 1)..]).Distinct().Order(StringComparer.Ordinal).ToArray(),
@@ -123,7 +125,7 @@ if (System.Environment.GetEnvironmentVariable("UPDATE_SDK_COVERAGE") == "1")
 else
     Assert(File.Exists(manifestPath) && File.ReadAllText(manifestPath).Replace("\r\n", "\n") == manifest,
         "Coverage is stale. Run UPDATE_SDK_COVERAGE=1 dotnet run --project tests/HiroAi.CoverageTests.csproj");
-Console.WriteLine($"PASS: {methods} generated methods; {expected.Count} operations; {recorder.Operations.Select(o => o[(o.IndexOf(' ') + 1)..]).Distinct().Count()} paths; response/auth/error/cancellation checks.");
+Console.WriteLine($"PASS: {methods} generated methods; {expected.Count} operations; {recorder.Operations.Select(o => o[(o.IndexOf(' ') + 1)..]).Distinct().Count()} paths; response/auth/error/cancellation checks; {signalChecks} signal/error-code checks.");
 
 static string NormalizeTemplate(string path) => string.Join("/", path.Split('/').Select(p => p.StartsWith('{') && p.EndsWith('}') ? "*" : p));
 static void Assert(bool condition, string message) { if (!condition) throw new Exception(message); }
@@ -162,7 +164,10 @@ public class TransportProbe : DispatchProxy
         return Task.FromResult(new ApiResponse<List<AgentOut>>(HttpStatusCode.OK, new List<AgentOut>()));
     }
 }
-sealed record Observation(string Method, string Path, string? Authorization, string? Body);
+sealed record Observation(string Method, string Path, string? Authorization, string? Body)
+{
+    public string? LastEventId { get; init; }
+}
 sealed class Recorder : HttpMessageHandler
 {
     private readonly (Regex Pattern, string Path, HashSet<string> Methods)[] routes;
@@ -185,7 +190,10 @@ sealed class Recorder : HttpMessageHandler
         var matches = routes.Where(r => r.Methods.Contains(request.Method.Method) && r.Pattern.IsMatch(rawPath)).ToArray();
         var path = matches.Length == 0 ? rawPath : matches[0].Path;
         Last = new(request.Method.Method, path, request.Headers.Authorization?.ToString(),
-            request.Content == null ? null : await request.Content.ReadAsStringAsync(cancellationToken));
+            request.Content == null ? null : await request.Content.ReadAsStringAsync(cancellationToken))
+        {
+            LastEventId = request.Headers.TryGetValues("Last-Event-ID", out var lastEventIds) ? lastEventIds.Single() : null
+        };
         if (RecordOnly)
         {
             Operations.Add(request.Method.Method + " " + path);

@@ -80,7 +80,19 @@ namespace HiroAi.Model
         /// <param name="executingSubagentId">executingSubagentId.</param>
         /// <param name="attributes">attributes.</param>
         /// <param name="payloadCaptured">payloadCaptured (default to false).</param>
-        public SpanOut(Guid id = default, Guid runId = default, Guid? parentSpanId = default, int seq = default, string kind = default, string name = default, Dictionary<string, Object> input = default, Dictionary<string, Object> output = default, int tokens = default, int promptTokens = 0, int completionTokens = 0, decimal? costUsd = default, int latencyMs = default, int? ttftMs = default, DateTime? startedAt = default, List<string> tags = default, string error = default, bool livemode = default, DateTime createdAt = default, string outcome = @"ok", string operation = default, DateTime? endedAt = default, int exclusiveTokens = 0, int inclusiveTokens = 0, decimal? exclusiveCostUsd = default, decimal? inclusiveCostUsd = default, string errorCategory = default, string errorCode = default, string errorFingerprint = default, string resourceType = default, string resourceId = default, string resourceName = default, string resourceRevision = default, string resourceOrigin = default, Guid? executingSubagentId = default, Dictionary<string, Object> attributes = default, bool payloadCaptured = false)
+        /// <param name="cachedTokens">cachedTokens (default to 0).</param>
+        /// <param name="reasoningTokens">reasoningTokens (default to 0).</param>
+        /// <param name="provider">provider.</param>
+        /// <param name="costSource">costSource.</param>
+        /// <param name="exceptionType">exceptionType.</param>
+        /// <param name="traceback">traceback.</param>
+        /// <param name="events">events.</param>
+        /// <param name="isInternal">isInternal (default to false).</param>
+        /// <param name="promptVersionId">promptVersionId.</param>
+        /// <param name="promptName">promptName.</param>
+        /// <param name="promptVersion">promptVersion.</param>
+        /// <param name="counts">counts.</param>
+        public SpanOut(Guid id = default, Guid runId = default, Guid? parentSpanId = default, int seq = default, string kind = default, string name = default, Dictionary<string, Object> input = default, Dictionary<string, Object> output = default, int tokens = default, int promptTokens = 0, int completionTokens = 0, decimal? costUsd = default, int latencyMs = default, int? ttftMs = default, DateTime? startedAt = default, List<string> tags = default, string error = default, bool livemode = default, DateTime createdAt = default, string outcome = @"ok", string operation = default, DateTime? endedAt = default, int exclusiveTokens = 0, int inclusiveTokens = 0, decimal? exclusiveCostUsd = default, decimal? inclusiveCostUsd = default, string errorCategory = default, string errorCode = default, string errorFingerprint = default, string resourceType = default, string resourceId = default, string resourceName = default, string resourceRevision = default, string resourceOrigin = default, Guid? executingSubagentId = default, Dictionary<string, Object> attributes = default, bool payloadCaptured = false, int cachedTokens = 0, int reasoningTokens = 0, string provider = default, string costSource = default, string exceptionType = default, string traceback = default, List<Dictionary<string, Object>> events = default, bool isInternal = false, Guid? promptVersionId = default, string promptName = default, int? promptVersion = default, StepCountsOut counts = default)
         {
             this.Id = id;
             this.RunId = runId;
@@ -155,6 +167,18 @@ namespace HiroAi.Model
             this.ExecutingSubagentId = executingSubagentId;
             this.Attributes = attributes;
             this.PayloadCaptured = payloadCaptured;
+            this.CachedTokens = cachedTokens;
+            this.ReasoningTokens = reasoningTokens;
+            this.Provider = provider;
+            this.CostSource = costSource;
+            this.ExceptionType = exceptionType;
+            this.Traceback = traceback;
+            this.Events = events;
+            this.IsInternal = isInternal;
+            this.PromptVersionId = promptVersionId;
+            this.PromptName = promptName;
+            this.PromptVersion = promptVersion;
+            this.Counts = counts;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -381,6 +405,78 @@ namespace HiroAi.Model
         public bool PayloadCaptured { get; set; }
 
         /// <summary>
+        /// Gets or Sets CachedTokens
+        /// </summary>
+        [DataMember(Name = "cached_tokens", EmitDefaultValue = false)]
+        public int CachedTokens { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ReasoningTokens
+        /// </summary>
+        [DataMember(Name = "reasoning_tokens", EmitDefaultValue = false)]
+        public int ReasoningTokens { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Provider
+        /// </summary>
+        [DataMember(Name = "provider", EmitDefaultValue = true)]
+        public string Provider { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CostSource
+        /// </summary>
+        [DataMember(Name = "cost_source", EmitDefaultValue = true)]
+        public string CostSource { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ExceptionType
+        /// </summary>
+        [DataMember(Name = "exception_type", EmitDefaultValue = true)]
+        public string ExceptionType { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Traceback
+        /// </summary>
+        [DataMember(Name = "traceback", EmitDefaultValue = true)]
+        public string Traceback { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Events
+        /// </summary>
+        [DataMember(Name = "events", EmitDefaultValue = false)]
+        public List<Dictionary<string, Object>> Events { get; set; }
+
+        /// <summary>
+        /// Gets or Sets IsInternal
+        /// </summary>
+        [DataMember(Name = "is_internal", EmitDefaultValue = true)]
+        public bool IsInternal { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PromptVersionId
+        /// </summary>
+        [DataMember(Name = "prompt_version_id", EmitDefaultValue = true)]
+        public Guid? PromptVersionId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PromptName
+        /// </summary>
+        [DataMember(Name = "prompt_name", EmitDefaultValue = true)]
+        public string PromptName { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PromptVersion
+        /// </summary>
+        [DataMember(Name = "prompt_version", EmitDefaultValue = true)]
+        public int? PromptVersion { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Counts
+        /// </summary>
+        [DataMember(Name = "counts", EmitDefaultValue = true)]
+        public StepCountsOut Counts { get; set; }
+
+        /// <summary>
         /// &#x60;&#x60;error&#x60;&#x60; when the step failed, else &#x60;&#x60;success&#x60;&#x60; — the trace view&#39;s status.
         /// </summary>
         /// <value>&#x60;&#x60;error&#x60;&#x60; when the step failed, else &#x60;&#x60;success&#x60;&#x60; — the trace view&#39;s status.</value>
@@ -461,6 +557,18 @@ namespace HiroAi.Model
             sb.Append("  ExecutingSubagentId: ").Append(ExecutingSubagentId).Append("\n");
             sb.Append("  Attributes: ").Append(Attributes).Append("\n");
             sb.Append("  PayloadCaptured: ").Append(PayloadCaptured).Append("\n");
+            sb.Append("  CachedTokens: ").Append(CachedTokens).Append("\n");
+            sb.Append("  ReasoningTokens: ").Append(ReasoningTokens).Append("\n");
+            sb.Append("  Provider: ").Append(Provider).Append("\n");
+            sb.Append("  CostSource: ").Append(CostSource).Append("\n");
+            sb.Append("  ExceptionType: ").Append(ExceptionType).Append("\n");
+            sb.Append("  Traceback: ").Append(Traceback).Append("\n");
+            sb.Append("  Events: ").Append(Events).Append("\n");
+            sb.Append("  IsInternal: ").Append(IsInternal).Append("\n");
+            sb.Append("  PromptVersionId: ").Append(PromptVersionId).Append("\n");
+            sb.Append("  PromptName: ").Append(PromptName).Append("\n");
+            sb.Append("  PromptVersion: ").Append(PromptVersion).Append("\n");
+            sb.Append("  Counts: ").Append(Counts).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  GenAi: ").Append(GenAi).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");

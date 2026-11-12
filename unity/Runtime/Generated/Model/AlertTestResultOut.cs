@@ -38,6 +38,18 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
         public OutboxStatus Status { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Destination
+        /// </summary>
+        [DataMember(Name = "destination", IsRequired = true, EmitDefaultValue = true)]
+        public AlertDestination Destination { get; set; }
+
+        /// <summary>
+        /// Gets or Sets EventType
+        /// </summary>
+        [DataMember(Name = "event_type", IsRequired = true, EmitDefaultValue = true)]
+        public AlertEventType EventType { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="AlertTestResultOut" /> class.
         /// </summary>
@@ -53,7 +65,10 @@ namespace HiroAi.Model
         /// <param name="status">status (required).</param>
         /// <param name="delivered">delivered (required).</param>
         /// <param name="error">error (required).</param>
-        public AlertTestResultOut(Guid outboxEventId = default, OutboxStatus status = default, bool delivered = default, string error = default)
+        /// <param name="destination">destination (required).</param>
+        /// <param name="eventType">eventType (required).</param>
+        /// <param name="payload">payload (required).</param>
+        public AlertTestResultOut(Guid outboxEventId = default, OutboxStatus status = default, bool delivered = default, string error = default, AlertDestination destination = default, AlertEventType eventType = default, Dictionary<string, Object> payload = default)
         {
             this.OutboxEventId = outboxEventId;
             this.Status = status;
@@ -64,6 +79,14 @@ namespace HiroAi.Model
                 throw new ArgumentNullException("error is a required property for AlertTestResultOut and cannot be null");
             }
             this.Error = error;
+            this.Destination = destination;
+            this.EventType = eventType;
+            // to ensure "payload" is required (not null)
+            if (payload == null)
+            {
+                throw new ArgumentNullException("payload is a required property for AlertTestResultOut and cannot be null");
+            }
+            this.Payload = payload;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -86,6 +109,12 @@ namespace HiroAi.Model
         public string Error { get; set; }
 
         /// <summary>
+        /// Gets or Sets Payload
+        /// </summary>
+        [DataMember(Name = "payload", IsRequired = true, EmitDefaultValue = true)]
+        public Dictionary<string, Object> Payload { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -103,6 +132,9 @@ namespace HiroAi.Model
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Delivered: ").Append(Delivered).Append("\n");
             sb.Append("  Error: ").Append(Error).Append("\n");
+            sb.Append("  Destination: ").Append(Destination).Append("\n");
+            sb.Append("  EventType: ").Append(EventType).Append("\n");
+            sb.Append("  Payload: ").Append(Payload).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

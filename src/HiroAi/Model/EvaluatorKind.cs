@@ -49,7 +49,25 @@ namespace HiroAi.Model
         /// Enum Code for value: code
         /// </summary>
         [EnumMember(Value = "code")]
-        Code = 3
+        Code = 3,
+
+        /// <summary>
+        /// Enum AgentJudge for value: agent_judge
+        /// </summary>
+        [EnumMember(Value = "agent_judge")]
+        AgentJudge = 4,
+
+        /// <summary>
+        /// Enum Classifier for value: classifier
+        /// </summary>
+        [EnumMember(Value = "classifier")]
+        Classifier = 5,
+
+        /// <summary>
+        /// Enum Jury for value: jury
+        /// </summary>
+        [EnumMember(Value = "jury")]
+        Jury = 6
     }
 
 }

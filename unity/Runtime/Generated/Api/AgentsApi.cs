@@ -28,6 +28,28 @@ namespace HiroAi.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Agent Briefing
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>AgentBriefingOut</returns>
+        AgentBriefingOut AgentBriefingV1AgentsAgentIdBriefingGet(Guid agentId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Agent Briefing
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of AgentBriefingOut</returns>
+        ApiResponse<AgentBriefingOut> AgentBriefingV1AgentsAgentIdBriefingGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Apply Fix All
         /// </summary>
         /// <remarks>
@@ -798,7 +820,7 @@ namespace HiroAi.Api
         /// Update Agent Key
         /// </summary>
         /// <remarks>
-        /// Rename one of this agent&#39;s keys or replace its IP allowlist.
+        /// Rename one of this agent&#39;s keys or replace its IP, website (origin) allowlists and cap.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -813,7 +835,7 @@ namespace HiroAi.Api
         /// Update Agent Key
         /// </summary>
         /// <remarks>
-        /// Rename one of this agent&#39;s keys or replace its IP allowlist.
+        /// Rename one of this agent&#39;s keys or replace its IP, website (origin) allowlists and cap.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -915,6 +937,33 @@ namespace HiroAi.Api
     public interface IAgentsApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Agent Briefing
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AgentBriefingOut</returns>
+        System.Threading.Tasks.Task<AgentBriefingOut> AgentBriefingV1AgentsAgentIdBriefingGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Agent Briefing
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AgentBriefingOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AgentBriefingOut>> AgentBriefingV1AgentsAgentIdBriefingGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Apply Fix All
         /// </summary>
@@ -1744,7 +1793,7 @@ namespace HiroAi.Api
         /// Update Agent Key
         /// </summary>
         /// <remarks>
-        /// Rename one of this agent&#39;s keys or replace its IP allowlist.
+        /// Rename one of this agent&#39;s keys or replace its IP, website (origin) allowlists and cap.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1760,7 +1809,7 @@ namespace HiroAi.Api
         /// Update Agent Key
         /// </summary>
         /// <remarks>
-        /// Rename one of this agent&#39;s keys or replace its IP allowlist.
+        /// Rename one of this agent&#39;s keys or replace its IP, website (origin) allowlists and cap.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2071,6 +2120,149 @@ namespace HiroAi.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Agent Briefing 
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>AgentBriefingOut</returns>
+        public AgentBriefingOut AgentBriefingV1AgentsAgentIdBriefingGet(Guid agentId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<AgentBriefingOut> localVarResponse = AgentBriefingV1AgentsAgentIdBriefingGetWithHttpInfo(agentId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Agent Briefing 
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of AgentBriefingOut</returns>
+        public HiroAi.Client.ApiResponse<AgentBriefingOut> AgentBriefingV1AgentsAgentIdBriefingGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<AgentBriefingOut>("/v1/agents/{agent_id}/briefing", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AgentBriefingV1AgentsAgentIdBriefingGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Agent Briefing 
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AgentBriefingOut</returns>
+        public async System.Threading.Tasks.Task<AgentBriefingOut> AgentBriefingV1AgentsAgentIdBriefingGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<AgentBriefingOut> localVarResponse = await AgentBriefingV1AgentsAgentIdBriefingGetWithHttpInfoAsync(agentId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Agent Briefing 
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AgentBriefingOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<AgentBriefingOut>> AgentBriefingV1AgentsAgentIdBriefingGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<AgentBriefingOut>("/v1/agents/{agent_id}/briefing", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AgentBriefingV1AgentsAgentIdBriefingGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>
@@ -6493,7 +6685,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Update Agent Key Rename one of this agent&#39;s keys or replace its IP allowlist.
+        /// Update Agent Key Rename one of this agent&#39;s keys or replace its IP, website (origin) allowlists and cap.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -6509,7 +6701,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Update Agent Key Rename one of this agent&#39;s keys or replace its IP allowlist.
+        /// Update Agent Key Rename one of this agent&#39;s keys or replace its IP, website (origin) allowlists and cap.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -6573,7 +6765,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Update Agent Key Rename one of this agent&#39;s keys or replace its IP allowlist.
+        /// Update Agent Key Rename one of this agent&#39;s keys or replace its IP, website (origin) allowlists and cap.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -6590,7 +6782,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Update Agent Key Rename one of this agent&#39;s keys or replace its IP allowlist.
+        /// Update Agent Key Rename one of this agent&#39;s keys or replace its IP, website (origin) allowlists and cap.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>

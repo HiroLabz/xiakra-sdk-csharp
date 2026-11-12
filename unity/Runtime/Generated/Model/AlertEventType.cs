@@ -85,7 +85,55 @@ namespace HiroAi.Model
         /// Enum QualityCheckFailed for value: quality_check_failed
         /// </summary>
         [EnumMember(Value = "quality_check_failed")]
-        QualityCheckFailed = 9
+        QualityCheckFailed = 9,
+
+        /// <summary>
+        /// Enum LiveScoreBelow for value: live_score_below
+        /// </summary>
+        [EnumMember(Value = "live_score_below")]
+        LiveScoreBelow = 10,
+
+        /// <summary>
+        /// Enum AverageScoreBelow for value: average_score_below
+        /// </summary>
+        [EnumMember(Value = "average_score_below")]
+        AverageScoreBelow = 11,
+
+        /// <summary>
+        /// Enum HumanScoreBelow for value: human_score_below
+        /// </summary>
+        [EnumMember(Value = "human_score_below")]
+        HumanScoreBelow = 12,
+
+        /// <summary>
+        /// Enum ConversationScoreBelow for value: conversation_score_below
+        /// </summary>
+        [EnumMember(Value = "conversation_score_below")]
+        ConversationScoreBelow = 13,
+
+        /// <summary>
+        /// Enum GuardrailTriggered for value: guardrail_triggered
+        /// </summary>
+        [EnumMember(Value = "guardrail_triggered")]
+        GuardrailTriggered = 14,
+
+        /// <summary>
+        /// Enum PromptVersionLive for value: prompt_version_live
+        /// </summary>
+        [EnumMember(Value = "prompt_version_live")]
+        PromptVersionLive = 15,
+
+        /// <summary>
+        /// Enum TestRunFinished for value: test_run_finished
+        /// </summary>
+        [EnumMember(Value = "test_run_finished")]
+        TestRunFinished = 16,
+
+        /// <summary>
+        /// Enum CheckFailed for value: check_failed
+        /// </summary>
+        [EnumMember(Value = "check_failed")]
+        CheckFailed = 17
     }
 
 }

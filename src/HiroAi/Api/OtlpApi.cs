@@ -96,6 +96,95 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of Dictionary&lt;string, Object&gt;</returns>
         ApiResponse<Dictionary<string, Object>> ExportTracesV1OtlpV1TracesPostWithHttpInfo(string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Get Run Attachment Content
+        /// </summary>
+        /// <remarks>
+        /// The attachment&#39;s bytes with its stored media type.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns></returns>
+        void GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGet(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Get Run Attachment Content
+        /// </summary>
+        /// <remarks>
+        /// The attachment&#39;s bytes with its stored media type.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        ApiResponse<Object> GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfo(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// List Run Attachments
+        /// </summary>
+        /// <remarks>
+        /// Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>List&lt;SpanAttachmentOut&gt;</returns>
+        List<SpanAttachmentOut> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGet(Guid agentId, Guid runId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// List Run Attachments
+        /// </summary>
+        /// <remarks>
+        /// Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of List&lt;SpanAttachmentOut&gt;</returns>
+        ApiResponse<List<SpanAttachmentOut>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfo(Guid agentId, Guid runId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Upload Attachment
+        /// </summary>
+        /// <remarks>
+        /// Store one attachment; a repeat of the same bytes for the same step is a no-op.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="file"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="name"> (optional)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <returns>SpanAttachmentOut</returns>
+        SpanAttachmentOut UploadAttachmentV1OtlpV1AttachmentsPost(string traceId, string spanId, FileParameter file, string authorization = default, string xApiKey = default, string name = default, Guid? agentId = default);
+
+        /// <summary>
+        /// Upload Attachment
+        /// </summary>
+        /// <remarks>
+        /// Store one attachment; a repeat of the same bytes for the same step is a no-op.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="file"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="name"> (optional)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <returns>ApiResponse of SpanAttachmentOut</returns>
+        ApiResponse<SpanAttachmentOut> UploadAttachmentV1OtlpV1AttachmentsPostWithHttpInfo(string traceId, string spanId, FileParameter file, string authorization = default, string xApiKey = default, string name = default, Guid? agentId = default);
         #endregion Synchronous Operations
     }
 
@@ -180,6 +269,101 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Dictionary&lt;string, Object&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<Dictionary<string, Object>>> ExportTracesV1OtlpV1TracesPostWithHttpInfoAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get Run Attachment Content
+        /// </summary>
+        /// <remarks>
+        /// The attachment&#39;s bytes with its stored media type.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        System.Threading.Tasks.Task GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetAsync(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Run Attachment Content
+        /// </summary>
+        /// <remarks>
+        /// The attachment&#39;s bytes with its stored media type.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfoAsync(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List Run Attachments
+        /// </summary>
+        /// <remarks>
+        /// Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;SpanAttachmentOut&gt;</returns>
+        System.Threading.Tasks.Task<List<SpanAttachmentOut>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List Run Attachments
+        /// </summary>
+        /// <remarks>
+        /// Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;SpanAttachmentOut&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<SpanAttachmentOut>>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfoAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Upload Attachment
+        /// </summary>
+        /// <remarks>
+        /// Store one attachment; a repeat of the same bytes for the same step is a no-op.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="file"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="name"> (optional)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SpanAttachmentOut</returns>
+        System.Threading.Tasks.Task<SpanAttachmentOut> UploadAttachmentV1OtlpV1AttachmentsPostAsync(string traceId, string spanId, FileParameter file, string authorization = default, string xApiKey = default, string name = default, Guid? agentId = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Upload Attachment
+        /// </summary>
+        /// <remarks>
+        /// Store one attachment; a repeat of the same bytes for the same step is a no-op.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="file"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="name"> (optional)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SpanAttachmentOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<SpanAttachmentOut>> UploadAttachmentV1OtlpV1AttachmentsPostWithHttpInfoAsync(string traceId, string spanId, FileParameter file, string authorization = default, string xApiKey = default, string name = default, Guid? agentId = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -798,6 +982,513 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ExportTracesV1OtlpV1TracesPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Run Attachment Content The attachment&#39;s bytes with its stored media type.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns></returns>
+        public void GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGet(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default)
+        {
+            GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfo(agentId, runId, attachmentId, authorization, xApiKey);
+        }
+
+        /// <summary>
+        /// Get Run Attachment Content The attachment&#39;s bytes with its stored media type.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        public HiroAi.Client.ApiResponse<Object> GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfo(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("attachment_id", HiroAi.Client.ClientUtils.ParameterToString(attachmentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<Object>("/v1/agents/{agent_id}/runs/{run_id}/attachments/{attachment_id}/content", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Run Attachment Content The attachment&#39;s bytes with its stored media type.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        public async System.Threading.Tasks.Task GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetAsync(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            await GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfoAsync(agentId, runId, attachmentId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get Run Attachment Content The attachment&#39;s bytes with its stored media type.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<Object>> GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfoAsync(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("attachment_id", HiroAi.Client.ClientUtils.ParameterToString(attachmentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<Object>("/v1/agents/{agent_id}/runs/{run_id}/attachments/{attachment_id}/content", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Run Attachments Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>List&lt;SpanAttachmentOut&gt;</returns>
+        public List<SpanAttachmentOut> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGet(Guid agentId, Guid runId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<List<SpanAttachmentOut>> localVarResponse = ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfo(agentId, runId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Run Attachments Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of List&lt;SpanAttachmentOut&gt;</returns>
+        public HiroAi.Client.ApiResponse<List<SpanAttachmentOut>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfo(Guid agentId, Guid runId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<List<SpanAttachmentOut>>("/v1/agents/{agent_id}/runs/{run_id}/attachments", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Run Attachments Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;SpanAttachmentOut&gt;</returns>
+        public async System.Threading.Tasks.Task<List<SpanAttachmentOut>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<List<SpanAttachmentOut>> localVarResponse = await ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfoAsync(agentId, runId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Run Attachments Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;SpanAttachmentOut&gt;)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<List<SpanAttachmentOut>>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfoAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<List<SpanAttachmentOut>>("/v1/agents/{agent_id}/runs/{run_id}/attachments", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Upload Attachment Store one attachment; a repeat of the same bytes for the same step is a no-op.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="file"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="name"> (optional)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <returns>SpanAttachmentOut</returns>
+        public SpanAttachmentOut UploadAttachmentV1OtlpV1AttachmentsPost(string traceId, string spanId, FileParameter file, string authorization = default, string xApiKey = default, string name = default, Guid? agentId = default)
+        {
+            HiroAi.Client.ApiResponse<SpanAttachmentOut> localVarResponse = UploadAttachmentV1OtlpV1AttachmentsPostWithHttpInfo(traceId, spanId, file, authorization, xApiKey, name, agentId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Upload Attachment Store one attachment; a repeat of the same bytes for the same step is a no-op.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="file"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="name"> (optional)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <returns>ApiResponse of SpanAttachmentOut</returns>
+        public HiroAi.Client.ApiResponse<SpanAttachmentOut> UploadAttachmentV1OtlpV1AttachmentsPostWithHttpInfo(string traceId, string spanId, FileParameter file, string authorization = default, string xApiKey = default, string name = default, Guid? agentId = default)
+        {
+            // verify the required parameter 'traceId' is set
+            if (traceId == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'traceId' when calling OtlpApi->UploadAttachmentV1OtlpV1AttachmentsPost");
+
+            // verify the required parameter 'spanId' is set
+            if (spanId == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'spanId' when calling OtlpApi->UploadAttachmentV1OtlpV1AttachmentsPost");
+
+            // verify the required parameter 'file' is set
+            if (file == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'file' when calling OtlpApi->UploadAttachmentV1OtlpV1AttachmentsPost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "multipart/form-data"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.FormParameters.Add("trace_id", HiroAi.Client.ClientUtils.ParameterToString(traceId)); // form parameter
+            localVarRequestOptions.FormParameters.Add("span_id", HiroAi.Client.ClientUtils.ParameterToString(spanId)); // form parameter
+            localVarRequestOptions.FileParameters.Add("file", file);
+            if (name != null)
+            {
+                localVarRequestOptions.FormParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // form parameter
+            }
+            if (agentId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // form parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<SpanAttachmentOut>("/v1/otlp/v1/attachments", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UploadAttachmentV1OtlpV1AttachmentsPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Upload Attachment Store one attachment; a repeat of the same bytes for the same step is a no-op.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="file"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="name"> (optional)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SpanAttachmentOut</returns>
+        public async System.Threading.Tasks.Task<SpanAttachmentOut> UploadAttachmentV1OtlpV1AttachmentsPostAsync(string traceId, string spanId, FileParameter file, string authorization = default, string xApiKey = default, string name = default, Guid? agentId = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<SpanAttachmentOut> localVarResponse = await UploadAttachmentV1OtlpV1AttachmentsPostWithHttpInfoAsync(traceId, spanId, file, authorization, xApiKey, name, agentId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Upload Attachment Store one attachment; a repeat of the same bytes for the same step is a no-op.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="file"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="name"> (optional)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SpanAttachmentOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<SpanAttachmentOut>> UploadAttachmentV1OtlpV1AttachmentsPostWithHttpInfoAsync(string traceId, string spanId, FileParameter file, string authorization = default, string xApiKey = default, string name = default, Guid? agentId = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'traceId' is set
+            if (traceId == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'traceId' when calling OtlpApi->UploadAttachmentV1OtlpV1AttachmentsPost");
+
+            // verify the required parameter 'spanId' is set
+            if (spanId == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'spanId' when calling OtlpApi->UploadAttachmentV1OtlpV1AttachmentsPost");
+
+            // verify the required parameter 'file' is set
+            if (file == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'file' when calling OtlpApi->UploadAttachmentV1OtlpV1AttachmentsPost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "multipart/form-data"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.FormParameters.Add("trace_id", HiroAi.Client.ClientUtils.ParameterToString(traceId)); // form parameter
+            localVarRequestOptions.FormParameters.Add("span_id", HiroAi.Client.ClientUtils.ParameterToString(spanId)); // form parameter
+            localVarRequestOptions.FileParameters.Add("file", file);
+            if (name != null)
+            {
+                localVarRequestOptions.FormParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // form parameter
+            }
+            if (agentId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // form parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<SpanAttachmentOut>("/v1/otlp/v1/attachments", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UploadAttachmentV1OtlpV1AttachmentsPost", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

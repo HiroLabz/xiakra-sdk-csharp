@@ -73,7 +73,9 @@ namespace HiroAi.Model
         /// <param name="runStatus">runStatus (required).</param>
         /// <param name="runSource">runSource (required).</param>
         /// <param name="runModule">runModule (required).</param>
-        public TraceSpanSummary(Guid id = default, Guid runId = default, Guid? parentSpanId = default, Guid agentId = default, Guid? conversationId = default, int seq = default, string kind = default, string name = default, bool hasError = default, string errorCategory = default, string status = default, string operation = default, string resourceType = default, string resourceId = default, string resourceName = default, string resourceRevision = default, string resourceOrigin = default, Guid? executingSubagentId = default, int exclusiveTokens = default, int inclusiveTokens = default, decimal? exclusiveCostUsd = default, decimal? inclusiveCostUsd = default, int latencyMs = default, int? ttftMs = default, int tokens = default, int promptTokens = default, int completionTokens = default, decimal? costUsd = default, DateTime? startedAt = default, DateTime createdAt = default, string runStatus = default, string runSource = default, string runModule = default)
+        /// <param name="errorType">errorType.</param>
+        /// <param name="scores">scores.</param>
+        public TraceSpanSummary(Guid id = default, Guid runId = default, Guid? parentSpanId = default, Guid agentId = default, Guid? conversationId = default, int seq = default, string kind = default, string name = default, bool hasError = default, string errorCategory = default, string status = default, string operation = default, string resourceType = default, string resourceId = default, string resourceName = default, string resourceRevision = default, string resourceOrigin = default, Guid? executingSubagentId = default, int exclusiveTokens = default, int inclusiveTokens = default, decimal? exclusiveCostUsd = default, decimal? inclusiveCostUsd = default, int latencyMs = default, int? ttftMs = default, int tokens = default, int promptTokens = default, int completionTokens = default, decimal? costUsd = default, DateTime? startedAt = default, DateTime createdAt = default, string runStatus = default, string runSource = default, string runModule = default, string errorType = default, List<TraceSpanScore> scores = default)
         {
             this.Id = id;
             this.RunId = runId;
@@ -213,6 +215,8 @@ namespace HiroAi.Model
                 throw new ArgumentNullException("runModule is a required property for TraceSpanSummary and cannot be null");
             }
             this.RunModule = runModule;
+            this.ErrorType = errorType;
+            this.Scores = scores;
         }
 
         /// <summary>
@@ -414,6 +418,18 @@ namespace HiroAi.Model
         public string RunModule { get; set; }
 
         /// <summary>
+        /// Gets or Sets ErrorType
+        /// </summary>
+        [DataMember(Name = "error_type", EmitDefaultValue = true)]
+        public string ErrorType { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Scores
+        /// </summary>
+        [DataMember(Name = "scores", EmitDefaultValue = false)]
+        public List<TraceSpanScore> Scores { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -454,6 +470,8 @@ namespace HiroAi.Model
             sb.Append("  RunStatus: ").Append(RunStatus).Append("\n");
             sb.Append("  RunSource: ").Append(RunSource).Append("\n");
             sb.Append("  RunModule: ").Append(RunModule).Append("\n");
+            sb.Append("  ErrorType: ").Append(ErrorType).Append("\n");
+            sb.Append("  Scores: ").Append(Scores).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

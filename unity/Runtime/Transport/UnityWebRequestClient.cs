@@ -248,7 +248,10 @@ namespace HiroAi.Client
 
             while (true)
             {
-                await signal.WaitAsync(cancellationToken).ConfigureAwait(false);
+                // No ConfigureAwait(false): the continuation must resume on Unity's main thread,
+                // because it reads and aborts the UnityWebRequest and hands each frame to the
+                // caller; SemaphoreSlim would otherwise resume it on a thread-pool thread.
+                await signal.WaitAsync(cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
 
                 (string EventName, string Data)? item = null;
@@ -282,8 +285,12 @@ namespace HiroAi.Client
 
                 if ((int)request.responseCode >= 400)
                 {
+                    // The body is the API's {"error": {"code", "message"}}, so a refused chat
+                    // (402 budget_exceeded, 429 rate_limit_exceeded, 409 agents_paused ...)
+                    // carries its code in ApiException.HiroCode, as on the buffered path.
+                    var errorBody = handler.Text;
                     throw new ApiException((int)request.responseCode,
-                        "Error calling API: " + handler.Text);
+                        "Error calling API: " + errorBody, errorBody);
                 }
 
                 yield break;

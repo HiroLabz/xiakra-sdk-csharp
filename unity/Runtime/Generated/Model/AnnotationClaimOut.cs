@@ -27,11 +27,29 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// A claimed item with what the reviewer is grading, so the screen needs no second read.  Both excerpts are masked and capped like a test-set answer. The question is &#x60;&#x60;None&#x60;&#x60; when the conversation has no user turn for the run; the answer falls back to the run&#39;s snippet.
+    /// An item with everything the review screen shows, limited to the queue&#39;s visible fields.
     /// </summary>
     [DataContract(Name = "AnnotationClaimOut")]
     public partial class AnnotationClaimOut : IValidatableObject
     {
+
+        /// <summary>
+        /// Gets or Sets Source
+        /// </summary>
+        [DataMember(Name = "source", EmitDefaultValue = false)]
+        public ReviewItemSource? Source { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Status
+        /// </summary>
+        [DataMember(Name = "status", EmitDefaultValue = false)]
+        public ReviewItemStatus? Status { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Scope
+        /// </summary>
+        [DataMember(Name = "scope", EmitDefaultValue = false)]
+        public AnnotationScope? Scope { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="AnnotationClaimOut" /> class.
         /// </summary>
@@ -51,7 +69,21 @@ namespace HiroAi.Model
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="questionExcerpt">questionExcerpt.</param>
         /// <param name="answerExcerpt">answerExcerpt.</param>
-        public AnnotationClaimOut(Guid id = default, Guid queueId = default, Guid runId = default, Guid? conversationId = default, int completedCount = default, DateTime createdAt = default, string questionExcerpt = default, string answerExcerpt = default)
+        /// <param name="source">source.</param>
+        /// <param name="status">status.</param>
+        /// <param name="scope">scope.</param>
+        /// <param name="instructions">instructions.</param>
+        /// <param name="visibleFields">visibleFields.</param>
+        /// <param name="scoreTypes">scoreTypes.</param>
+        /// <param name="input">input.</param>
+        /// <param name="output">output.</param>
+        /// <param name="steps">steps.</param>
+        /// <param name="details">details.</param>
+        /// <param name="turns">turns.</param>
+        /// <param name="judge">judge.</param>
+        /// <param name="myAssignment">myAssignment.</param>
+        /// <param name="reviewers">reviewers.</param>
+        public AnnotationClaimOut(Guid id = default, Guid queueId = default, Guid runId = default, Guid? conversationId = default, int completedCount = default, DateTime createdAt = default, string questionExcerpt = default, string answerExcerpt = default, ReviewItemSource? source = default, ReviewItemStatus? status = default, AnnotationScope? scope = default, string instructions = default, List<ReviewField> visibleFields = default, List<ReviewScoreType> scoreTypes = default, string input = default, string output = default, List<ReviewStep> steps = default, ReviewDetails details = default, List<ReviewTurn> turns = default, List<ReviewJudgeScore> judge = default, ReviewAssignmentOut myAssignment = default, List<ReviewAssignmentOut> reviewers = default)
         {
             this.Id = id;
             this.QueueId = queueId;
@@ -66,6 +98,20 @@ namespace HiroAi.Model
             this.CreatedAt = createdAt;
             this.QuestionExcerpt = questionExcerpt;
             this.AnswerExcerpt = answerExcerpt;
+            this.Source = source;
+            this.Status = status;
+            this.Scope = scope;
+            this.Instructions = instructions;
+            this.VisibleFields = visibleFields;
+            this.ScoreTypes = scoreTypes;
+            this.Input = input;
+            this.Output = output;
+            this.Steps = steps;
+            this.Details = details;
+            this.Turns = turns;
+            this.Judge = judge;
+            this.MyAssignment = myAssignment;
+            this.Reviewers = reviewers;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -118,6 +164,72 @@ namespace HiroAi.Model
         public string AnswerExcerpt { get; set; }
 
         /// <summary>
+        /// Gets or Sets Instructions
+        /// </summary>
+        [DataMember(Name = "instructions", EmitDefaultValue = true)]
+        public string Instructions { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VisibleFields
+        /// </summary>
+        [DataMember(Name = "visible_fields", EmitDefaultValue = false)]
+        public List<ReviewField> VisibleFields { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ScoreTypes
+        /// </summary>
+        [DataMember(Name = "score_types", EmitDefaultValue = false)]
+        public List<ReviewScoreType> ScoreTypes { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Input
+        /// </summary>
+        [DataMember(Name = "input", EmitDefaultValue = true)]
+        public string Input { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Output
+        /// </summary>
+        [DataMember(Name = "output", EmitDefaultValue = true)]
+        public string Output { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Steps
+        /// </summary>
+        [DataMember(Name = "steps", EmitDefaultValue = false)]
+        public List<ReviewStep> Steps { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Details
+        /// </summary>
+        [DataMember(Name = "details", EmitDefaultValue = true)]
+        public ReviewDetails Details { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Turns
+        /// </summary>
+        [DataMember(Name = "turns", EmitDefaultValue = false)]
+        public List<ReviewTurn> Turns { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Judge
+        /// </summary>
+        [DataMember(Name = "judge", EmitDefaultValue = false)]
+        public List<ReviewJudgeScore> Judge { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MyAssignment
+        /// </summary>
+        [DataMember(Name = "my_assignment", EmitDefaultValue = true)]
+        public ReviewAssignmentOut MyAssignment { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Reviewers
+        /// </summary>
+        [DataMember(Name = "reviewers", EmitDefaultValue = false)]
+        public List<ReviewAssignmentOut> Reviewers { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -139,6 +251,20 @@ namespace HiroAi.Model
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  QuestionExcerpt: ").Append(QuestionExcerpt).Append("\n");
             sb.Append("  AnswerExcerpt: ").Append(AnswerExcerpt).Append("\n");
+            sb.Append("  Source: ").Append(Source).Append("\n");
+            sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  Scope: ").Append(Scope).Append("\n");
+            sb.Append("  Instructions: ").Append(Instructions).Append("\n");
+            sb.Append("  VisibleFields: ").Append(VisibleFields).Append("\n");
+            sb.Append("  ScoreTypes: ").Append(ScoreTypes).Append("\n");
+            sb.Append("  Input: ").Append(Input).Append("\n");
+            sb.Append("  Output: ").Append(Output).Append("\n");
+            sb.Append("  Steps: ").Append(Steps).Append("\n");
+            sb.Append("  Details: ").Append(Details).Append("\n");
+            sb.Append("  Turns: ").Append(Turns).Append("\n");
+            sb.Append("  Judge: ").Append(Judge).Append("\n");
+            sb.Append("  MyAssignment: ").Append(MyAssignment).Append("\n");
+            sb.Append("  Reviewers: ").Append(Reviewers).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

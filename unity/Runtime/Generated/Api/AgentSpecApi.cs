@@ -214,6 +214,33 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of AgentSpecValidationOut</returns>
         ApiResponse<AgentSpecValidationOut> ValidateAgentSpecV1AgentSpecsValidatePostWithHttpInfo(AgentSpecInput agentSpecInput, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Validate Spec For Agent
+        /// </summary>
+        /// <remarks>
+        /// Check a document against this agent, with the same rules Preview and Save apply.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="agentSpecInput"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>AgentSpecValidationOut</returns>
+        AgentSpecValidationOut ValidateSpecForAgentV1AgentsAgentIdSpecValidatePost(Guid agentId, AgentSpecInput agentSpecInput, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Validate Spec For Agent
+        /// </summary>
+        /// <remarks>
+        /// Check a document against this agent, with the same rules Preview and Save apply.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="agentSpecInput"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of AgentSpecValidationOut</returns>
+        ApiResponse<AgentSpecValidationOut> ValidateSpecForAgentV1AgentsAgentIdSpecValidatePostWithHttpInfo(Guid agentId, AgentSpecInput agentSpecInput, string authorization = default, string xApiKey = default);
         #endregion Synchronous Operations
     }
 
@@ -424,6 +451,35 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AgentSpecValidationOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<AgentSpecValidationOut>> ValidateAgentSpecV1AgentSpecsValidatePostWithHttpInfoAsync(AgentSpecInput agentSpecInput, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Validate Spec For Agent
+        /// </summary>
+        /// <remarks>
+        /// Check a document against this agent, with the same rules Preview and Save apply.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="agentSpecInput"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AgentSpecValidationOut</returns>
+        System.Threading.Tasks.Task<AgentSpecValidationOut> ValidateSpecForAgentV1AgentsAgentIdSpecValidatePostAsync(Guid agentId, AgentSpecInput agentSpecInput, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Validate Spec For Agent
+        /// </summary>
+        /// <remarks>
+        /// Check a document against this agent, with the same rules Preview and Save apply.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="agentSpecInput"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AgentSpecValidationOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AgentSpecValidationOut>> ValidateSpecForAgentV1AgentsAgentIdSpecValidatePostWithHttpInfoAsync(Guid agentId, AgentSpecInput agentSpecInput, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -1738,6 +1794,165 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ValidateAgentSpecV1AgentSpecsValidatePost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Validate Spec For Agent Check a document against this agent, with the same rules Preview and Save apply.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="agentSpecInput"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>AgentSpecValidationOut</returns>
+        public AgentSpecValidationOut ValidateSpecForAgentV1AgentsAgentIdSpecValidatePost(Guid agentId, AgentSpecInput agentSpecInput, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<AgentSpecValidationOut> localVarResponse = ValidateSpecForAgentV1AgentsAgentIdSpecValidatePostWithHttpInfo(agentId, agentSpecInput, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Validate Spec For Agent Check a document against this agent, with the same rules Preview and Save apply.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="agentSpecInput"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of AgentSpecValidationOut</returns>
+        public HiroAi.Client.ApiResponse<AgentSpecValidationOut> ValidateSpecForAgentV1AgentsAgentIdSpecValidatePostWithHttpInfo(Guid agentId, AgentSpecInput agentSpecInput, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'agentSpecInput' is set
+            if (agentSpecInput == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'agentSpecInput' when calling AgentSpecApi->ValidateSpecForAgentV1AgentsAgentIdSpecValidatePost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = agentSpecInput;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AgentSpecValidationOut>("/v1/agents/{agent_id}/spec/validate", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ValidateSpecForAgentV1AgentsAgentIdSpecValidatePost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Validate Spec For Agent Check a document against this agent, with the same rules Preview and Save apply.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="agentSpecInput"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AgentSpecValidationOut</returns>
+        public async System.Threading.Tasks.Task<AgentSpecValidationOut> ValidateSpecForAgentV1AgentsAgentIdSpecValidatePostAsync(Guid agentId, AgentSpecInput agentSpecInput, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<AgentSpecValidationOut> localVarResponse = await ValidateSpecForAgentV1AgentsAgentIdSpecValidatePostWithHttpInfoAsync(agentId, agentSpecInput, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Validate Spec For Agent Check a document against this agent, with the same rules Preview and Save apply.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="agentSpecInput"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AgentSpecValidationOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<AgentSpecValidationOut>> ValidateSpecForAgentV1AgentsAgentIdSpecValidatePostWithHttpInfoAsync(Guid agentId, AgentSpecInput agentSpecInput, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'agentSpecInput' is set
+            if (agentSpecInput == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'agentSpecInput' when calling AgentSpecApi->ValidateSpecForAgentV1AgentsAgentIdSpecValidatePost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = agentSpecInput;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AgentSpecValidationOut>("/v1/agents/{agent_id}/spec/validate", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ValidateSpecForAgentV1AgentsAgentIdSpecValidatePost", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

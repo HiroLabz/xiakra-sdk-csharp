@@ -44,6 +44,18 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "provider", IsRequired = true, EmitDefaultValue = true)]
         public PromptProvider Provider { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Kind
+        /// </summary>
+        [DataMember(Name = "kind", EmitDefaultValue = false)]
+        public PromptKind? Kind { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Engine
+        /// </summary>
+        [DataMember(Name = "engine", EmitDefaultValue = false)]
+        public PromptEngine? Engine { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="PromptOut" /> class.
         /// </summary>
@@ -64,9 +76,16 @@ namespace HiroAi.Model
         /// <param name="provider">provider (required).</param>
         /// <param name="description">description (required).</param>
         /// <param name="materializedRef">materializedRef (required).</param>
+        /// <param name="kind">kind.</param>
+        /// <param name="messages">messages.</param>
+        /// <param name="engine">engine.</param>
+        /// <param name="note">note.</param>
+        /// <param name="tags">tags.</param>
+        /// <param name="modelParams">modelParams.</param>
+        /// <param name="createdBy">createdBy.</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public PromptOut(Guid id = default, string name = default, int varVersion = default, string template = default, List<string> variables = default, PromptStatus status = default, PromptProvider provider = default, string description = default, string materializedRef = default, DateTime createdAt = default, DateTime updatedAt = default)
+        public PromptOut(Guid id = default, string name = default, int varVersion = default, string template = default, List<string> variables = default, PromptStatus status = default, PromptProvider provider = default, string description = default, string materializedRef = default, PromptKind? kind = default, List<PromptMessage> messages = default, PromptEngine? engine = default, string note = default, List<string> tags = default, Dictionary<string, Object> modelParams = default, Guid? createdBy = default, DateTime createdAt = default, DateTime updatedAt = default)
         {
             this.Id = id;
             // to ensure "name" is required (not null)
@@ -104,6 +123,13 @@ namespace HiroAi.Model
             this.MaterializedRef = materializedRef;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
+            this.Kind = kind;
+            this.Messages = messages;
+            this.Engine = engine;
+            this.Note = note;
+            this.Tags = tags;
+            this.ModelParams = modelParams;
+            this.CreatedBy = createdBy;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -150,6 +176,36 @@ namespace HiroAi.Model
         public string MaterializedRef { get; set; }
 
         /// <summary>
+        /// Gets or Sets Messages
+        /// </summary>
+        [DataMember(Name = "messages", EmitDefaultValue = true)]
+        public List<PromptMessage> Messages { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Note
+        /// </summary>
+        [DataMember(Name = "note", EmitDefaultValue = true)]
+        public string Note { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Tags
+        /// </summary>
+        [DataMember(Name = "tags", EmitDefaultValue = false)]
+        public List<string> Tags { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ModelParams
+        /// </summary>
+        [DataMember(Name = "model_params", EmitDefaultValue = false)]
+        public Dictionary<string, Object> ModelParams { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CreatedBy
+        /// </summary>
+        [DataMember(Name = "created_by", EmitDefaultValue = true)]
+        public Guid? CreatedBy { get; set; }
+
+        /// <summary>
         /// Gets or Sets CreatedAt
         /// </summary>
         [DataMember(Name = "created_at", IsRequired = true, EmitDefaultValue = true)]
@@ -184,6 +240,13 @@ namespace HiroAi.Model
             sb.Append("  Provider: ").Append(Provider).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  MaterializedRef: ").Append(MaterializedRef).Append("\n");
+            sb.Append("  Kind: ").Append(Kind).Append("\n");
+            sb.Append("  Messages: ").Append(Messages).Append("\n");
+            sb.Append("  Engine: ").Append(Engine).Append("\n");
+            sb.Append("  Note: ").Append(Note).Append("\n");
+            sb.Append("  Tags: ").Append(Tags).Append("\n");
+            sb.Append("  ModelParams: ").Append(ModelParams).Append("\n");
+            sb.Append("  CreatedBy: ").Append(CreatedBy).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");

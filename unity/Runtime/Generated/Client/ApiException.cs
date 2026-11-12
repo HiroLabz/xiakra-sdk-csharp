@@ -15,7 +15,7 @@ namespace HiroAi.Client
     /// <summary>
     /// API Exception
     /// </summary>
-    public class ApiException : Exception
+    public partial class ApiException : Exception
     {
         /// <summary>
         /// Gets or sets the error code (HTTP status code)

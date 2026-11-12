@@ -133,6 +133,33 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of FeedbackSummaryOut</returns>
         ApiResponse<FeedbackSummaryOut> AgentFeedbackSummaryV1AgentsAgentIdFeedbackSummaryGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Agent Prompt Usage
+        /// </summary>
+        /// <remarks>
+        /// Agents that reference this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt and the runs that rendered it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptUsageOut</returns>
+        PromptUsageOut AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGet(Guid agentId, string name, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Agent Prompt Usage
+        /// </summary>
+        /// <remarks>
+        /// Agents that reference this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt and the runs that rendered it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptUsageOut</returns>
+        ApiResponse<PromptUsageOut> AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGetWithHttpInfo(Guid agentId, string name, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Agent Usage
         /// </summary>
         /// <remarks>
@@ -768,6 +795,64 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of TenantWebSearchConfigOut</returns>
         ApiResponse<TenantWebSearchConfigOut> DeleteAgentWebSearchV1AgentsAgentIdWebSearchDeleteWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Delete Trace Annotation
+        /// </summary>
+        /// <remarks>
+        /// Remove a typed score (its author or a caller who may manage agents).
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="eventId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns></returns>
+        void DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDelete(Guid agentId, Guid eventId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Delete Trace Annotation
+        /// </summary>
+        /// <remarks>
+        /// Remove a typed score (its author or a caller who may manage agents).
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="eventId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        ApiResponse<Object> DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDeleteWithHttpInfo(Guid agentId, Guid eventId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Diff Agent Prompt
+        /// </summary>
+        /// <remarks>
+        /// What changed between two versions of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptDiffOut</returns>
+        PromptDiffOut DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGet(Guid agentId, string name, int from, int to, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Diff Agent Prompt
+        /// </summary>
+        /// <remarks>
+        /// What changed between two versions of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptDiffOut</returns>
+        ApiResponse<PromptDiffOut> DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGetWithHttpInfo(Guid agentId, string name, int from, int to, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Get Agent Document
         /// </summary>
         /// <remarks>
@@ -1053,6 +1138,35 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of TenantWebSearchConfigOut</returns>
         ApiResponse<TenantWebSearchConfigOut> GetAgentWebSearchV1AgentsAgentIdWebSearchGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Get Run Attachment Content
+        /// </summary>
+        /// <remarks>
+        /// The attachment&#39;s bytes with its stored media type.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns></returns>
+        void GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGet(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Get Run Attachment Content
+        /// </summary>
+        /// <remarks>
+        /// The attachment&#39;s bytes with its stored media type.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        ApiResponse<Object> GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfo(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Ingest Agent Memory
         /// </summary>
         /// <remarks>
@@ -1273,6 +1387,33 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of List&lt;McpToolOut&gt;</returns>
         ApiResponse<List<McpToolOut>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// List Agent Prompt Environments
+        /// </summary>
+        /// <remarks>
+        /// Which version each environment serves for this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptEnvironmentsOut</returns>
+        PromptEnvironmentsOut ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGet(Guid agentId, string name, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// List Agent Prompt Environments
+        /// </summary>
+        /// <remarks>
+        /// Which version each environment serves for this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptEnvironmentsOut</returns>
+        ApiResponse<PromptEnvironmentsOut> ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGetWithHttpInfo(Guid agentId, string name, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// List Agent Prompts
         /// </summary>
         /// <remarks>
@@ -1407,6 +1548,33 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of List&lt;WorkspaceVariableOut&gt;</returns>
         ApiResponse<List<WorkspaceVariableOut>> ListAgentVariablesV1AgentsAgentIdVariablesGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// List Run Attachments
+        /// </summary>
+        /// <remarks>
+        /// Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>List&lt;SpanAttachmentOut&gt;</returns>
+        List<SpanAttachmentOut> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGet(Guid agentId, Guid runId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// List Run Attachments
+        /// </summary>
+        /// <remarks>
+        /// Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of List&lt;SpanAttachmentOut&gt;</returns>
+        ApiResponse<List<SpanAttachmentOut>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfo(Guid agentId, Guid runId, string authorization = default, string xApiKey = default);
         /// <summary>
         /// List Run Handoffs
         /// </summary>
@@ -1708,7 +1876,7 @@ namespace HiroAi.Api
         /// Render Agent Prompt
         /// </summary>
         /// <remarks>
-        /// Render the active version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
+        /// Render a version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1723,7 +1891,7 @@ namespace HiroAi.Api
         /// Render Agent Prompt
         /// </summary>
         /// <remarks>
-        /// Render the active version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
+        /// Render a version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1879,6 +2047,37 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of AgentOut</returns>
         ApiResponse<AgentOut> SetAgentKnowledgeManagersV1AgentsAgentIdKnowledgeManagersPutWithHttpInfo(Guid agentId, KnowledgeManagersIn knowledgeManagersIn, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Set Agent Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptOut</returns>
+        PromptOut SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPost(Guid agentId, string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Set Agent Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptOut</returns>
+        ApiResponse<PromptOut> SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfo(Guid agentId, string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Share Agent Document
         /// </summary>
         /// <remarks>
@@ -1988,6 +2187,33 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of TriggerFireResult</returns>
         ApiResponse<TriggerFireResult> TestAgentTriggerV1AgentsAgentIdTriggersTriggerIdTestPostWithHttpInfo(Guid agentId, Guid triggerId, TriggerTestRequest triggerTestRequest, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Trace Feedback Rollup
+        /// </summary>
+        /// <remarks>
+        /// Step scores on a run folded by score type, computed on read and never stored.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>List&lt;ScoreRollupOut&gt;</returns>
+        List<ScoreRollupOut> TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGet(Guid agentId, Guid runId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Trace Feedback Rollup
+        /// </summary>
+        /// <remarks>
+        /// Step scores on a run folded by score type, computed on read and never stored.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of List&lt;ScoreRollupOut&gt;</returns>
+        ApiResponse<List<ScoreRollupOut>> TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGetWithHttpInfo(Guid agentId, Guid runId, string authorization = default, string xApiKey = default);
         /// <summary>
         /// Update Agent Mcp Server
         /// </summary>
@@ -2356,6 +2582,35 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FeedbackSummaryOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<FeedbackSummaryOut>> AgentFeedbackSummaryV1AgentsAgentIdFeedbackSummaryGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Agent Prompt Usage
+        /// </summary>
+        /// <remarks>
+        /// Agents that reference this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt and the runs that rendered it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptUsageOut</returns>
+        System.Threading.Tasks.Task<PromptUsageOut> AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGetAsync(Guid agentId, string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Agent Prompt Usage
+        /// </summary>
+        /// <remarks>
+        /// Agents that reference this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt and the runs that rendered it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptUsageOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PromptUsageOut>> AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGetWithHttpInfoAsync(Guid agentId, string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Agent Usage
         /// </summary>
@@ -3049,6 +3304,68 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (TenantWebSearchConfigOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<TenantWebSearchConfigOut>> DeleteAgentWebSearchV1AgentsAgentIdWebSearchDeleteWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Delete Trace Annotation
+        /// </summary>
+        /// <remarks>
+        /// Remove a typed score (its author or a caller who may manage agents).
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="eventId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        System.Threading.Tasks.Task DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDeleteAsync(Guid agentId, Guid eventId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete Trace Annotation
+        /// </summary>
+        /// <remarks>
+        /// Remove a typed score (its author or a caller who may manage agents).
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="eventId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDeleteWithHttpInfoAsync(Guid agentId, Guid eventId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Diff Agent Prompt
+        /// </summary>
+        /// <remarks>
+        /// What changed between two versions of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptDiffOut</returns>
+        System.Threading.Tasks.Task<PromptDiffOut> DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGetAsync(Guid agentId, string name, int from, int to, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Diff Agent Prompt
+        /// </summary>
+        /// <remarks>
+        /// What changed between two versions of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptDiffOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PromptDiffOut>> DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGetWithHttpInfoAsync(Guid agentId, string name, int from, int to, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Get Agent Document
         /// </summary>
         /// <remarks>
@@ -3356,6 +3673,37 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (TenantWebSearchConfigOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<TenantWebSearchConfigOut>> GetAgentWebSearchV1AgentsAgentIdWebSearchGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Get Run Attachment Content
+        /// </summary>
+        /// <remarks>
+        /// The attachment&#39;s bytes with its stored media type.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        System.Threading.Tasks.Task GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetAsync(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Run Attachment Content
+        /// </summary>
+        /// <remarks>
+        /// The attachment&#39;s bytes with its stored media type.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfoAsync(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Ingest Agent Memory
         /// </summary>
         /// <remarks>
@@ -3592,6 +3940,35 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (List&lt;McpToolOut&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<McpToolOut>>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// List Agent Prompt Environments
+        /// </summary>
+        /// <remarks>
+        /// Which version each environment serves for this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptEnvironmentsOut</returns>
+        System.Threading.Tasks.Task<PromptEnvironmentsOut> ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGetAsync(Guid agentId, string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List Agent Prompt Environments
+        /// </summary>
+        /// <remarks>
+        /// Which version each environment serves for this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptEnvironmentsOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PromptEnvironmentsOut>> ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGetWithHttpInfoAsync(Guid agentId, string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// List Agent Prompts
         /// </summary>
         /// <remarks>
@@ -3736,6 +4113,35 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;WorkspaceVariableOut&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<WorkspaceVariableOut>>> ListAgentVariablesV1AgentsAgentIdVariablesGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List Run Attachments
+        /// </summary>
+        /// <remarks>
+        /// Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;SpanAttachmentOut&gt;</returns>
+        System.Threading.Tasks.Task<List<SpanAttachmentOut>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List Run Attachments
+        /// </summary>
+        /// <remarks>
+        /// Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;SpanAttachmentOut&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<SpanAttachmentOut>>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfoAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Run Handoffs
         /// </summary>
@@ -4065,7 +4471,7 @@ namespace HiroAi.Api
         /// Render Agent Prompt
         /// </summary>
         /// <remarks>
-        /// Render the active version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
+        /// Render a version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4081,7 +4487,7 @@ namespace HiroAi.Api
         /// Render Agent Prompt
         /// </summary>
         /// <remarks>
-        /// Render the active version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
+        /// Render a version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4248,6 +4654,39 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (AgentOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<AgentOut>> SetAgentKnowledgeManagersV1AgentsAgentIdKnowledgeManagersPutWithHttpInfoAsync(Guid agentId, KnowledgeManagersIn knowledgeManagersIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Set Agent Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptOut</returns>
+        System.Threading.Tasks.Task<PromptOut> SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPostAsync(Guid agentId, string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Set Agent Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PromptOut>> SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfoAsync(Guid agentId, string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Share Agent Document
         /// </summary>
         /// <remarks>
@@ -4365,6 +4804,35 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TriggerFireResult)</returns>
         System.Threading.Tasks.Task<ApiResponse<TriggerFireResult>> TestAgentTriggerV1AgentsAgentIdTriggersTriggerIdTestPostWithHttpInfoAsync(Guid agentId, Guid triggerId, TriggerTestRequest triggerTestRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Trace Feedback Rollup
+        /// </summary>
+        /// <remarks>
+        /// Step scores on a run folded by score type, computed on read and never stored.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;ScoreRollupOut&gt;</returns>
+        System.Threading.Tasks.Task<List<ScoreRollupOut>> TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGetAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Trace Feedback Rollup
+        /// </summary>
+        /// <remarks>
+        /// Step scores on a run folded by score type, computed on read and never stored.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;ScoreRollupOut&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<ScoreRollupOut>>> TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGetWithHttpInfoAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update Agent Mcp Server
         /// </summary>
@@ -5459,6 +5927,163 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AgentFeedbackSummaryV1AgentsAgentIdFeedbackSummaryGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Agent Prompt Usage Agents that reference this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt and the runs that rendered it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptUsageOut</returns>
+        public PromptUsageOut AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGet(Guid agentId, string name, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<PromptUsageOut> localVarResponse = AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGetWithHttpInfo(agentId, name, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Agent Prompt Usage Agents that reference this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt and the runs that rendered it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptUsageOut</returns>
+        public HiroAi.Client.ApiResponse<PromptUsageOut> AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGetWithHttpInfo(Guid agentId, string name, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling AgentDataApi->AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGet");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<PromptUsageOut>("/v1/agents/{agent_id}/prompts/{name}/usage", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Agent Prompt Usage Agents that reference this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt and the runs that rendered it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptUsageOut</returns>
+        public async System.Threading.Tasks.Task<PromptUsageOut> AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGetAsync(Guid agentId, string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<PromptUsageOut> localVarResponse = await AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGetWithHttpInfoAsync(agentId, name, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Agent Prompt Usage Agents that reference this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt and the runs that rendered it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptUsageOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<PromptUsageOut>> AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGetWithHttpInfoAsync(Guid agentId, string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling AgentDataApi->AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGet");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<PromptUsageOut>("/v1/agents/{agent_id}/prompts/{name}/usage", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AgentPromptUsageV1AgentsAgentIdPromptsNameUsageGet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -9134,6 +9759,322 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Delete Trace Annotation Remove a typed score (its author or a caller who may manage agents).
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="eventId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns></returns>
+        public void DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDelete(Guid agentId, Guid eventId, string authorization = default, string xApiKey = default)
+        {
+            DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDeleteWithHttpInfo(agentId, eventId, authorization, xApiKey);
+        }
+
+        /// <summary>
+        /// Delete Trace Annotation Remove a typed score (its author or a caller who may manage agents).
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="eventId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        public HiroAi.Client.ApiResponse<Object> DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDeleteWithHttpInfo(Guid agentId, Guid eventId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("event_id", HiroAi.Client.ClientUtils.ParameterToString(eventId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<Object>("/v1/agents/{agent_id}/trace-feedback/{event_id}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete Trace Annotation Remove a typed score (its author or a caller who may manage agents).
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="eventId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        public async System.Threading.Tasks.Task DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDeleteAsync(Guid agentId, Guid eventId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            await DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDeleteWithHttpInfoAsync(agentId, eventId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Delete Trace Annotation Remove a typed score (its author or a caller who may manage agents).
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="eventId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<Object>> DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDeleteWithHttpInfoAsync(Guid agentId, Guid eventId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("event_id", HiroAi.Client.ClientUtils.ParameterToString(eventId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<Object>("/v1/agents/{agent_id}/trace-feedback/{event_id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteTraceAnnotationV1AgentsAgentIdTraceFeedbackEventIdDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Diff Agent Prompt What changed between two versions of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptDiffOut</returns>
+        public PromptDiffOut DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGet(Guid agentId, string name, int from, int to, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<PromptDiffOut> localVarResponse = DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGetWithHttpInfo(agentId, name, from, to, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Diff Agent Prompt What changed between two versions of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptDiffOut</returns>
+        public HiroAi.Client.ApiResponse<PromptDiffOut> DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGetWithHttpInfo(Guid agentId, string name, int from, int to, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling AgentDataApi->DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGet");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "from", from));
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "to", to));
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<PromptDiffOut>("/v1/agents/{agent_id}/prompts/{name}/diff", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Diff Agent Prompt What changed between two versions of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptDiffOut</returns>
+        public async System.Threading.Tasks.Task<PromptDiffOut> DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGetAsync(Guid agentId, string name, int from, int to, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<PromptDiffOut> localVarResponse = await DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGetWithHttpInfoAsync(agentId, name, from, to, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Diff Agent Prompt What changed between two versions of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptDiffOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<PromptDiffOut>> DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGetWithHttpInfoAsync(Guid agentId, string name, int from, int to, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling AgentDataApi->DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGet");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "from", from));
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "to", to));
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<PromptDiffOut>("/v1/agents/{agent_id}/prompts/{name}/diff", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DiffAgentPromptV1AgentsAgentIdPromptsNameDiffGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Get Agent Document One document&#39;s pipeline status (the Knowledge tab&#39;s progress poll).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -10753,6 +11694,159 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Get Run Attachment Content The attachment&#39;s bytes with its stored media type.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns></returns>
+        public void GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGet(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default)
+        {
+            GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfo(agentId, runId, attachmentId, authorization, xApiKey);
+        }
+
+        /// <summary>
+        /// Get Run Attachment Content The attachment&#39;s bytes with its stored media type.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        public HiroAi.Client.ApiResponse<Object> GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfo(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("attachment_id", HiroAi.Client.ClientUtils.ParameterToString(attachmentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<Object>("/v1/agents/{agent_id}/runs/{run_id}/attachments/{attachment_id}/content", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Run Attachment Content The attachment&#39;s bytes with its stored media type.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        public async System.Threading.Tasks.Task GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetAsync(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            await GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfoAsync(agentId, runId, attachmentId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get Run Attachment Content The attachment&#39;s bytes with its stored media type.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="attachmentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<Object>> GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGetWithHttpInfoAsync(Guid agentId, Guid runId, Guid attachmentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("attachment_id", HiroAi.Client.ClientUtils.ParameterToString(attachmentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<Object>("/v1/agents/{agent_id}/runs/{run_id}/attachments/{attachment_id}/content", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetRunAttachmentContentV1AgentsAgentIdRunsRunIdAttachmentsAttachmentIdContentGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Ingest Agent Memory Write items into this agent&#39;s knowledge base or one end user&#39;s own memory.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -12015,6 +13109,163 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// List Agent Prompt Environments Which version each environment serves for this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptEnvironmentsOut</returns>
+        public PromptEnvironmentsOut ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGet(Guid agentId, string name, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<PromptEnvironmentsOut> localVarResponse = ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGetWithHttpInfo(agentId, name, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Agent Prompt Environments Which version each environment serves for this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptEnvironmentsOut</returns>
+        public HiroAi.Client.ApiResponse<PromptEnvironmentsOut> ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGetWithHttpInfo(Guid agentId, string name, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling AgentDataApi->ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGet");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<PromptEnvironmentsOut>("/v1/agents/{agent_id}/prompts/{name}/environments", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Agent Prompt Environments Which version each environment serves for this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptEnvironmentsOut</returns>
+        public async System.Threading.Tasks.Task<PromptEnvironmentsOut> ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGetAsync(Guid agentId, string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<PromptEnvironmentsOut> localVarResponse = await ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGetWithHttpInfoAsync(agentId, name, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Agent Prompt Environments Which version each environment serves for this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptEnvironmentsOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<PromptEnvironmentsOut>> ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGetWithHttpInfoAsync(Guid agentId, string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling AgentDataApi->ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGet");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<PromptEnvironmentsOut>("/v1/agents/{agent_id}/prompts/{name}/environments", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAgentPromptEnvironmentsV1AgentsAgentIdPromptsNameEnvironmentsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// List Agent Prompts Every prompt name this agent owns, with its active-version summary.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -12783,6 +14034,155 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ListAgentVariablesV1AgentsAgentIdVariablesGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Run Attachments Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>List&lt;SpanAttachmentOut&gt;</returns>
+        public List<SpanAttachmentOut> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGet(Guid agentId, Guid runId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<List<SpanAttachmentOut>> localVarResponse = ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfo(agentId, runId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Run Attachments Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of List&lt;SpanAttachmentOut&gt;</returns>
+        public HiroAi.Client.ApiResponse<List<SpanAttachmentOut>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfo(Guid agentId, Guid runId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<List<SpanAttachmentOut>>("/v1/agents/{agent_id}/runs/{run_id}/attachments", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Run Attachments Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;SpanAttachmentOut&gt;</returns>
+        public async System.Threading.Tasks.Task<List<SpanAttachmentOut>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<List<SpanAttachmentOut>> localVarResponse = await ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfoAsync(agentId, runId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Run Attachments Every unexpired attachment on this run&#39;s steps, oldest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;SpanAttachmentOut&gt;)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<List<SpanAttachmentOut>>> ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGetWithHttpInfoAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<List<SpanAttachmentOut>>("/v1/agents/{agent_id}/runs/{run_id}/attachments", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListRunAttachmentsV1AgentsAgentIdRunsRunIdAttachmentsGet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -14505,7 +15905,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Render Agent Prompt Render the active version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
+        /// Render Agent Prompt Render a version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -14521,7 +15921,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Render Agent Prompt Render the active version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
+        /// Render Agent Prompt Render a version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -14589,7 +15989,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Render Agent Prompt Render the active version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
+        /// Render Agent Prompt Render a version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -14606,7 +16006,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Render Agent Prompt Render the active version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
+        /// Render Agent Prompt Render a version of this agent&#39;s &#x60;&#x60;name&#x60;&#x60; prompt with the given variables.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -15511,6 +16911,175 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Set Agent Prompt Environment Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptOut</returns>
+        public PromptOut SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPost(Guid agentId, string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<PromptOut> localVarResponse = SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfo(agentId, name, version, environment, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set Agent Prompt Environment Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptOut</returns>
+        public HiroAi.Client.ApiResponse<PromptOut> SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfo(Guid agentId, string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling AgentDataApi->SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.PathParameters.Add("version", HiroAi.Client.ClientUtils.ParameterToString(version)); // path parameter
+            localVarRequestOptions.PathParameters.Add("environment", HiroAi.Client.ClientUtils.ParameterToString(environment)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<PromptOut>("/v1/agents/{agent_id}/prompts/{name}/{version}/environments/{environment}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set Agent Prompt Environment Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptOut</returns>
+        public async System.Threading.Tasks.Task<PromptOut> SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPostAsync(Guid agentId, string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<PromptOut> localVarResponse = await SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfoAsync(agentId, name, version, environment, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set Agent Prompt Environment Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<PromptOut>> SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfoAsync(Guid agentId, string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling AgentDataApi->SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.PathParameters.Add("version", HiroAi.Client.ClientUtils.ParameterToString(version)); // path parameter
+            localVarRequestOptions.PathParameters.Add("environment", HiroAi.Client.ClientUtils.ParameterToString(environment)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<PromptOut>("/v1/agents/{agent_id}/prompts/{name}/{version}/environments/{environment}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetAgentPromptEnvironmentV1AgentsAgentIdPromptsNameVersionEnvironmentsEnvironmentPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Share Agent Document Move one of this agent&#39;s documents into the workspace knowledge base.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -16116,6 +17685,155 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("TestAgentTriggerV1AgentsAgentIdTriggersTriggerIdTestPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Trace Feedback Rollup Step scores on a run folded by score type, computed on read and never stored.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>List&lt;ScoreRollupOut&gt;</returns>
+        public List<ScoreRollupOut> TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGet(Guid agentId, Guid runId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<List<ScoreRollupOut>> localVarResponse = TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGetWithHttpInfo(agentId, runId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Trace Feedback Rollup Step scores on a run folded by score type, computed on read and never stored.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of List&lt;ScoreRollupOut&gt;</returns>
+        public HiroAi.Client.ApiResponse<List<ScoreRollupOut>> TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGetWithHttpInfo(Guid agentId, Guid runId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "run_id", runId));
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<List<ScoreRollupOut>>("/v1/agents/{agent_id}/trace-feedback/rollup", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Trace Feedback Rollup Step scores on a run folded by score type, computed on read and never stored.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;ScoreRollupOut&gt;</returns>
+        public async System.Threading.Tasks.Task<List<ScoreRollupOut>> TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGetAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<List<ScoreRollupOut>> localVarResponse = await TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGetWithHttpInfoAsync(agentId, runId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Trace Feedback Rollup Step scores on a run folded by score type, computed on read and never stored.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;ScoreRollupOut&gt;)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<List<ScoreRollupOut>>> TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGetWithHttpInfoAsync(Guid agentId, Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "run_id", runId));
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<List<ScoreRollupOut>>("/v1/agents/{agent_id}/trace-feedback/rollup", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TraceFeedbackRollupV1AgentsAgentIdTraceFeedbackRollupGet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
