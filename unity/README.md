@@ -66,6 +66,12 @@ regenerating/copying its `.meta` files will reproduce that.
   `UnityWebRequestClient`'s `IStreamingClient` implementation and `SseDownloadHandler` — see
   `../README.md`'s "Streaming" section for usage and the named-event shape the builder-chat
   path returns (`BuilderChatEvent`), which differs from chat completions' single delta shape.
+- **Agent signals and error codes:** `AgentEventsApi.StreamSignalsAsync` /
+  `StreamAgentSignalsAsync` yield typed `HiroSignal`s, a chat chunk's `Signal` is its
+  `x_hiro.event`, and `ApiException.HiroCode` carries `budget_exceeded`,
+  `rate_limit_exceeded`, `agents_paused` … (see `../README.md`). `StreamAsync` now stays on
+  the main thread (no `ConfigureAwait(false)`) and passes a refused stream's body to
+  `ApiException`. Not yet run in a Unity Editor.
 - **`AgentOut`'s full, unfiltered console-authority response is unchanged.** This
   package does not add server-side or client-side filtering; a caller displaying
   agents to an end user still needs to project only the fields meant to be shown,

@@ -27,7 +27,7 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// Create a trigger.  A &#x60;&#x60;schedule&#x60;&#x60; trigger needs a cadence: either a &#x60;&#x60;cron_expression&#x60;&#x60; (read in &#x60;&#x60;timezone&#x60;&#x60;, IANA, defaulting to UTC) or the older &#x60;&#x60;interval_seconds&#x60;&#x60;. When both are given the cron expression wins, matching how the worker reads the row. An &#x60;&#x60;event&#x60;&#x60; trigger needs a channel.
+    /// Create a trigger.  A &#x60;&#x60;schedule&#x60;&#x60; trigger needs a cadence: either a &#x60;&#x60;cron_expression&#x60;&#x60; (read in &#x60;&#x60;timezone&#x60;&#x60;, IANA, defaulting to UTC) or the older &#x60;&#x60;interval_seconds&#x60;&#x60;. When both are given the cron expression wins, matching how the worker reads the row. An &#x60;&#x60;event&#x60;&#x60; trigger needs a channel. An &#x60;&#x60;app&#x60;&#x60; channel trigger names the app and the Composio event in &#x60;&#x60;config&#x60;&#x60; (&#x60;&#x60;app&#x60;&#x60;, &#x60;&#x60;event&#x60;&#x60;, and the event&#39;s settings as &#x60;&#x60;params&#x60;&#x60;).
     /// </summary>
     [DataContract(Name = "TriggerCreate")]
     public partial class TriggerCreate : IValidatableObject
@@ -85,7 +85,13 @@ namespace HiroAi.Model
             /// Enum Table for value: table
             /// </summary>
             [EnumMember(Value = "table")]
-            Table = 3
+            Table = 3,
+
+            /// <summary>
+            /// Enum App for value: app
+            /// </summary>
+            [EnumMember(Value = "app")]
+            App = 4
         }
 
 

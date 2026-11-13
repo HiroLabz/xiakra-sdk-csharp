@@ -27,11 +27,17 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// Create an evaluator for an agent.
+    /// Create an evaluator for an agent. &#x60;&#x60;targets&#x60;&#x60;, when sent, decides &#x60;&#x60;mode&#x60;&#x60;.
     /// </summary>
     [DataContract(Name = "EvaluatorCreate")]
     public partial class EvaluatorCreate : IValidatableObject
     {
+
+        /// <summary>
+        /// Gets or Sets Scope
+        /// </summary>
+        [DataMember(Name = "scope", EmitDefaultValue = true)]
+        public CheckScope? Scope { get; set; }
 
         /// <summary>
         /// Gets or Sets Kind
@@ -55,6 +61,18 @@ namespace HiroAi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="EvaluatorCreate" /> class.
         /// </summary>
+        /// <param name="description">description.</param>
+        /// <param name="targets">targets.</param>
+        /// <param name="scope">scope.</param>
+        /// <param name="stepKinds">stepKinds.</param>
+        /// <param name="judgeModel">judgeModel.</param>
+        /// <param name="judgeTemperature">judgeTemperature.</param>
+        /// <param name="outputs">outputs.</param>
+        /// <param name="juryModels">juryModels.</param>
+        /// <param name="tools">tools.</param>
+        /// <param name="classifier">classifier.</param>
+        /// <param name="code">code.</param>
+        /// <param name="onFail">onFail.</param>
         /// <param name="name">name (required).</param>
         /// <param name="kind">kind (required).</param>
         /// <param name="templateKey">templateKey.</param>
@@ -63,7 +81,7 @@ namespace HiroAi.Model
         /// <param name="sampleRate">sampleRate (default to 1.0M).</param>
         /// <param name="isActive">isActive (default to true).</param>
         /// <param name="runFilter">runFilter.</param>
-        public EvaluatorCreate(string name = default, EvaluatorKind kind = default, string templateKey = default, Dictionary<string, Object> config = default, EvaluatorMode? mode = default, decimal sampleRate = 1.0M, bool isActive = true, EvaluatorRunFilter runFilter = default)
+        public EvaluatorCreate(string description = default, List<CheckTarget> targets = default, CheckScope? scope = default, List<string> stepKinds = default, string judgeModel = default, decimal? judgeTemperature = default, List<CheckOutput> outputs = default, List<string> juryModels = default, List<string> tools = default, ClassifierConfig classifier = default, string code = default, OnFailConfig onFail = default, string name = default, EvaluatorKind kind = default, string templateKey = default, Dictionary<string, Object> config = default, EvaluatorMode? mode = default, decimal sampleRate = 1.0M, bool isActive = true, RunFilter runFilter = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -72,6 +90,18 @@ namespace HiroAi.Model
             }
             this.Name = name;
             this.Kind = kind;
+            this.Description = description;
+            this.Targets = targets;
+            this.Scope = scope;
+            this.StepKinds = stepKinds;
+            this.JudgeModel = judgeModel;
+            this.JudgeTemperature = judgeTemperature;
+            this.Outputs = outputs;
+            this.JuryModels = juryModels;
+            this.Tools = tools;
+            this.Classifier = classifier;
+            this.Code = code;
+            this.OnFail = onFail;
             this.TemplateKey = templateKey;
             this.Config = config;
             this.Mode = mode;
@@ -80,6 +110,72 @@ namespace HiroAi.Model
             this.RunFilter = runFilter;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
+
+        /// <summary>
+        /// Gets or Sets Description
+        /// </summary>
+        [DataMember(Name = "description", EmitDefaultValue = true)]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Targets
+        /// </summary>
+        [DataMember(Name = "targets", EmitDefaultValue = true)]
+        public List<CheckTarget> Targets { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StepKinds
+        /// </summary>
+        [DataMember(Name = "step_kinds", EmitDefaultValue = true)]
+        public List<string> StepKinds { get; set; }
+
+        /// <summary>
+        /// Gets or Sets JudgeModel
+        /// </summary>
+        [DataMember(Name = "judge_model", EmitDefaultValue = true)]
+        public string JudgeModel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets JudgeTemperature
+        /// </summary>
+        [DataMember(Name = "judge_temperature", EmitDefaultValue = true)]
+        public decimal? JudgeTemperature { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Outputs
+        /// </summary>
+        [DataMember(Name = "outputs", EmitDefaultValue = true)]
+        public List<CheckOutput> Outputs { get; set; }
+
+        /// <summary>
+        /// Gets or Sets JuryModels
+        /// </summary>
+        [DataMember(Name = "jury_models", EmitDefaultValue = true)]
+        public List<string> JuryModels { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Tools
+        /// </summary>
+        [DataMember(Name = "tools", EmitDefaultValue = true)]
+        public List<string> Tools { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Classifier
+        /// </summary>
+        [DataMember(Name = "classifier", EmitDefaultValue = true)]
+        public ClassifierConfig Classifier { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Code
+        /// </summary>
+        [DataMember(Name = "code", EmitDefaultValue = true)]
+        public string Code { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OnFail
+        /// </summary>
+        [DataMember(Name = "on_fail", EmitDefaultValue = true)]
+        public OnFailConfig OnFail { get; set; }
 
         /// <summary>
         /// Gets or Sets Name
@@ -115,7 +211,7 @@ namespace HiroAi.Model
         /// Gets or Sets RunFilter
         /// </summary>
         [DataMember(Name = "run_filter", EmitDefaultValue = true)]
-        public EvaluatorRunFilter RunFilter { get; set; }
+        public RunFilter RunFilter { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -131,6 +227,18 @@ namespace HiroAi.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class EvaluatorCreate {\n");
+            sb.Append("  Description: ").Append(Description).Append("\n");
+            sb.Append("  Targets: ").Append(Targets).Append("\n");
+            sb.Append("  Scope: ").Append(Scope).Append("\n");
+            sb.Append("  StepKinds: ").Append(StepKinds).Append("\n");
+            sb.Append("  JudgeModel: ").Append(JudgeModel).Append("\n");
+            sb.Append("  JudgeTemperature: ").Append(JudgeTemperature).Append("\n");
+            sb.Append("  Outputs: ").Append(Outputs).Append("\n");
+            sb.Append("  JuryModels: ").Append(JuryModels).Append("\n");
+            sb.Append("  Tools: ").Append(Tools).Append("\n");
+            sb.Append("  Classifier: ").Append(Classifier).Append("\n");
+            sb.Append("  Code: ").Append(Code).Append("\n");
+            sb.Append("  OnFail: ").Append(OnFail).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  TemplateKey: ").Append(TemplateKey).Append("\n");
@@ -160,6 +268,36 @@ namespace HiroAi.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Description (string) maxLength
+            if (this.Description != null && this.Description.Length > 500)
+            {
+                yield return new ValidationResult("Invalid value for Description, length must be less than 500.", new [] { "Description" });
+            }
+
+            // JudgeModel (string) maxLength
+            if (this.JudgeModel != null && this.JudgeModel.Length > 128)
+            {
+                yield return new ValidationResult("Invalid value for JudgeModel, length must be less than 128.", new [] { "JudgeModel" });
+            }
+
+            // JudgeTemperature (decimal?) maximum
+            if (this.JudgeTemperature > (decimal?)2.0)
+            {
+                yield return new ValidationResult("Invalid value for JudgeTemperature, must be a value less than or equal to 2.0.", new [] { "JudgeTemperature" });
+            }
+
+            // JudgeTemperature (decimal?) minimum
+            if (this.JudgeTemperature < (decimal?)0.0)
+            {
+                yield return new ValidationResult("Invalid value for JudgeTemperature, must be a value greater than or equal to 0.0.", new [] { "JudgeTemperature" });
+            }
+
+            // Code (string) maxLength
+            if (this.Code != null && this.Code.Length > 8000)
+            {
+                yield return new ValidationResult("Invalid value for Code, length must be less than 8000.", new [] { "Code" });
+            }
+
             // Name (string) maxLength
             if (this.Name != null && this.Name.Length > 128)
             {

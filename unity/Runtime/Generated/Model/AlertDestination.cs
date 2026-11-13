@@ -67,7 +67,13 @@ namespace HiroAi.Model
         /// Enum Agent for value: agent
         /// </summary>
         [EnumMember(Value = "agent")]
-        Agent = 6
+        Agent = 6,
+
+        /// <summary>
+        /// Enum Pagerduty for value: pagerduty
+        /// </summary>
+        [EnumMember(Value = "pagerduty")]
+        Pagerduty = 7
     }
 
 }

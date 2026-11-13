@@ -155,6 +155,7 @@ namespace HiroAi.Model
         /// <param name="media">media.</param>
         /// <param name="goals">goals.</param>
         /// <param name="historySearch">historySearch.</param>
+        /// <param name="traceCapturePrompts">traceCapturePrompts.</param>
         /// <param name="spacesAccess">spacesAccess.</param>
         /// <param name="allowSharing">allowSharing.</param>
         /// <param name="chatWebSearchDefault">chatWebSearchDefault.</param>
@@ -207,11 +208,12 @@ namespace HiroAi.Model
         /// <param name="handoffTargets">handoffTargets.</param>
         /// <param name="knowledgeSearch">knowledgeSearch.</param>
         /// <param name="layerOverrides">layerOverrides.</param>
-        public AgentUpdate(MediaSettings media = default, GoalSettings goals = default, HistorySearchSettings historySearch = default, SpacesAccess? spacesAccess = default, bool? allowSharing = default, bool? chatWebSearchDefault = default, bool? showSources = default, MaxRunCostUsd maxRunCostUsd = default, int? maxToolCallsPerRun = default, int? maxModelCallsPerRun = default, Dictionary<string, int> maxCallsPerTool = default, int? downgradeAtPct = default, string downgradeAlias = default, bool? semanticCacheEnabled = default, string name = default, string description = default, string systemPrompt = default, string defaultModule = default, AgentStatus? status = default, IsolationMode? isolationMode = default, InteractionEnum? interaction = default, bool? memoryEnabled = default, Dictionary<string, Object> guardrails = default, List<string> enabledModules = default, List<string> enabledTools = default, List<string> enabledSkillIds = default, List<string> approvalRequiredTools = default, AutonomyLevel? autonomyLevel = default, Dictionary<string, Object> toolSettings = default, List<OutputFieldInput> approvalForm = default, string approvalNotifyEmail = default, Guid? businessOwnerId = default, Guid? technicalOwnerId = default, Guid? teamId = default, Guid? modelProfileId = default, int? rateLimitRpm = default, BudgetUsd budgetUsd = default, BudgetWindowEnum? budgetWindow = default, List<string> allowedModels = default, int? tpmLimit = default, int? endUserRateLimitRpm = default, EndUserBudgetUsd endUserBudgetUsd = default, EndUserBudgetWindowEnum? endUserBudgetWindow = default, int? cacheTtlSeconds = default, OptimizationTarget? optimizationTarget = default, List<OutputSchemaSpecInput> outputSchemas = default, string defaultOutputSchema = default, int? structuredTimeoutSeconds = default, bool? attachmentsEnabled = default, List<string> allowedAttachmentTypes = default, int? maxAttachmentMb = default, SharedContextMode? sharedContext = default, List<Guid> handoffTargets = default, KnowledgeSearchSettings knowledgeSearch = default, LayerOverrides layerOverrides = default)
+        public AgentUpdate(MediaSettings media = default, GoalSettings goals = default, HistorySearchSettings historySearch = default, bool? traceCapturePrompts = default, SpacesAccess? spacesAccess = default, bool? allowSharing = default, bool? chatWebSearchDefault = default, bool? showSources = default, MaxRunCostUsd maxRunCostUsd = default, int? maxToolCallsPerRun = default, int? maxModelCallsPerRun = default, Dictionary<string, int> maxCallsPerTool = default, int? downgradeAtPct = default, string downgradeAlias = default, bool? semanticCacheEnabled = default, string name = default, string description = default, string systemPrompt = default, string defaultModule = default, AgentStatus? status = default, IsolationMode? isolationMode = default, InteractionEnum? interaction = default, bool? memoryEnabled = default, Dictionary<string, Object> guardrails = default, List<string> enabledModules = default, List<string> enabledTools = default, List<string> enabledSkillIds = default, List<string> approvalRequiredTools = default, AutonomyLevel? autonomyLevel = default, Dictionary<string, Object> toolSettings = default, List<OutputFieldInput> approvalForm = default, string approvalNotifyEmail = default, Guid? businessOwnerId = default, Guid? technicalOwnerId = default, Guid? teamId = default, Guid? modelProfileId = default, int? rateLimitRpm = default, BudgetUsd budgetUsd = default, BudgetWindowEnum? budgetWindow = default, List<string> allowedModels = default, int? tpmLimit = default, int? endUserRateLimitRpm = default, EndUserBudgetUsd endUserBudgetUsd = default, EndUserBudgetWindowEnum? endUserBudgetWindow = default, int? cacheTtlSeconds = default, OptimizationTarget? optimizationTarget = default, List<OutputSchemaSpecInput> outputSchemas = default, string defaultOutputSchema = default, int? structuredTimeoutSeconds = default, bool? attachmentsEnabled = default, List<string> allowedAttachmentTypes = default, int? maxAttachmentMb = default, SharedContextMode? sharedContext = default, List<Guid> handoffTargets = default, KnowledgeSearchSettings knowledgeSearch = default, LayerOverrides layerOverrides = default)
         {
             this.Media = media;
             this.Goals = goals;
             this.HistorySearch = historySearch;
+            this.TraceCapturePrompts = traceCapturePrompts;
             this.SpacesAccess = spacesAccess;
             this.AllowSharing = allowSharing;
             this.ChatWebSearchDefault = chatWebSearchDefault;
@@ -284,6 +286,12 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "history_search", EmitDefaultValue = true)]
         public HistorySearchSettings HistorySearch { get; set; }
+
+        /// <summary>
+        /// Gets or Sets TraceCapturePrompts
+        /// </summary>
+        [DataMember(Name = "trace_capture_prompts", EmitDefaultValue = true)]
+        public bool? TraceCapturePrompts { get; set; }
 
         /// <summary>
         /// Gets or Sets AllowSharing
@@ -562,6 +570,7 @@ namespace HiroAi.Model
             sb.Append("  Media: ").Append(Media).Append("\n");
             sb.Append("  Goals: ").Append(Goals).Append("\n");
             sb.Append("  HistorySearch: ").Append(HistorySearch).Append("\n");
+            sb.Append("  TraceCapturePrompts: ").Append(TraceCapturePrompts).Append("\n");
             sb.Append("  SpacesAccess: ").Append(SpacesAccess).Append("\n");
             sb.Append("  AllowSharing: ").Append(AllowSharing).Append("\n");
             sb.Append("  ChatWebSearchDefault: ").Append(ChatWebSearchDefault).Append("\n");

@@ -45,7 +45,9 @@ namespace HiroAi.Model
         /// </summary>
         /// <param name="eventTypes">eventTypes (required).</param>
         /// <param name="destinations">destinations (required).</param>
-        public AlertCatalogOut(List<AlertEventTypeOut> eventTypes = default, List<AlertDestination> destinations = default)
+        /// <param name="groups">groups (required).</param>
+        /// <param name="windows">windows (required).</param>
+        public AlertCatalogOut(List<AlertEventTypeOut> eventTypes = default, List<AlertDestination> destinations = default, List<Dictionary<string, Object>> groups = default, List<Dictionary<string, Object>> windows = default)
         {
             // to ensure "eventTypes" is required (not null)
             if (eventTypes == null)
@@ -59,6 +61,18 @@ namespace HiroAi.Model
                 throw new ArgumentNullException("destinations is a required property for AlertCatalogOut and cannot be null");
             }
             this.Destinations = destinations;
+            // to ensure "groups" is required (not null)
+            if (groups == null)
+            {
+                throw new ArgumentNullException("groups is a required property for AlertCatalogOut and cannot be null");
+            }
+            this.Groups = groups;
+            // to ensure "windows" is required (not null)
+            if (windows == null)
+            {
+                throw new ArgumentNullException("windows is a required property for AlertCatalogOut and cannot be null");
+            }
+            this.Windows = windows;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -73,6 +87,18 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "destinations", IsRequired = true, EmitDefaultValue = true)]
         public List<AlertDestination> Destinations { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Groups
+        /// </summary>
+        [DataMember(Name = "groups", IsRequired = true, EmitDefaultValue = true)]
+        public List<Dictionary<string, Object>> Groups { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Windows
+        /// </summary>
+        [DataMember(Name = "windows", IsRequired = true, EmitDefaultValue = true)]
+        public List<Dictionary<string, Object>> Windows { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -90,6 +116,8 @@ namespace HiroAi.Model
             sb.Append("class AlertCatalogOut {\n");
             sb.Append("  EventTypes: ").Append(EventTypes).Append("\n");
             sb.Append("  Destinations: ").Append(Destinations).Append("\n");
+            sb.Append("  Groups: ").Append(Groups).Append("\n");
+            sb.Append("  Windows: ").Append(Windows).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

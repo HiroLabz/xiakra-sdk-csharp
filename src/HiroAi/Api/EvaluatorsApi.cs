@@ -36,11 +36,11 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleFromRun"></param>
+        /// <param name="datasetExampleFromRunMapped"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>DatasetExampleOut</returns>
-        DatasetExampleOut AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPost(Guid agentId, Guid datasetId, DatasetExampleFromRun datasetExampleFromRun, string authorization = default, string xApiKey = default);
+        /// <returns>DatasetExampleDetailOut</returns>
+        DatasetExampleDetailOut AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPost(Guid agentId, Guid datasetId, DatasetExampleFromRunMapped datasetExampleFromRunMapped, string authorization = default, string xApiKey = default);
 
         /// <summary>
         /// Add Dataset Example From Run
@@ -51,11 +51,11 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleFromRun"></param>
+        /// <param name="datasetExampleFromRunMapped"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of DatasetExampleOut</returns>
-        ApiResponse<DatasetExampleOut> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfo(Guid agentId, Guid datasetId, DatasetExampleFromRun datasetExampleFromRun, string authorization = default, string xApiKey = default);
+        /// <returns>ApiResponse of DatasetExampleDetailOut</returns>
+        ApiResponse<DatasetExampleDetailOut> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfo(Guid agentId, Guid datasetId, DatasetExampleFromRunMapped datasetExampleFromRunMapped, string authorization = default, string xApiKey = default);
         /// <summary>
         /// Add Dataset Example
         /// </summary>
@@ -65,11 +65,11 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleCreate"></param>
+        /// <param name="datasetExampleWithFieldsCreate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>DatasetExampleOut</returns>
-        DatasetExampleOut AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPost(Guid agentId, Guid datasetId, DatasetExampleCreate datasetExampleCreate, string authorization = default, string xApiKey = default);
+        /// <returns>DatasetExampleDetailOut</returns>
+        DatasetExampleDetailOut AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPost(Guid agentId, Guid datasetId, DatasetExampleWithFieldsCreate datasetExampleWithFieldsCreate, string authorization = default, string xApiKey = default);
 
         /// <summary>
         /// Add Dataset Example
@@ -80,11 +80,38 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleCreate"></param>
+        /// <param name="datasetExampleWithFieldsCreate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of DatasetExampleOut</returns>
-        ApiResponse<DatasetExampleOut> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfo(Guid agentId, Guid datasetId, DatasetExampleCreate datasetExampleCreate, string authorization = default, string xApiKey = default);
+        /// <returns>ApiResponse of DatasetExampleDetailOut</returns>
+        ApiResponse<DatasetExampleDetailOut> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfo(Guid agentId, Guid datasetId, DatasetExampleWithFieldsCreate datasetExampleWithFieldsCreate, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Clear Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Put an issue back in the list.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="issueKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns></returns>
+        void ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDelete(Guid agentId, string issueKey, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Clear Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Put an issue back in the list.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="issueKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        ApiResponse<Object> ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDeleteWithHttpInfo(Guid agentId, string issueKey, string authorization = default, string xApiKey = default);
         /// <summary>
         /// Create Dataset
         /// </summary>
@@ -223,6 +250,33 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> DeleteEvaluatorV1AgentsAgentIdEvaluatorsEvaluatorIdDeleteWithHttpInfo(Guid agentId, Guid evaluatorId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Duplicate Dataset
+        /// </summary>
+        /// <remarks>
+        /// Copy a question set, its questions and its columns, into a new never-saved set.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="datasetId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>DatasetOut</returns>
+        DatasetOut DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePost(Guid agentId, Guid datasetId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Duplicate Dataset
+        /// </summary>
+        /// <remarks>
+        /// Copy a question set, its questions and its columns, into a new never-saved set.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="datasetId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of DatasetOut</returns>
+        ApiResponse<DatasetOut> DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePostWithHttpInfo(Guid agentId, Guid datasetId, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Evaluate Output
         /// </summary>
         /// <remarks>
@@ -333,6 +387,28 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of EvaluatorOut</returns>
         ApiResponse<EvaluatorOut> GetEvaluatorV1AgentsAgentIdEvaluatorsEvaluatorIdGetWithHttpInfo(Guid agentId, Guid evaluatorId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Get Scan Guidance
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ScanGuidanceOut</returns>
+        ScanGuidanceOut GetScanGuidanceV1AgentsAgentIdQualityGuidanceGet(Guid agentId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Get Scan Guidance
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ScanGuidanceOut</returns>
+        ApiResponse<ScanGuidanceOut> GetScanGuidanceV1AgentsAgentIdQualityGuidanceGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// List Dataset Examples
         /// </summary>
         /// <remarks>
@@ -345,8 +421,8 @@ namespace HiroAi.Api
         /// <param name="offset"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>List&lt;DatasetExampleOut&gt;</returns>
-        List<DatasetExampleOut> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGet(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default);
+        /// <returns>List&lt;DatasetExampleDetailOut&gt;</returns>
+        List<DatasetExampleDetailOut> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGet(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default);
 
         /// <summary>
         /// List Dataset Examples
@@ -361,8 +437,8 @@ namespace HiroAi.Api
         /// <param name="offset"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of List&lt;DatasetExampleOut&gt;</returns>
-        ApiResponse<List<DatasetExampleOut>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfo(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default);
+        /// <returns>ApiResponse of List&lt;DatasetExampleDetailOut&gt;</returns>
+        ApiResponse<List<DatasetExampleDetailOut>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfo(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default);
         /// <summary>
         /// List Datasets
         /// </summary>
@@ -373,8 +449,8 @@ namespace HiroAi.Api
         /// <param name="agentId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>List&lt;DatasetOut&gt;</returns>
-        List<DatasetOut> ListDatasetsV1AgentsAgentIdDatasetsGet(Guid agentId, string authorization = default, string xApiKey = default);
+        /// <returns>List&lt;DatasetSummaryOut&gt;</returns>
+        List<DatasetSummaryOut> ListDatasetsV1AgentsAgentIdDatasetsGet(Guid agentId, string authorization = default, string xApiKey = default);
 
         /// <summary>
         /// List Datasets
@@ -386,8 +462,8 @@ namespace HiroAi.Api
         /// <param name="agentId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of List&lt;DatasetOut&gt;</returns>
-        ApiResponse<List<DatasetOut>> ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
+        /// <returns>ApiResponse of List&lt;DatasetSummaryOut&gt;</returns>
+        ApiResponse<List<DatasetSummaryOut>> ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
         /// <summary>
         /// List Evaluation Runs
         /// </summary>
@@ -528,6 +604,58 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of List&lt;EvaluatorOut&gt;</returns>
         ApiResponse<List<EvaluatorOut>> ListEvaluatorsV1AgentsAgentIdEvaluatorsGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// List Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Every verdict a person recorded on this agent&#39;s issues, newest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>List&lt;QualityIssueFeedbackOut&gt;</returns>
+        List<QualityIssueFeedbackOut> ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGet(Guid agentId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// List Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Every verdict a person recorded on this agent&#39;s issues, newest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of List&lt;QualityIssueFeedbackOut&gt;</returns>
+        ApiResponse<List<QualityIssueFeedbackOut>> ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Record Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Mark an issue resolved, or not useful with a reason the next scan reads.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="qualityIssueFeedbackIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>QualityIssueFeedbackOut</returns>
+        QualityIssueFeedbackOut RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPost(Guid agentId, QualityIssueFeedbackIn qualityIssueFeedbackIn, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Record Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Mark an issue resolved, or not useful with a reason the next scan reads.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="qualityIssueFeedbackIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of QualityIssueFeedbackOut</returns>
+        ApiResponse<QualityIssueFeedbackOut> RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPostWithHttpInfo(Guid agentId, QualityIssueFeedbackIn qualityIssueFeedbackIn, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Run Evaluator Offline
         /// </summary>
         /// <remarks>
@@ -586,6 +714,33 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of EvaluatorShadowRunResult</returns>
         ApiResponse<EvaluatorShadowRunResult> RunEvaluatorShadowV1AgentsAgentIdEvaluatorsEvaluatorIdShadowRunPostWithHttpInfo(Guid agentId, Guid evaluatorId, EvaluatorShadowRunRequest evaluatorShadowRunRequest, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Set Scan Guidance
+        /// </summary>
+        /// <remarks>
+        /// Free text for the issue scan to read; empty clears it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="scanGuidanceIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ScanGuidanceOut</returns>
+        ScanGuidanceOut SetScanGuidanceV1AgentsAgentIdQualityGuidancePut(Guid agentId, ScanGuidanceIn scanGuidanceIn, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Set Scan Guidance
+        /// </summary>
+        /// <remarks>
+        /// Free text for the issue scan to read; empty clears it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="scanGuidanceIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ScanGuidanceOut</returns>
+        ApiResponse<ScanGuidanceOut> SetScanGuidanceV1AgentsAgentIdQualityGuidancePutWithHttpInfo(Guid agentId, ScanGuidanceIn scanGuidanceIn, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Update Dataset Example
         /// </summary>
         /// <remarks>
@@ -598,8 +753,8 @@ namespace HiroAi.Api
         /// <param name="datasetExampleUpdate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>DatasetExampleOut</returns>
-        DatasetExampleOut UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatch(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default);
+        /// <returns>DatasetExampleDetailOut</returns>
+        DatasetExampleDetailOut UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatch(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default);
 
         /// <summary>
         /// Update Dataset Example
@@ -614,8 +769,8 @@ namespace HiroAi.Api
         /// <param name="datasetExampleUpdate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of DatasetExampleOut</returns>
-        ApiResponse<DatasetExampleOut> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfo(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default);
+        /// <returns>ApiResponse of DatasetExampleDetailOut</returns>
+        ApiResponse<DatasetExampleDetailOut> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfo(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default);
         /// <summary>
         /// Update Evaluator
         /// </summary>
@@ -663,12 +818,12 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleFromRun"></param>
+        /// <param name="datasetExampleFromRunMapped"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of DatasetExampleOut</returns>
-        System.Threading.Tasks.Task<DatasetExampleOut> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostAsync(Guid agentId, Guid datasetId, DatasetExampleFromRun datasetExampleFromRun, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of DatasetExampleDetailOut</returns>
+        System.Threading.Tasks.Task<DatasetExampleDetailOut> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostAsync(Guid agentId, Guid datasetId, DatasetExampleFromRunMapped datasetExampleFromRunMapped, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add Dataset Example From Run
@@ -679,12 +834,12 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleFromRun"></param>
+        /// <param name="datasetExampleFromRunMapped"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (DatasetExampleOut)</returns>
-        System.Threading.Tasks.Task<ApiResponse<DatasetExampleOut>> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfoAsync(Guid agentId, Guid datasetId, DatasetExampleFromRun datasetExampleFromRun, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (DatasetExampleDetailOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DatasetExampleDetailOut>> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfoAsync(Guid agentId, Guid datasetId, DatasetExampleFromRunMapped datasetExampleFromRunMapped, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Dataset Example
         /// </summary>
@@ -694,12 +849,12 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleCreate"></param>
+        /// <param name="datasetExampleWithFieldsCreate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of DatasetExampleOut</returns>
-        System.Threading.Tasks.Task<DatasetExampleOut> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostAsync(Guid agentId, Guid datasetId, DatasetExampleCreate datasetExampleCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of DatasetExampleDetailOut</returns>
+        System.Threading.Tasks.Task<DatasetExampleDetailOut> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostAsync(Guid agentId, Guid datasetId, DatasetExampleWithFieldsCreate datasetExampleWithFieldsCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add Dataset Example
@@ -710,12 +865,41 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleCreate"></param>
+        /// <param name="datasetExampleWithFieldsCreate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (DatasetExampleOut)</returns>
-        System.Threading.Tasks.Task<ApiResponse<DatasetExampleOut>> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfoAsync(Guid agentId, Guid datasetId, DatasetExampleCreate datasetExampleCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (DatasetExampleDetailOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DatasetExampleDetailOut>> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfoAsync(Guid agentId, Guid datasetId, DatasetExampleWithFieldsCreate datasetExampleWithFieldsCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Clear Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Put an issue back in the list.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="issueKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        System.Threading.Tasks.Task ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDeleteAsync(Guid agentId, string issueKey, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Clear Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Put an issue back in the list.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="issueKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDeleteWithHttpInfoAsync(Guid agentId, string issueKey, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create Dataset
         /// </summary>
@@ -864,6 +1048,35 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteEvaluatorV1AgentsAgentIdEvaluatorsEvaluatorIdDeleteWithHttpInfoAsync(Guid agentId, Guid evaluatorId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Duplicate Dataset
+        /// </summary>
+        /// <remarks>
+        /// Copy a question set, its questions and its columns, into a new never-saved set.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="datasetId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DatasetOut</returns>
+        System.Threading.Tasks.Task<DatasetOut> DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePostAsync(Guid agentId, Guid datasetId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Duplicate Dataset
+        /// </summary>
+        /// <remarks>
+        /// Copy a question set, its questions and its columns, into a new never-saved set.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="datasetId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DatasetOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DatasetOut>> DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePostWithHttpInfoAsync(Guid agentId, Guid datasetId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Evaluate Output
         /// </summary>
         /// <remarks>
@@ -982,6 +1195,33 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (EvaluatorOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<EvaluatorOut>> GetEvaluatorV1AgentsAgentIdEvaluatorsEvaluatorIdGetWithHttpInfoAsync(Guid agentId, Guid evaluatorId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Get Scan Guidance
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScanGuidanceOut</returns>
+        System.Threading.Tasks.Task<ScanGuidanceOut> GetScanGuidanceV1AgentsAgentIdQualityGuidanceGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Scan Guidance
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScanGuidanceOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ScanGuidanceOut>> GetScanGuidanceV1AgentsAgentIdQualityGuidanceGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// List Dataset Examples
         /// </summary>
         /// <remarks>
@@ -995,8 +1235,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;DatasetExampleOut&gt;</returns>
-        System.Threading.Tasks.Task<List<DatasetExampleOut>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetAsync(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of List&lt;DatasetExampleDetailOut&gt;</returns>
+        System.Threading.Tasks.Task<List<DatasetExampleDetailOut>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetAsync(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List Dataset Examples
@@ -1012,8 +1252,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;DatasetExampleOut&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<DatasetExampleOut>>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfoAsync(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (List&lt;DatasetExampleDetailOut&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<DatasetExampleDetailOut>>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfoAsync(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Datasets
         /// </summary>
@@ -1025,8 +1265,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;DatasetOut&gt;</returns>
-        System.Threading.Tasks.Task<List<DatasetOut>> ListDatasetsV1AgentsAgentIdDatasetsGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of List&lt;DatasetSummaryOut&gt;</returns>
+        System.Threading.Tasks.Task<List<DatasetSummaryOut>> ListDatasetsV1AgentsAgentIdDatasetsGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List Datasets
@@ -1039,8 +1279,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;DatasetOut&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<DatasetOut>>> ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (List&lt;DatasetSummaryOut&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<DatasetSummaryOut>>> ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Evaluation Runs
         /// </summary>
@@ -1191,6 +1431,62 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (List&lt;EvaluatorOut&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<EvaluatorOut>>> ListEvaluatorsV1AgentsAgentIdEvaluatorsGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// List Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Every verdict a person recorded on this agent&#39;s issues, newest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;QualityIssueFeedbackOut&gt;</returns>
+        System.Threading.Tasks.Task<List<QualityIssueFeedbackOut>> ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Every verdict a person recorded on this agent&#39;s issues, newest first.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;QualityIssueFeedbackOut&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<QualityIssueFeedbackOut>>> ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Record Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Mark an issue resolved, or not useful with a reason the next scan reads.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="qualityIssueFeedbackIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of QualityIssueFeedbackOut</returns>
+        System.Threading.Tasks.Task<QualityIssueFeedbackOut> RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPostAsync(Guid agentId, QualityIssueFeedbackIn qualityIssueFeedbackIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Record Issue Feedback
+        /// </summary>
+        /// <remarks>
+        /// Mark an issue resolved, or not useful with a reason the next scan reads.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="qualityIssueFeedbackIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (QualityIssueFeedbackOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<QualityIssueFeedbackOut>> RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPostWithHttpInfoAsync(Guid agentId, QualityIssueFeedbackIn qualityIssueFeedbackIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Run Evaluator Offline
         /// </summary>
         /// <remarks>
@@ -1253,6 +1549,35 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (EvaluatorShadowRunResult)</returns>
         System.Threading.Tasks.Task<ApiResponse<EvaluatorShadowRunResult>> RunEvaluatorShadowV1AgentsAgentIdEvaluatorsEvaluatorIdShadowRunPostWithHttpInfoAsync(Guid agentId, Guid evaluatorId, EvaluatorShadowRunRequest evaluatorShadowRunRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Set Scan Guidance
+        /// </summary>
+        /// <remarks>
+        /// Free text for the issue scan to read; empty clears it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="scanGuidanceIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScanGuidanceOut</returns>
+        System.Threading.Tasks.Task<ScanGuidanceOut> SetScanGuidanceV1AgentsAgentIdQualityGuidancePutAsync(Guid agentId, ScanGuidanceIn scanGuidanceIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Set Scan Guidance
+        /// </summary>
+        /// <remarks>
+        /// Free text for the issue scan to read; empty clears it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="scanGuidanceIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScanGuidanceOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ScanGuidanceOut>> SetScanGuidanceV1AgentsAgentIdQualityGuidancePutWithHttpInfoAsync(Guid agentId, ScanGuidanceIn scanGuidanceIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Update Dataset Example
         /// </summary>
         /// <remarks>
@@ -1266,8 +1591,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of DatasetExampleOut</returns>
-        System.Threading.Tasks.Task<DatasetExampleOut> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchAsync(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of DatasetExampleDetailOut</returns>
+        System.Threading.Tasks.Task<DatasetExampleDetailOut> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchAsync(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update Dataset Example
@@ -1283,8 +1608,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (DatasetExampleOut)</returns>
-        System.Threading.Tasks.Task<ApiResponse<DatasetExampleOut>> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfoAsync(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (DatasetExampleDetailOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DatasetExampleDetailOut>> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfoAsync(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update Evaluator
         /// </summary>
@@ -1535,13 +1860,13 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleFromRun"></param>
+        /// <param name="datasetExampleFromRunMapped"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>DatasetExampleOut</returns>
-        public DatasetExampleOut AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPost(Guid agentId, Guid datasetId, DatasetExampleFromRun datasetExampleFromRun, string authorization = default, string xApiKey = default)
+        /// <returns>DatasetExampleDetailOut</returns>
+        public DatasetExampleDetailOut AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPost(Guid agentId, Guid datasetId, DatasetExampleFromRunMapped datasetExampleFromRunMapped, string authorization = default, string xApiKey = default)
         {
-            HiroAi.Client.ApiResponse<DatasetExampleOut> localVarResponse = AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfo(agentId, datasetId, datasetExampleFromRun, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<DatasetExampleDetailOut> localVarResponse = AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfo(agentId, datasetId, datasetExampleFromRunMapped, authorization, xApiKey);
             return localVarResponse.Data;
         }
 
@@ -1551,15 +1876,15 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleFromRun"></param>
+        /// <param name="datasetExampleFromRunMapped"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of DatasetExampleOut</returns>
-        public HiroAi.Client.ApiResponse<DatasetExampleOut> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfo(Guid agentId, Guid datasetId, DatasetExampleFromRun datasetExampleFromRun, string authorization = default, string xApiKey = default)
+        /// <returns>ApiResponse of DatasetExampleDetailOut</returns>
+        public HiroAi.Client.ApiResponse<DatasetExampleDetailOut> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfo(Guid agentId, Guid datasetId, DatasetExampleFromRunMapped datasetExampleFromRunMapped, string authorization = default, string xApiKey = default)
         {
-            // verify the required parameter 'datasetExampleFromRun' is set
-            if (datasetExampleFromRun == null)
-                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'datasetExampleFromRun' when calling EvaluatorsApi->AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPost");
+            // verify the required parameter 'datasetExampleFromRunMapped' is set
+            if (datasetExampleFromRunMapped == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'datasetExampleFromRunMapped' when calling EvaluatorsApi->AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPost");
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -1588,7 +1913,7 @@ namespace HiroAi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
             }
-            localVarRequestOptions.Data = datasetExampleFromRun;
+            localVarRequestOptions.Data = datasetExampleFromRunMapped;
 
             // authentication (BearerAuth) required
             // bearer authentication required
@@ -1598,7 +1923,7 @@ namespace HiroAi.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<DatasetExampleOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples/from-run", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<DatasetExampleDetailOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples/from-run", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1615,14 +1940,14 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleFromRun"></param>
+        /// <param name="datasetExampleFromRunMapped"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of DatasetExampleOut</returns>
-        public async System.Threading.Tasks.Task<DatasetExampleOut> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostAsync(Guid agentId, Guid datasetId, DatasetExampleFromRun datasetExampleFromRun, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of DatasetExampleDetailOut</returns>
+        public async System.Threading.Tasks.Task<DatasetExampleDetailOut> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostAsync(Guid agentId, Guid datasetId, DatasetExampleFromRunMapped datasetExampleFromRunMapped, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<DatasetExampleOut> localVarResponse = await AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfoAsync(agentId, datasetId, datasetExampleFromRun, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<DatasetExampleDetailOut> localVarResponse = await AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfoAsync(agentId, datasetId, datasetExampleFromRunMapped, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1632,16 +1957,16 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleFromRun"></param>
+        /// <param name="datasetExampleFromRunMapped"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (DatasetExampleOut)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DatasetExampleOut>> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfoAsync(Guid agentId, Guid datasetId, DatasetExampleFromRun datasetExampleFromRun, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (DatasetExampleDetailOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DatasetExampleDetailOut>> AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPostWithHttpInfoAsync(Guid agentId, Guid datasetId, DatasetExampleFromRunMapped datasetExampleFromRunMapped, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'datasetExampleFromRun' is set
-            if (datasetExampleFromRun == null)
-                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'datasetExampleFromRun' when calling EvaluatorsApi->AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPost");
+            // verify the required parameter 'datasetExampleFromRunMapped' is set
+            if (datasetExampleFromRunMapped == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'datasetExampleFromRunMapped' when calling EvaluatorsApi->AddDatasetExampleFromRunV1AgentsAgentIdDatasetsDatasetIdExamplesFromRunPost");
 
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -1672,7 +1997,7 @@ namespace HiroAi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
             }
-            localVarRequestOptions.Data = datasetExampleFromRun;
+            localVarRequestOptions.Data = datasetExampleFromRunMapped;
 
             // authentication (BearerAuth) required
             // bearer authentication required
@@ -1683,7 +2008,7 @@ namespace HiroAi.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<DatasetExampleOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples/from-run", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<DatasetExampleDetailOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples/from-run", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1700,13 +2025,13 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleCreate"></param>
+        /// <param name="datasetExampleWithFieldsCreate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>DatasetExampleOut</returns>
-        public DatasetExampleOut AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPost(Guid agentId, Guid datasetId, DatasetExampleCreate datasetExampleCreate, string authorization = default, string xApiKey = default)
+        /// <returns>DatasetExampleDetailOut</returns>
+        public DatasetExampleDetailOut AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPost(Guid agentId, Guid datasetId, DatasetExampleWithFieldsCreate datasetExampleWithFieldsCreate, string authorization = default, string xApiKey = default)
         {
-            HiroAi.Client.ApiResponse<DatasetExampleOut> localVarResponse = AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfo(agentId, datasetId, datasetExampleCreate, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<DatasetExampleDetailOut> localVarResponse = AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfo(agentId, datasetId, datasetExampleWithFieldsCreate, authorization, xApiKey);
             return localVarResponse.Data;
         }
 
@@ -1716,15 +2041,15 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleCreate"></param>
+        /// <param name="datasetExampleWithFieldsCreate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of DatasetExampleOut</returns>
-        public HiroAi.Client.ApiResponse<DatasetExampleOut> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfo(Guid agentId, Guid datasetId, DatasetExampleCreate datasetExampleCreate, string authorization = default, string xApiKey = default)
+        /// <returns>ApiResponse of DatasetExampleDetailOut</returns>
+        public HiroAi.Client.ApiResponse<DatasetExampleDetailOut> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfo(Guid agentId, Guid datasetId, DatasetExampleWithFieldsCreate datasetExampleWithFieldsCreate, string authorization = default, string xApiKey = default)
         {
-            // verify the required parameter 'datasetExampleCreate' is set
-            if (datasetExampleCreate == null)
-                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'datasetExampleCreate' when calling EvaluatorsApi->AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPost");
+            // verify the required parameter 'datasetExampleWithFieldsCreate' is set
+            if (datasetExampleWithFieldsCreate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'datasetExampleWithFieldsCreate' when calling EvaluatorsApi->AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPost");
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -1753,7 +2078,7 @@ namespace HiroAi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
             }
-            localVarRequestOptions.Data = datasetExampleCreate;
+            localVarRequestOptions.Data = datasetExampleWithFieldsCreate;
 
             // authentication (BearerAuth) required
             // bearer authentication required
@@ -1763,7 +2088,7 @@ namespace HiroAi.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<DatasetExampleOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<DatasetExampleDetailOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1780,14 +2105,14 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleCreate"></param>
+        /// <param name="datasetExampleWithFieldsCreate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of DatasetExampleOut</returns>
-        public async System.Threading.Tasks.Task<DatasetExampleOut> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostAsync(Guid agentId, Guid datasetId, DatasetExampleCreate datasetExampleCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of DatasetExampleDetailOut</returns>
+        public async System.Threading.Tasks.Task<DatasetExampleDetailOut> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostAsync(Guid agentId, Guid datasetId, DatasetExampleWithFieldsCreate datasetExampleWithFieldsCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<DatasetExampleOut> localVarResponse = await AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfoAsync(agentId, datasetId, datasetExampleCreate, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<DatasetExampleDetailOut> localVarResponse = await AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfoAsync(agentId, datasetId, datasetExampleWithFieldsCreate, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1797,16 +2122,16 @@ namespace HiroAi.Api
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="datasetId"></param>
-        /// <param name="datasetExampleCreate"></param>
+        /// <param name="datasetExampleWithFieldsCreate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (DatasetExampleOut)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DatasetExampleOut>> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfoAsync(Guid agentId, Guid datasetId, DatasetExampleCreate datasetExampleCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (DatasetExampleDetailOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DatasetExampleDetailOut>> AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPostWithHttpInfoAsync(Guid agentId, Guid datasetId, DatasetExampleWithFieldsCreate datasetExampleWithFieldsCreate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'datasetExampleCreate' is set
-            if (datasetExampleCreate == null)
-                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'datasetExampleCreate' when calling EvaluatorsApi->AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPost");
+            // verify the required parameter 'datasetExampleWithFieldsCreate' is set
+            if (datasetExampleWithFieldsCreate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'datasetExampleWithFieldsCreate' when calling EvaluatorsApi->AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPost");
 
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -1837,7 +2162,7 @@ namespace HiroAi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
             }
-            localVarRequestOptions.Data = datasetExampleCreate;
+            localVarRequestOptions.Data = datasetExampleWithFieldsCreate;
 
             // authentication (BearerAuth) required
             // bearer authentication required
@@ -1848,11 +2173,166 @@ namespace HiroAi.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<DatasetExampleOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<DatasetExampleDetailOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AddDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Clear Issue Feedback Put an issue back in the list.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="issueKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns></returns>
+        public void ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDelete(Guid agentId, string issueKey, string authorization = default, string xApiKey = default)
+        {
+            ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDeleteWithHttpInfo(agentId, issueKey, authorization, xApiKey);
+        }
+
+        /// <summary>
+        /// Clear Issue Feedback Put an issue back in the list.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="issueKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        public HiroAi.Client.ApiResponse<Object> ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDeleteWithHttpInfo(Guid agentId, string issueKey, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'issueKey' is set
+            if (issueKey == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'issueKey' when calling EvaluatorsApi->ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDelete");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "issue_key", issueKey));
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<Object>("/v1/agents/{agent_id}/quality/issues/feedback", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Clear Issue Feedback Put an issue back in the list.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="issueKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        public async System.Threading.Tasks.Task ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDeleteAsync(Guid agentId, string issueKey, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            await ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDeleteWithHttpInfoAsync(agentId, issueKey, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Clear Issue Feedback Put an issue back in the list.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="issueKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<Object>> ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDeleteWithHttpInfoAsync(Guid agentId, string issueKey, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'issueKey' is set
+            if (issueKey == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'issueKey' when calling EvaluatorsApi->ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDelete");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "issue_key", issueKey));
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<Object>("/v1/agents/{agent_id}/quality/issues/feedback", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ClearIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackDelete", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -2625,6 +3105,155 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Duplicate Dataset Copy a question set, its questions and its columns, into a new never-saved set.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="datasetId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>DatasetOut</returns>
+        public DatasetOut DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePost(Guid agentId, Guid datasetId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<DatasetOut> localVarResponse = DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePostWithHttpInfo(agentId, datasetId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Duplicate Dataset Copy a question set, its questions and its columns, into a new never-saved set.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="datasetId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of DatasetOut</returns>
+        public HiroAi.Client.ApiResponse<DatasetOut> DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePostWithHttpInfo(Guid agentId, Guid datasetId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("dataset_id", HiroAi.Client.ClientUtils.ParameterToString(datasetId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<DatasetOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/duplicate", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Duplicate Dataset Copy a question set, its questions and its columns, into a new never-saved set.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="datasetId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DatasetOut</returns>
+        public async System.Threading.Tasks.Task<DatasetOut> DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePostAsync(Guid agentId, Guid datasetId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<DatasetOut> localVarResponse = await DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePostWithHttpInfoAsync(agentId, datasetId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Duplicate Dataset Copy a question set, its questions and its columns, into a new never-saved set.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="datasetId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DatasetOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DatasetOut>> DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePostWithHttpInfoAsync(Guid agentId, Guid datasetId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("dataset_id", HiroAi.Client.ClientUtils.ParameterToString(datasetId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<DatasetOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/duplicate", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DuplicateDatasetV1AgentsAgentIdDatasetsDatasetIdDuplicatePost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Evaluate Output Score one output with this evaluator and record the evaluation.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -3237,6 +3866,149 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Get Scan Guidance 
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ScanGuidanceOut</returns>
+        public ScanGuidanceOut GetScanGuidanceV1AgentsAgentIdQualityGuidanceGet(Guid agentId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<ScanGuidanceOut> localVarResponse = GetScanGuidanceV1AgentsAgentIdQualityGuidanceGetWithHttpInfo(agentId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Scan Guidance 
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ScanGuidanceOut</returns>
+        public HiroAi.Client.ApiResponse<ScanGuidanceOut> GetScanGuidanceV1AgentsAgentIdQualityGuidanceGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ScanGuidanceOut>("/v1/agents/{agent_id}/quality/guidance", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetScanGuidanceV1AgentsAgentIdQualityGuidanceGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Scan Guidance 
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScanGuidanceOut</returns>
+        public async System.Threading.Tasks.Task<ScanGuidanceOut> GetScanGuidanceV1AgentsAgentIdQualityGuidanceGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<ScanGuidanceOut> localVarResponse = await GetScanGuidanceV1AgentsAgentIdQualityGuidanceGetWithHttpInfoAsync(agentId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Scan Guidance 
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScanGuidanceOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ScanGuidanceOut>> GetScanGuidanceV1AgentsAgentIdQualityGuidanceGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ScanGuidanceOut>("/v1/agents/{agent_id}/quality/guidance", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetScanGuidanceV1AgentsAgentIdQualityGuidanceGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// List Dataset Examples The examples in a dataset, oldest first; pass &#x60;&#x60;limit&#x60;&#x60; or &#x60;&#x60;offset&#x60;&#x60; to page.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -3246,10 +4018,10 @@ namespace HiroAi.Api
         /// <param name="offset"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>List&lt;DatasetExampleOut&gt;</returns>
-        public List<DatasetExampleOut> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGet(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default)
+        /// <returns>List&lt;DatasetExampleDetailOut&gt;</returns>
+        public List<DatasetExampleDetailOut> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGet(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default)
         {
-            HiroAi.Client.ApiResponse<List<DatasetExampleOut>> localVarResponse = ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfo(agentId, datasetId, limit, offset, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<List<DatasetExampleDetailOut>> localVarResponse = ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfo(agentId, datasetId, limit, offset, authorization, xApiKey);
             return localVarResponse.Data;
         }
 
@@ -3263,8 +4035,8 @@ namespace HiroAi.Api
         /// <param name="offset"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of List&lt;DatasetExampleOut&gt;</returns>
-        public HiroAi.Client.ApiResponse<List<DatasetExampleOut>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfo(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default)
+        /// <returns>ApiResponse of List&lt;DatasetExampleDetailOut&gt;</returns>
+        public HiroAi.Client.ApiResponse<List<DatasetExampleDetailOut>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfo(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default)
         {
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -3309,7 +4081,7 @@ namespace HiroAi.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Get<List<DatasetExampleOut>>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Get<List<DatasetExampleDetailOut>>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3331,10 +4103,10 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;DatasetExampleOut&gt;</returns>
-        public async System.Threading.Tasks.Task<List<DatasetExampleOut>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetAsync(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of List&lt;DatasetExampleDetailOut&gt;</returns>
+        public async System.Threading.Tasks.Task<List<DatasetExampleDetailOut>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetAsync(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<List<DatasetExampleOut>> localVarResponse = await ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfoAsync(agentId, datasetId, limit, offset, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<List<DatasetExampleDetailOut>> localVarResponse = await ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfoAsync(agentId, datasetId, limit, offset, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3349,8 +4121,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;DatasetExampleOut&gt;)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<List<DatasetExampleOut>>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfoAsync(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (List&lt;DatasetExampleDetailOut&gt;)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<List<DatasetExampleDetailOut>>> ListDatasetExamplesV1AgentsAgentIdDatasetsDatasetIdExamplesGetWithHttpInfoAsync(Guid agentId, Guid datasetId, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -3398,7 +4170,7 @@ namespace HiroAi.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.GetAsync<List<DatasetExampleOut>>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.GetAsync<List<DatasetExampleDetailOut>>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3416,10 +4188,10 @@ namespace HiroAi.Api
         /// <param name="agentId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>List&lt;DatasetOut&gt;</returns>
-        public List<DatasetOut> ListDatasetsV1AgentsAgentIdDatasetsGet(Guid agentId, string authorization = default, string xApiKey = default)
+        /// <returns>List&lt;DatasetSummaryOut&gt;</returns>
+        public List<DatasetSummaryOut> ListDatasetsV1AgentsAgentIdDatasetsGet(Guid agentId, string authorization = default, string xApiKey = default)
         {
-            HiroAi.Client.ApiResponse<List<DatasetOut>> localVarResponse = ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfo(agentId, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<List<DatasetSummaryOut>> localVarResponse = ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfo(agentId, authorization, xApiKey);
             return localVarResponse.Data;
         }
 
@@ -3430,8 +4202,8 @@ namespace HiroAi.Api
         /// <param name="agentId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of List&lt;DatasetOut&gt;</returns>
-        public HiroAi.Client.ApiResponse<List<DatasetOut>> ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default)
+        /// <returns>ApiResponse of List&lt;DatasetSummaryOut&gt;</returns>
+        public HiroAi.Client.ApiResponse<List<DatasetSummaryOut>> ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default)
         {
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -3467,7 +4239,7 @@ namespace HiroAi.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Get<List<DatasetOut>>("/v1/agents/{agent_id}/datasets", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Get<List<DatasetSummaryOut>>("/v1/agents/{agent_id}/datasets", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3486,10 +4258,10 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;DatasetOut&gt;</returns>
-        public async System.Threading.Tasks.Task<List<DatasetOut>> ListDatasetsV1AgentsAgentIdDatasetsGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of List&lt;DatasetSummaryOut&gt;</returns>
+        public async System.Threading.Tasks.Task<List<DatasetSummaryOut>> ListDatasetsV1AgentsAgentIdDatasetsGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<List<DatasetOut>> localVarResponse = await ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfoAsync(agentId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<List<DatasetSummaryOut>> localVarResponse = await ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfoAsync(agentId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3501,8 +4273,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;DatasetOut&gt;)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<List<DatasetOut>>> ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (List&lt;DatasetSummaryOut&gt;)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<List<DatasetSummaryOut>>> ListDatasetsV1AgentsAgentIdDatasetsGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -3541,7 +4313,7 @@ namespace HiroAi.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.GetAsync<List<DatasetOut>>("/v1/agents/{agent_id}/datasets", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.GetAsync<List<DatasetSummaryOut>>("/v1/agents/{agent_id}/datasets", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -4334,6 +5106,308 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// List Issue Feedback Every verdict a person recorded on this agent&#39;s issues, newest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>List&lt;QualityIssueFeedbackOut&gt;</returns>
+        public List<QualityIssueFeedbackOut> ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGet(Guid agentId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<List<QualityIssueFeedbackOut>> localVarResponse = ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGetWithHttpInfo(agentId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Issue Feedback Every verdict a person recorded on this agent&#39;s issues, newest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of List&lt;QualityIssueFeedbackOut&gt;</returns>
+        public HiroAi.Client.ApiResponse<List<QualityIssueFeedbackOut>> ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<List<QualityIssueFeedbackOut>>("/v1/agents/{agent_id}/quality/issues/feedback", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Issue Feedback Every verdict a person recorded on this agent&#39;s issues, newest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;QualityIssueFeedbackOut&gt;</returns>
+        public async System.Threading.Tasks.Task<List<QualityIssueFeedbackOut>> ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<List<QualityIssueFeedbackOut>> localVarResponse = await ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGetWithHttpInfoAsync(agentId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Issue Feedback Every verdict a person recorded on this agent&#39;s issues, newest first.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;QualityIssueFeedbackOut&gt;)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<List<QualityIssueFeedbackOut>>> ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<List<QualityIssueFeedbackOut>>("/v1/agents/{agent_id}/quality/issues/feedback", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Record Issue Feedback Mark an issue resolved, or not useful with a reason the next scan reads.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="qualityIssueFeedbackIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>QualityIssueFeedbackOut</returns>
+        public QualityIssueFeedbackOut RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPost(Guid agentId, QualityIssueFeedbackIn qualityIssueFeedbackIn, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<QualityIssueFeedbackOut> localVarResponse = RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPostWithHttpInfo(agentId, qualityIssueFeedbackIn, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Record Issue Feedback Mark an issue resolved, or not useful with a reason the next scan reads.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="qualityIssueFeedbackIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of QualityIssueFeedbackOut</returns>
+        public HiroAi.Client.ApiResponse<QualityIssueFeedbackOut> RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPostWithHttpInfo(Guid agentId, QualityIssueFeedbackIn qualityIssueFeedbackIn, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'qualityIssueFeedbackIn' is set
+            if (qualityIssueFeedbackIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'qualityIssueFeedbackIn' when calling EvaluatorsApi->RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = qualityIssueFeedbackIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<QualityIssueFeedbackOut>("/v1/agents/{agent_id}/quality/issues/feedback", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Record Issue Feedback Mark an issue resolved, or not useful with a reason the next scan reads.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="qualityIssueFeedbackIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of QualityIssueFeedbackOut</returns>
+        public async System.Threading.Tasks.Task<QualityIssueFeedbackOut> RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPostAsync(Guid agentId, QualityIssueFeedbackIn qualityIssueFeedbackIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<QualityIssueFeedbackOut> localVarResponse = await RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPostWithHttpInfoAsync(agentId, qualityIssueFeedbackIn, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Record Issue Feedback Mark an issue resolved, or not useful with a reason the next scan reads.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="qualityIssueFeedbackIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (QualityIssueFeedbackOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<QualityIssueFeedbackOut>> RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPostWithHttpInfoAsync(Guid agentId, QualityIssueFeedbackIn qualityIssueFeedbackIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'qualityIssueFeedbackIn' is set
+            if (qualityIssueFeedbackIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'qualityIssueFeedbackIn' when calling EvaluatorsApi->RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = qualityIssueFeedbackIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<QualityIssueFeedbackOut>("/v1/agents/{agent_id}/quality/issues/feedback", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RecordIssueFeedbackV1AgentsAgentIdQualityIssuesFeedbackPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Run Evaluator Offline Run this evaluator over a dataset: invoke the agent per example and score each.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4664,6 +5738,165 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Set Scan Guidance Free text for the issue scan to read; empty clears it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="scanGuidanceIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ScanGuidanceOut</returns>
+        public ScanGuidanceOut SetScanGuidanceV1AgentsAgentIdQualityGuidancePut(Guid agentId, ScanGuidanceIn scanGuidanceIn, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<ScanGuidanceOut> localVarResponse = SetScanGuidanceV1AgentsAgentIdQualityGuidancePutWithHttpInfo(agentId, scanGuidanceIn, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set Scan Guidance Free text for the issue scan to read; empty clears it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="scanGuidanceIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ScanGuidanceOut</returns>
+        public HiroAi.Client.ApiResponse<ScanGuidanceOut> SetScanGuidanceV1AgentsAgentIdQualityGuidancePutWithHttpInfo(Guid agentId, ScanGuidanceIn scanGuidanceIn, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'scanGuidanceIn' is set
+            if (scanGuidanceIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'scanGuidanceIn' when calling EvaluatorsApi->SetScanGuidanceV1AgentsAgentIdQualityGuidancePut");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = scanGuidanceIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<ScanGuidanceOut>("/v1/agents/{agent_id}/quality/guidance", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetScanGuidanceV1AgentsAgentIdQualityGuidancePut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set Scan Guidance Free text for the issue scan to read; empty clears it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="scanGuidanceIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScanGuidanceOut</returns>
+        public async System.Threading.Tasks.Task<ScanGuidanceOut> SetScanGuidanceV1AgentsAgentIdQualityGuidancePutAsync(Guid agentId, ScanGuidanceIn scanGuidanceIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<ScanGuidanceOut> localVarResponse = await SetScanGuidanceV1AgentsAgentIdQualityGuidancePutWithHttpInfoAsync(agentId, scanGuidanceIn, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set Scan Guidance Free text for the issue scan to read; empty clears it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="scanGuidanceIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScanGuidanceOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ScanGuidanceOut>> SetScanGuidanceV1AgentsAgentIdQualityGuidancePutWithHttpInfoAsync(Guid agentId, ScanGuidanceIn scanGuidanceIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'scanGuidanceIn' is set
+            if (scanGuidanceIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'scanGuidanceIn' when calling EvaluatorsApi->SetScanGuidanceV1AgentsAgentIdQualityGuidancePut");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = scanGuidanceIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<ScanGuidanceOut>("/v1/agents/{agent_id}/quality/guidance", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetScanGuidanceV1AgentsAgentIdQualityGuidancePut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Update Dataset Example Edit one test case (404 when not this agent&#39;s).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4673,10 +5906,10 @@ namespace HiroAi.Api
         /// <param name="datasetExampleUpdate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>DatasetExampleOut</returns>
-        public DatasetExampleOut UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatch(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default)
+        /// <returns>DatasetExampleDetailOut</returns>
+        public DatasetExampleDetailOut UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatch(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default)
         {
-            HiroAi.Client.ApiResponse<DatasetExampleOut> localVarResponse = UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfo(agentId, datasetId, exampleId, datasetExampleUpdate, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<DatasetExampleDetailOut> localVarResponse = UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfo(agentId, datasetId, exampleId, datasetExampleUpdate, authorization, xApiKey);
             return localVarResponse.Data;
         }
 
@@ -4690,8 +5923,8 @@ namespace HiroAi.Api
         /// <param name="datasetExampleUpdate"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of DatasetExampleOut</returns>
-        public HiroAi.Client.ApiResponse<DatasetExampleOut> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfo(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default)
+        /// <returns>ApiResponse of DatasetExampleDetailOut</returns>
+        public HiroAi.Client.ApiResponse<DatasetExampleDetailOut> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfo(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default)
         {
             // verify the required parameter 'datasetExampleUpdate' is set
             if (datasetExampleUpdate == null)
@@ -4735,7 +5968,7 @@ namespace HiroAi.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Patch<DatasetExampleOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples/{example_id}", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Patch<DatasetExampleDetailOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples/{example_id}", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4757,10 +5990,10 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of DatasetExampleOut</returns>
-        public async System.Threading.Tasks.Task<DatasetExampleOut> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchAsync(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of DatasetExampleDetailOut</returns>
+        public async System.Threading.Tasks.Task<DatasetExampleDetailOut> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchAsync(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<DatasetExampleOut> localVarResponse = await UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfoAsync(agentId, datasetId, exampleId, datasetExampleUpdate, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<DatasetExampleDetailOut> localVarResponse = await UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfoAsync(agentId, datasetId, exampleId, datasetExampleUpdate, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4775,8 +6008,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (DatasetExampleOut)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DatasetExampleOut>> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfoAsync(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (DatasetExampleDetailOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DatasetExampleDetailOut>> UpdateDatasetExampleV1AgentsAgentIdDatasetsDatasetIdExamplesExampleIdPatchWithHttpInfoAsync(Guid agentId, Guid datasetId, Guid exampleId, DatasetExampleUpdate datasetExampleUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'datasetExampleUpdate' is set
             if (datasetExampleUpdate == null)
@@ -4823,7 +6056,7 @@ namespace HiroAi.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PatchAsync<DatasetExampleOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples/{example_id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PatchAsync<DatasetExampleDetailOut>("/v1/agents/{agent_id}/datasets/{dataset_id}/examples/{example_id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

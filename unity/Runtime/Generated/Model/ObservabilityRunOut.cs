@@ -62,7 +62,22 @@ namespace HiroAi.Model
         /// <param name="shapingStatus">shapingStatus.</param>
         /// <param name="livemode">livemode (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
-        public ObservabilityRunOut(Guid id = default, Guid agentId = default, string agentName = default, Guid? conversationId = default, string module = default, string status = default, string source = default, int? versionNumber = default, string configSource = default, string message = default, int latencyMs = default, int promptTokens = default, int completionTokens = default, int totalTokens = default, decimal? costUsd = default, string outputSchemaName = default, string shapingStatus = default, bool livemode = default, DateTime createdAt = default)
+        /// <param name="varEnvironment">varEnvironment.</param>
+        /// <param name="tags">tags.</param>
+        /// <param name="metadata">metadata.</param>
+        /// <param name="inputPreview">inputPreview.</param>
+        /// <param name="outputPreview">outputPreview.</param>
+        /// <param name="testRunId">testRunId.</param>
+        /// <param name="costSource">costSource.</param>
+        /// <param name="steps">steps (default to 0).</param>
+        /// <param name="llmCalls">llmCalls (default to 0).</param>
+        /// <param name="errors">errors (default to 0).</param>
+        /// <param name="comments">comments (default to 0).</param>
+        /// <param name="model">model.</param>
+        /// <param name="errorType">errorType.</param>
+        /// <param name="redacted">redacted (default to false).</param>
+        /// <param name="scores">scores.</param>
+        public ObservabilityRunOut(Guid id = default, Guid agentId = default, string agentName = default, Guid? conversationId = default, string module = default, string status = default, string source = default, int? versionNumber = default, string configSource = default, string message = default, int latencyMs = default, int promptTokens = default, int completionTokens = default, int totalTokens = default, decimal? costUsd = default, string outputSchemaName = default, string shapingStatus = default, bool livemode = default, DateTime createdAt = default, string varEnvironment = default, List<string> tags = default, Dictionary<string, Object> metadata = default, string inputPreview = default, string outputPreview = default, Guid? testRunId = default, string costSource = default, int steps = 0, int llmCalls = 0, int errors = 0, int comments = 0, string model = default, string errorType = default, bool redacted = false, List<ScoreSummaryOut> scores = default)
         {
             this.Id = id;
             this.AgentId = agentId;
@@ -118,6 +133,21 @@ namespace HiroAi.Model
             this.ConfigSource = configSource;
             this.OutputSchemaName = outputSchemaName;
             this.ShapingStatus = shapingStatus;
+            this.VarEnvironment = varEnvironment;
+            this.Tags = tags;
+            this.Metadata = metadata;
+            this.InputPreview = inputPreview;
+            this.OutputPreview = outputPreview;
+            this.TestRunId = testRunId;
+            this.CostSource = costSource;
+            this.Steps = steps;
+            this.LlmCalls = llmCalls;
+            this.Errors = errors;
+            this.Comments = comments;
+            this.Model = model;
+            this.ErrorType = errorType;
+            this.Redacted = redacted;
+            this.Scores = scores;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -236,6 +266,96 @@ namespace HiroAi.Model
         public DateTime CreatedAt { get; set; }
 
         /// <summary>
+        /// Gets or Sets VarEnvironment
+        /// </summary>
+        [DataMember(Name = "environment", EmitDefaultValue = true)]
+        public string VarEnvironment { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Tags
+        /// </summary>
+        [DataMember(Name = "tags", EmitDefaultValue = false)]
+        public List<string> Tags { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Metadata
+        /// </summary>
+        [DataMember(Name = "metadata", EmitDefaultValue = false)]
+        public Dictionary<string, Object> Metadata { get; set; }
+
+        /// <summary>
+        /// Gets or Sets InputPreview
+        /// </summary>
+        [DataMember(Name = "input_preview", EmitDefaultValue = true)]
+        public string InputPreview { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OutputPreview
+        /// </summary>
+        [DataMember(Name = "output_preview", EmitDefaultValue = true)]
+        public string OutputPreview { get; set; }
+
+        /// <summary>
+        /// Gets or Sets TestRunId
+        /// </summary>
+        [DataMember(Name = "test_run_id", EmitDefaultValue = true)]
+        public Guid? TestRunId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CostSource
+        /// </summary>
+        [DataMember(Name = "cost_source", EmitDefaultValue = true)]
+        public string CostSource { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Steps
+        /// </summary>
+        [DataMember(Name = "steps", EmitDefaultValue = false)]
+        public int Steps { get; set; }
+
+        /// <summary>
+        /// Gets or Sets LlmCalls
+        /// </summary>
+        [DataMember(Name = "llm_calls", EmitDefaultValue = false)]
+        public int LlmCalls { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Errors
+        /// </summary>
+        [DataMember(Name = "errors", EmitDefaultValue = false)]
+        public int Errors { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Comments
+        /// </summary>
+        [DataMember(Name = "comments", EmitDefaultValue = false)]
+        public int Comments { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Model
+        /// </summary>
+        [DataMember(Name = "model", EmitDefaultValue = true)]
+        public string Model { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ErrorType
+        /// </summary>
+        [DataMember(Name = "error_type", EmitDefaultValue = true)]
+        public string ErrorType { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Redacted
+        /// </summary>
+        [DataMember(Name = "redacted", EmitDefaultValue = true)]
+        public bool Redacted { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Scores
+        /// </summary>
+        [DataMember(Name = "scores", EmitDefaultValue = false)]
+        public List<ScoreSummaryOut> Scores { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -268,6 +388,21 @@ namespace HiroAi.Model
             sb.Append("  ShapingStatus: ").Append(ShapingStatus).Append("\n");
             sb.Append("  Livemode: ").Append(Livemode).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
+            sb.Append("  VarEnvironment: ").Append(VarEnvironment).Append("\n");
+            sb.Append("  Tags: ").Append(Tags).Append("\n");
+            sb.Append("  Metadata: ").Append(Metadata).Append("\n");
+            sb.Append("  InputPreview: ").Append(InputPreview).Append("\n");
+            sb.Append("  OutputPreview: ").Append(OutputPreview).Append("\n");
+            sb.Append("  TestRunId: ").Append(TestRunId).Append("\n");
+            sb.Append("  CostSource: ").Append(CostSource).Append("\n");
+            sb.Append("  Steps: ").Append(Steps).Append("\n");
+            sb.Append("  LlmCalls: ").Append(LlmCalls).Append("\n");
+            sb.Append("  Errors: ").Append(Errors).Append("\n");
+            sb.Append("  Comments: ").Append(Comments).Append("\n");
+            sb.Append("  Model: ").Append(Model).Append("\n");
+            sb.Append("  ErrorType: ").Append(ErrorType).Append("\n");
+            sb.Append("  Redacted: ").Append(Redacted).Append("\n");
+            sb.Append("  Scores: ").Append(Scores).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

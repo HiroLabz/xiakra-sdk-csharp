@@ -59,6 +59,7 @@ namespace HiroAi.Model
             this.Config = config;
             this.SlackBotId = slackBotId;
             this.SaveToTableId = saveToTableId;
+            this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
@@ -128,6 +129,12 @@ namespace HiroAi.Model
         public Guid? SaveToTableId { get; set; }
 
         /// <summary>
+        /// Gets or Sets additional properties
+        /// </summary>
+        [JsonExtensionData]
+        public IDictionary<string, object> AdditionalProperties { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -146,6 +153,7 @@ namespace HiroAi.Model
             sb.Append("  Config: ").Append(Config).Append("\n");
             sb.Append("  SlackBotId: ").Append(SlackBotId).Append("\n");
             sb.Append("  SaveToTableId: ").Append(SaveToTableId).Append("\n");
+            sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

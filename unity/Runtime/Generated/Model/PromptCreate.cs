@@ -38,6 +38,18 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "provider", EmitDefaultValue = false)]
         public PromptProvider? Provider { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Kind
+        /// </summary>
+        [DataMember(Name = "kind", EmitDefaultValue = false)]
+        public PromptKind? Kind { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Engine
+        /// </summary>
+        [DataMember(Name = "engine", EmitDefaultValue = false)]
+        public PromptEngine? Engine { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="PromptCreate" /> class.
         /// </summary>
@@ -50,11 +62,17 @@ namespace HiroAi.Model
         /// Initializes a new instance of the <see cref="PromptCreate" /> class.
         /// </summary>
         /// <param name="name">name (required).</param>
-        /// <param name="template">template (required).</param>
+        /// <param name="template">template (default to &quot;&quot;).</param>
         /// <param name="variables">variables.</param>
         /// <param name="description">description.</param>
         /// <param name="provider">provider.</param>
-        public PromptCreate(string name = default, string template = default, List<string> variables = default, string description = default, PromptProvider? provider = default)
+        /// <param name="kind">kind.</param>
+        /// <param name="messages">messages.</param>
+        /// <param name="engine">engine.</param>
+        /// <param name="note">note.</param>
+        /// <param name="tags">tags.</param>
+        /// <param name="modelParams">modelParams.</param>
+        public PromptCreate(string name = default, string template = @"", List<string> variables = default, string description = default, PromptProvider? provider = default, PromptKind? kind = default, List<PromptMessage> messages = default, PromptEngine? engine = default, string note = default, List<string> tags = default, Dictionary<string, Object> modelParams = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -62,15 +80,17 @@ namespace HiroAi.Model
                 throw new ArgumentNullException("name is a required property for PromptCreate and cannot be null");
             }
             this.Name = name;
-            // to ensure "template" is required (not null)
-            if (template == null)
-            {
-                throw new ArgumentNullException("template is a required property for PromptCreate and cannot be null");
-            }
-            this.Template = template;
+            // use default value if no "template" provided
+            this.Template = template ?? @"";
             this.Variables = variables;
             this.Description = description;
             this.Provider = provider;
+            this.Kind = kind;
+            this.Messages = messages;
+            this.Engine = engine;
+            this.Note = note;
+            this.Tags = tags;
+            this.ModelParams = modelParams;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -83,7 +103,7 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Template
         /// </summary>
-        [DataMember(Name = "template", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "template", EmitDefaultValue = false)]
         public string Template { get; set; }
 
         /// <summary>
@@ -97,6 +117,30 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "description", EmitDefaultValue = true)]
         public string Description { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Messages
+        /// </summary>
+        [DataMember(Name = "messages", EmitDefaultValue = true)]
+        public List<PromptMessage> Messages { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Note
+        /// </summary>
+        [DataMember(Name = "note", EmitDefaultValue = true)]
+        public string Note { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Tags
+        /// </summary>
+        [DataMember(Name = "tags", EmitDefaultValue = false)]
+        public List<string> Tags { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ModelParams
+        /// </summary>
+        [DataMember(Name = "model_params", EmitDefaultValue = false)]
+        public Dictionary<string, Object> ModelParams { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -117,6 +161,12 @@ namespace HiroAi.Model
             sb.Append("  Variables: ").Append(Variables).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Provider: ").Append(Provider).Append("\n");
+            sb.Append("  Kind: ").Append(Kind).Append("\n");
+            sb.Append("  Messages: ").Append(Messages).Append("\n");
+            sb.Append("  Engine: ").Append(Engine).Append("\n");
+            sb.Append("  Note: ").Append(Note).Append("\n");
+            sb.Append("  Tags: ").Append(Tags).Append("\n");
+            sb.Append("  ModelParams: ").Append(ModelParams).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -138,6 +188,12 @@ namespace HiroAi.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Note (string) maxLength
+            if (this.Note != null && this.Note.Length > 500)
+            {
+                yield return new ValidationResult("Invalid value for Note, length must be less than 500.", new [] { "Note" });
+            }
+
             yield break;
         }
     }

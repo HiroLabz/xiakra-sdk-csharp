@@ -234,6 +234,31 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of GoalStateOut</returns>
         ApiResponse<GoalStateOut> GetGoalV1ConversationsConversationIdGoalGetWithHttpInfo(Guid conversationId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Get Pending Interrupt
+        /// </summary>
+        /// <remarks>
+        /// What the conversation is paused on (approval or question), or null when it is not.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PendingInterruptOut</returns>
+        PendingInterruptOut GetPendingInterruptV1ConversationsConversationIdPendingInterruptGet(Guid conversationId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Get Pending Interrupt
+        /// </summary>
+        /// <remarks>
+        /// What the conversation is paused on (approval or question), or null when it is not.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PendingInterruptOut</returns>
+        ApiResponse<PendingInterruptOut> GetPendingInterruptV1ConversationsConversationIdPendingInterruptGetWithHttpInfo(Guid conversationId, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// List Conversation Attachments
         /// </summary>
         /// <remarks>
@@ -661,6 +686,33 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (GoalStateOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<GoalStateOut>> GetGoalV1ConversationsConversationIdGoalGetWithHttpInfoAsync(Guid conversationId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get Pending Interrupt
+        /// </summary>
+        /// <remarks>
+        /// What the conversation is paused on (approval or question), or null when it is not.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PendingInterruptOut</returns>
+        System.Threading.Tasks.Task<PendingInterruptOut> GetPendingInterruptV1ConversationsConversationIdPendingInterruptGetAsync(Guid conversationId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Pending Interrupt
+        /// </summary>
+        /// <remarks>
+        /// What the conversation is paused on (approval or question), or null when it is not.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PendingInterruptOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PendingInterruptOut>> GetPendingInterruptV1ConversationsConversationIdPendingInterruptGetWithHttpInfoAsync(Guid conversationId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Conversation Attachments
         /// </summary>
@@ -2259,6 +2311,149 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetGoalV1ConversationsConversationIdGoalGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Pending Interrupt What the conversation is paused on (approval or question), or null when it is not.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PendingInterruptOut</returns>
+        public PendingInterruptOut GetPendingInterruptV1ConversationsConversationIdPendingInterruptGet(Guid conversationId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<PendingInterruptOut> localVarResponse = GetPendingInterruptV1ConversationsConversationIdPendingInterruptGetWithHttpInfo(conversationId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Pending Interrupt What the conversation is paused on (approval or question), or null when it is not.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PendingInterruptOut</returns>
+        public HiroAi.Client.ApiResponse<PendingInterruptOut> GetPendingInterruptV1ConversationsConversationIdPendingInterruptGetWithHttpInfo(Guid conversationId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("conversation_id", HiroAi.Client.ClientUtils.ParameterToString(conversationId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<PendingInterruptOut>("/v1/conversations/{conversation_id}/pending-interrupt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetPendingInterruptV1ConversationsConversationIdPendingInterruptGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Pending Interrupt What the conversation is paused on (approval or question), or null when it is not.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PendingInterruptOut</returns>
+        public async System.Threading.Tasks.Task<PendingInterruptOut> GetPendingInterruptV1ConversationsConversationIdPendingInterruptGetAsync(Guid conversationId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<PendingInterruptOut> localVarResponse = await GetPendingInterruptV1ConversationsConversationIdPendingInterruptGetWithHttpInfoAsync(conversationId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Pending Interrupt What the conversation is paused on (approval or question), or null when it is not.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PendingInterruptOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<PendingInterruptOut>> GetPendingInterruptV1ConversationsConversationIdPendingInterruptGetWithHttpInfoAsync(Guid conversationId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("conversation_id", HiroAi.Client.ClientUtils.ParameterToString(conversationId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<PendingInterruptOut>("/v1/conversations/{conversation_id}/pending-interrupt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetPendingInterruptV1ConversationsConversationIdPendingInterruptGet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

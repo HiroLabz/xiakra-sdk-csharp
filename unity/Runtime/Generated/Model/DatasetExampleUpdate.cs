@@ -39,12 +39,14 @@ namespace HiroAi.Model
         /// <param name="referenceOutput">referenceOutput.</param>
         /// <param name="tags">tags.</param>
         /// <param name="expectedSteps">expectedSteps.</param>
-        public DatasetExampleUpdate(string input = default, string referenceOutput = default, List<string> tags = default, ExpectedSteps expectedSteps = default)
+        /// <param name="fields">A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;..</param>
+        public DatasetExampleUpdate(string input = default, string referenceOutput = default, List<string> tags = default, ExpectedSteps expectedSteps = default, Dictionary<string, Object> fields = default)
         {
             this.Input = input;
             this.ReferenceOutput = referenceOutput;
             this.Tags = tags;
             this.ExpectedSteps = expectedSteps;
+            this.Fields = fields;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -73,6 +75,13 @@ namespace HiroAi.Model
         public ExpectedSteps ExpectedSteps { get; set; }
 
         /// <summary>
+        /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
+        /// </summary>
+        /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
+        [DataMember(Name = "fields", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Fields { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -90,6 +99,7 @@ namespace HiroAi.Model
             sb.Append("  ReferenceOutput: ").Append(ReferenceOutput).Append("\n");
             sb.Append("  Tags: ").Append(Tags).Append("\n");
             sb.Append("  ExpectedSteps: ").Append(ExpectedSteps).Append("\n");
+            sb.Append("  Fields: ").Append(Fields).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

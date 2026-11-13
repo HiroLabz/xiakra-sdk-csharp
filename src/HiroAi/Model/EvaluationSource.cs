@@ -55,7 +55,13 @@ namespace HiroAi.Model
         /// Enum Shadow for value: shadow
         /// </summary>
         [EnumMember(Value = "shadow")]
-        Shadow = 4
+        Shadow = 4,
+
+        /// <summary>
+        /// Enum Replay for value: replay
+        /// </summary>
+        [EnumMember(Value = "replay")]
+        Replay = 5
     }
 
 }

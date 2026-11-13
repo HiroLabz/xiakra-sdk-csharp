@@ -52,6 +52,95 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of ErasureResponse</returns>
         ApiResponse<ErasureResponse> EraseRunV1RunsRunIdDeleteWithHttpInfo(Guid runId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Patch Run Metadata
+        /// </summary>
+        /// <remarks>
+        /// Merge keys into the run&#39;s metadata.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runMetadataIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>RunMetadataOut</returns>
+        RunMetadataOut PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatch(Guid agentId, Guid runId, RunMetadataIn runMetadataIn, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Patch Run Metadata
+        /// </summary>
+        /// <remarks>
+        /// Merge keys into the run&#39;s metadata.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runMetadataIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunMetadataOut</returns>
+        ApiResponse<RunMetadataOut> PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatchWithHttpInfo(Guid agentId, Guid runId, RunMetadataIn runMetadataIn, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Replace Run Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace the run&#39;s tags.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>RunTagsOut</returns>
+        RunTagsOut ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPut(Guid agentId, Guid runId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Replace Run Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace the run&#39;s tags.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunTagsOut</returns>
+        ApiResponse<RunTagsOut> ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPutWithHttpInfo(Guid agentId, Guid runId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Replace Span Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace one step&#39;s tags.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>RunTagsOut</returns>
+        RunTagsOut ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPut(Guid agentId, Guid runId, Guid spanId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Replace Span Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace one step&#39;s tags.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunTagsOut</returns>
+        ApiResponse<RunTagsOut> ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPutWithHttpInfo(Guid agentId, Guid runId, Guid spanId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default);
         #endregion Synchronous Operations
     }
 
@@ -88,6 +177,101 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ErasureResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<ErasureResponse>> EraseRunV1RunsRunIdDeleteWithHttpInfoAsync(Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Patch Run Metadata
+        /// </summary>
+        /// <remarks>
+        /// Merge keys into the run&#39;s metadata.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runMetadataIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunMetadataOut</returns>
+        System.Threading.Tasks.Task<RunMetadataOut> PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatchAsync(Guid agentId, Guid runId, RunMetadataIn runMetadataIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Patch Run Metadata
+        /// </summary>
+        /// <remarks>
+        /// Merge keys into the run&#39;s metadata.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runMetadataIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunMetadataOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RunMetadataOut>> PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatchWithHttpInfoAsync(Guid agentId, Guid runId, RunMetadataIn runMetadataIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Replace Run Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace the run&#39;s tags.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunTagsOut</returns>
+        System.Threading.Tasks.Task<RunTagsOut> ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPutAsync(Guid agentId, Guid runId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Replace Run Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace the run&#39;s tags.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunTagsOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RunTagsOut>> ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPutWithHttpInfoAsync(Guid agentId, Guid runId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Replace Span Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace one step&#39;s tags.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunTagsOut</returns>
+        System.Threading.Tasks.Task<RunTagsOut> ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPutAsync(Guid agentId, Guid runId, Guid spanId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Replace Span Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace one step&#39;s tags.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunTagsOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RunTagsOut>> ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPutWithHttpInfoAsync(Guid agentId, Guid runId, Guid spanId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -438,6 +622,507 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("EraseRunV1RunsRunIdDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Patch Run Metadata Merge keys into the run&#39;s metadata.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runMetadataIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>RunMetadataOut</returns>
+        public RunMetadataOut PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatch(Guid agentId, Guid runId, RunMetadataIn runMetadataIn, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<RunMetadataOut> localVarResponse = PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatchWithHttpInfo(agentId, runId, runMetadataIn, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Patch Run Metadata Merge keys into the run&#39;s metadata.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runMetadataIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunMetadataOut</returns>
+        public HiroAi.Client.ApiResponse<RunMetadataOut> PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatchWithHttpInfo(Guid agentId, Guid runId, RunMetadataIn runMetadataIn, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'runMetadataIn' is set
+            if (runMetadataIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'runMetadataIn' when calling RunsApi->PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatch");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = runMetadataIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Patch<RunMetadataOut>("/v1/agents/{agent_id}/runs/{run_id}/metadata", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatch", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Patch Run Metadata Merge keys into the run&#39;s metadata.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runMetadataIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunMetadataOut</returns>
+        public async System.Threading.Tasks.Task<RunMetadataOut> PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatchAsync(Guid agentId, Guid runId, RunMetadataIn runMetadataIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<RunMetadataOut> localVarResponse = await PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatchWithHttpInfoAsync(agentId, runId, runMetadataIn, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Patch Run Metadata Merge keys into the run&#39;s metadata.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runMetadataIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunMetadataOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<RunMetadataOut>> PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatchWithHttpInfoAsync(Guid agentId, Guid runId, RunMetadataIn runMetadataIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'runMetadataIn' is set
+            if (runMetadataIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'runMetadataIn' when calling RunsApi->PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatch");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = runMetadataIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PatchAsync<RunMetadataOut>("/v1/agents/{agent_id}/runs/{run_id}/metadata", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PatchRunMetadataV1AgentsAgentIdRunsRunIdMetadataPatch", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Replace Run Tags Replace the run&#39;s tags.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>RunTagsOut</returns>
+        public RunTagsOut ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPut(Guid agentId, Guid runId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<RunTagsOut> localVarResponse = ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPutWithHttpInfo(agentId, runId, runTagsIn, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Replace Run Tags Replace the run&#39;s tags.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunTagsOut</returns>
+        public HiroAi.Client.ApiResponse<RunTagsOut> ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPutWithHttpInfo(Guid agentId, Guid runId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'runTagsIn' is set
+            if (runTagsIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'runTagsIn' when calling RunsApi->ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPut");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = runTagsIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<RunTagsOut>("/v1/agents/{agent_id}/runs/{run_id}/tags", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Replace Run Tags Replace the run&#39;s tags.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunTagsOut</returns>
+        public async System.Threading.Tasks.Task<RunTagsOut> ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPutAsync(Guid agentId, Guid runId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<RunTagsOut> localVarResponse = await ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPutWithHttpInfoAsync(agentId, runId, runTagsIn, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Replace Run Tags Replace the run&#39;s tags.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunTagsOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<RunTagsOut>> ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPutWithHttpInfoAsync(Guid agentId, Guid runId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'runTagsIn' is set
+            if (runTagsIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'runTagsIn' when calling RunsApi->ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPut");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = runTagsIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<RunTagsOut>("/v1/agents/{agent_id}/runs/{run_id}/tags", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReplaceRunTagsV1AgentsAgentIdRunsRunIdTagsPut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Replace Span Tags Replace one step&#39;s tags.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>RunTagsOut</returns>
+        public RunTagsOut ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPut(Guid agentId, Guid runId, Guid spanId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<RunTagsOut> localVarResponse = ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPutWithHttpInfo(agentId, runId, spanId, runTagsIn, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Replace Span Tags Replace one step&#39;s tags.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunTagsOut</returns>
+        public HiroAi.Client.ApiResponse<RunTagsOut> ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPutWithHttpInfo(Guid agentId, Guid runId, Guid spanId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'runTagsIn' is set
+            if (runTagsIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'runTagsIn' when calling RunsApi->ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPut");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("span_id", HiroAi.Client.ClientUtils.ParameterToString(spanId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = runTagsIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<RunTagsOut>("/v1/agents/{agent_id}/runs/{run_id}/spans/{span_id}/tags", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Replace Span Tags Replace one step&#39;s tags.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunTagsOut</returns>
+        public async System.Threading.Tasks.Task<RunTagsOut> ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPutAsync(Guid agentId, Guid runId, Guid spanId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<RunTagsOut> localVarResponse = await ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPutWithHttpInfoAsync(agentId, runId, spanId, runTagsIn, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Replace Span Tags Replace one step&#39;s tags.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="runId"></param>
+        /// <param name="spanId"></param>
+        /// <param name="runTagsIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunTagsOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<RunTagsOut>> ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPutWithHttpInfoAsync(Guid agentId, Guid runId, Guid spanId, RunTagsIn runTagsIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'runTagsIn' is set
+            if (runTagsIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'runTagsIn' when calling RunsApi->ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPut");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("span_id", HiroAi.Client.ClientUtils.ParameterToString(spanId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = runTagsIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<RunTagsOut>("/v1/agents/{agent_id}/runs/{run_id}/spans/{span_id}/tags", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReplaceSpanTagsV1AgentsAgentIdRunsRunIdSpansSpanIdTagsPut", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

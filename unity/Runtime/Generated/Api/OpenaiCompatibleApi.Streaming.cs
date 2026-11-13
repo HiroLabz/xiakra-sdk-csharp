@@ -23,6 +23,12 @@ namespace HiroAi.Api
     /// </remarks>
     public partial class OpenaiCompatibleApi
     {
+        // Dates inside x_hiro.event stay strings, so HiroSignal reads them unchanged.
+        static readonly JsonSerializerSettings ChunkSettings = new JsonSerializerSettings
+        {
+            DateParseHandling = DateParseHandling.None,
+        };
+
         /// <summary>
         /// Streams a chat completion, yielding one <see cref="ChatCompletionChunk"/> per SSE event
         /// as it arrives.
@@ -90,9 +96,12 @@ namespace HiroAi.Api
 
             options.Data = chatCompletionRequest;
 
+            // No ConfigureAwait(false): under Unity the frames must keep arriving on the main
+            // thread, where UnityWebRequest lives. A refused chat (402 budget_exceeded, 429
+            // rate_limit_exceeded, 409 agents_paused ...) throws ApiException from the transport
+            // before the first chunk, with the API's code in ApiException.HiroCode.
             await foreach (var frame in streamingClient
-                .StreamAsync("/v1/chat/completions", options, this.Configuration, cancellationToken)
-                .ConfigureAwait(false))
+                .StreamAsync("/v1/chat/completions", options, this.Configuration, cancellationToken))
             {
                 // The stream ends with a literal "[DONE]" line where a chunk would be, not EOF.
                 if (string.IsNullOrEmpty(frame.Data) || frame.Data == "[DONE]")
@@ -103,7 +112,7 @@ namespace HiroAi.Api
                 ChatCompletionChunk chunk;
                 try
                 {
-                    chunk = JsonConvert.DeserializeObject<ChatCompletionChunk>(frame.Data);
+                    chunk = JsonConvert.DeserializeObject<ChatCompletionChunk>(frame.Data, ChunkSettings);
                 }
                 catch (JsonException)
                 {

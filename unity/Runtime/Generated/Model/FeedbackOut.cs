@@ -56,6 +56,7 @@ namespace HiroAi.Model
         /// <param name="conversationId">conversationId (required).</param>
         /// <param name="threadId">threadId (required).</param>
         /// <param name="principalId">principalId (required).</param>
+        /// <param name="authorId">authorId.</param>
         /// <param name="configId">configId (required).</param>
         /// <param name="rating">rating (required).</param>
         /// <param name="score">score (required).</param>
@@ -64,7 +65,7 @@ namespace HiroAi.Model
         /// <param name="target">target (required).</param>
         /// <param name="livemode">livemode (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
-        public FeedbackOut(Guid id = default, Guid? agentId = default, Guid? runId = default, Guid? spanId = default, Guid? conversationId = default, Guid? threadId = default, Guid? principalId = default, Guid? configId = default, FeedbackRating rating = default, string score = default, Object value = default, string comment = default, Dictionary<string, Object> target = default, bool livemode = default, DateTime createdAt = default)
+        public FeedbackOut(Guid id = default, Guid? agentId = default, Guid? runId = default, Guid? spanId = default, Guid? conversationId = default, Guid? threadId = default, Guid? principalId = default, Guid? authorId = default, Guid? configId = default, FeedbackRating rating = default, string score = default, Object value = default, string comment = default, Dictionary<string, Object> target = default, bool livemode = default, DateTime createdAt = default)
         {
             this.Id = id;
             // to ensure "agentId" is required (not null)
@@ -136,6 +137,7 @@ namespace HiroAi.Model
             this.Target = target;
             this.Livemode = livemode;
             this.CreatedAt = createdAt;
+            this.AuthorId = authorId;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -180,6 +182,12 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "principal_id", IsRequired = true, EmitDefaultValue = true)]
         public Guid? PrincipalId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AuthorId
+        /// </summary>
+        [DataMember(Name = "author_id", EmitDefaultValue = true)]
+        public Guid? AuthorId { get; set; }
 
         /// <summary>
         /// Gets or Sets ConfigId
@@ -244,6 +252,7 @@ namespace HiroAi.Model
             sb.Append("  ConversationId: ").Append(ConversationId).Append("\n");
             sb.Append("  ThreadId: ").Append(ThreadId).Append("\n");
             sb.Append("  PrincipalId: ").Append(PrincipalId).Append("\n");
+            sb.Append("  AuthorId: ").Append(AuthorId).Append("\n");
             sb.Append("  ConfigId: ").Append(ConfigId).Append("\n");
             sb.Append("  Rating: ").Append(Rating).Append("\n");
             sb.Append("  Score: ").Append(Score).Append("\n");

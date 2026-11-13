@@ -161,12 +161,15 @@ namespace HiroAi.Api
         /// <param name="resourceId"> (optional)</param>
         /// <param name="resourceRevision"> (optional)</param>
         /// <param name="executingSubagentId"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
         /// <param name="limit"> (optional, default to 50)</param>
         /// <param name="offset"> (optional, default to 0)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>TraceSpanPage</returns>
-        TraceSpanPage SearchTraceSpansV1TraceExploreSpansGet(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default);
+        TraceSpanPage SearchTraceSpansV1TraceExploreSpansGet(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, string filter = default, SpanSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default);
 
         /// <summary>
         /// Search Trace Spans
@@ -200,12 +203,15 @@ namespace HiroAi.Api
         /// <param name="resourceId"> (optional)</param>
         /// <param name="resourceRevision"> (optional)</param>
         /// <param name="executingSubagentId"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
         /// <param name="limit"> (optional, default to 50)</param>
         /// <param name="offset"> (optional, default to 0)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of TraceSpanPage</returns>
-        ApiResponse<TraceSpanPage> SearchTraceSpansV1TraceExploreSpansGetWithHttpInfo(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default);
+        ApiResponse<TraceSpanPage> SearchTraceSpansV1TraceExploreSpansGetWithHttpInfo(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, string filter = default, SpanSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default);
         /// <summary>
         /// Trace Error Groups
         /// </summary>
@@ -388,13 +394,16 @@ namespace HiroAi.Api
         /// <param name="resourceId"> (optional)</param>
         /// <param name="resourceRevision"> (optional)</param>
         /// <param name="executingSubagentId"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
         /// <param name="limit"> (optional, default to 50)</param>
         /// <param name="offset"> (optional, default to 0)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TraceSpanPage</returns>
-        System.Threading.Tasks.Task<TraceSpanPage> SearchTraceSpansV1TraceExploreSpansGetAsync(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<TraceSpanPage> SearchTraceSpansV1TraceExploreSpansGetAsync(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, string filter = default, SpanSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Search Trace Spans
@@ -428,13 +437,16 @@ namespace HiroAi.Api
         /// <param name="resourceId"> (optional)</param>
         /// <param name="resourceRevision"> (optional)</param>
         /// <param name="executingSubagentId"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
         /// <param name="limit"> (optional, default to 50)</param>
         /// <param name="offset"> (optional, default to 0)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TraceSpanPage)</returns>
-        System.Threading.Tasks.Task<ApiResponse<TraceSpanPage>> SearchTraceSpansV1TraceExploreSpansGetWithHttpInfoAsync(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<TraceSpanPage>> SearchTraceSpansV1TraceExploreSpansGetWithHttpInfoAsync(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, string filter = default, SpanSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Trace Error Groups
         /// </summary>
@@ -1288,14 +1300,17 @@ namespace HiroAi.Api
         /// <param name="resourceId"> (optional)</param>
         /// <param name="resourceRevision"> (optional)</param>
         /// <param name="executingSubagentId"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
         /// <param name="limit"> (optional, default to 50)</param>
         /// <param name="offset"> (optional, default to 0)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>TraceSpanPage</returns>
-        public TraceSpanPage SearchTraceSpansV1TraceExploreSpansGet(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default)
+        public TraceSpanPage SearchTraceSpansV1TraceExploreSpansGet(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, string filter = default, SpanSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default)
         {
-            HiroAi.Client.ApiResponse<TraceSpanPage> localVarResponse = SearchTraceSpansV1TraceExploreSpansGetWithHttpInfo(kind, name, model, tool, hasError, minLatencyMs, maxLatencyMs, minTtftMs, maxTtftMs, minCostUsd, maxCostUsd, minTokens, maxTokens, conversationId, agentId, source, module, start, end, status, operation, resourceType, resourceId, resourceRevision, executingSubagentId, limit, offset, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<TraceSpanPage> localVarResponse = SearchTraceSpansV1TraceExploreSpansGetWithHttpInfo(kind, name, model, tool, hasError, minLatencyMs, maxLatencyMs, minTtftMs, maxTtftMs, minCostUsd, maxCostUsd, minTokens, maxTokens, conversationId, agentId, source, module, start, end, status, operation, resourceType, resourceId, resourceRevision, executingSubagentId, filter, sort, direction, limit, offset, authorization, xApiKey);
             return localVarResponse.Data;
         }
 
@@ -1328,12 +1343,15 @@ namespace HiroAi.Api
         /// <param name="resourceId"> (optional)</param>
         /// <param name="resourceRevision"> (optional)</param>
         /// <param name="executingSubagentId"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
         /// <param name="limit"> (optional, default to 50)</param>
         /// <param name="offset"> (optional, default to 0)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of TraceSpanPage</returns>
-        public HiroAi.Client.ApiResponse<TraceSpanPage> SearchTraceSpansV1TraceExploreSpansGetWithHttpInfo(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default)
+        public HiroAi.Client.ApiResponse<TraceSpanPage> SearchTraceSpansV1TraceExploreSpansGetWithHttpInfo(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, string filter = default, SpanSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default)
         {
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -1450,6 +1468,18 @@ namespace HiroAi.Api
             if (executingSubagentId != null)
             {
                 localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "executing_subagent_id", executingSubagentId));
+            }
+            if (filter != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (direction != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "direction", direction));
             }
             if (limit != null)
             {
@@ -1516,15 +1546,18 @@ namespace HiroAi.Api
         /// <param name="resourceId"> (optional)</param>
         /// <param name="resourceRevision"> (optional)</param>
         /// <param name="executingSubagentId"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
         /// <param name="limit"> (optional, default to 50)</param>
         /// <param name="offset"> (optional, default to 0)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TraceSpanPage</returns>
-        public async System.Threading.Tasks.Task<TraceSpanPage> SearchTraceSpansV1TraceExploreSpansGetAsync(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<TraceSpanPage> SearchTraceSpansV1TraceExploreSpansGetAsync(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, string filter = default, SpanSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<TraceSpanPage> localVarResponse = await SearchTraceSpansV1TraceExploreSpansGetWithHttpInfoAsync(kind, name, model, tool, hasError, minLatencyMs, maxLatencyMs, minTtftMs, maxTtftMs, minCostUsd, maxCostUsd, minTokens, maxTokens, conversationId, agentId, source, module, start, end, status, operation, resourceType, resourceId, resourceRevision, executingSubagentId, limit, offset, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<TraceSpanPage> localVarResponse = await SearchTraceSpansV1TraceExploreSpansGetWithHttpInfoAsync(kind, name, model, tool, hasError, minLatencyMs, maxLatencyMs, minTtftMs, maxTtftMs, minCostUsd, maxCostUsd, minTokens, maxTokens, conversationId, agentId, source, module, start, end, status, operation, resourceType, resourceId, resourceRevision, executingSubagentId, filter, sort, direction, limit, offset, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1557,13 +1590,16 @@ namespace HiroAi.Api
         /// <param name="resourceId"> (optional)</param>
         /// <param name="resourceRevision"> (optional)</param>
         /// <param name="executingSubagentId"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
         /// <param name="limit"> (optional, default to 50)</param>
         /// <param name="offset"> (optional, default to 0)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TraceSpanPage)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<TraceSpanPage>> SearchTraceSpansV1TraceExploreSpansGetWithHttpInfoAsync(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<TraceSpanPage>> SearchTraceSpansV1TraceExploreSpansGetWithHttpInfoAsync(SpanKind? kind = default, string name = default, string model = default, string tool = default, bool? hasError = default, int? minLatencyMs = default, int? maxLatencyMs = default, int? minTtftMs = default, int? maxTtftMs = default, MinCostUsd minCostUsd = default, MaxCostUsd maxCostUsd = default, int? minTokens = default, int? maxTokens = default, Guid? conversationId = default, Guid? agentId = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, SpanStatus? status = default, SpanOperation? operation = default, ResourceType? resourceType = default, string resourceId = default, string resourceRevision = default, Guid? executingSubagentId = default, string filter = default, SpanSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -1682,6 +1718,18 @@ namespace HiroAi.Api
             if (executingSubagentId != null)
             {
                 localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "executing_subagent_id", executingSubagentId));
+            }
+            if (filter != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (direction != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "direction", direction));
             }
             if (limit != null)
             {

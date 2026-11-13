@@ -59,6 +59,56 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of AnalyticsOverviewOut</returns>
         ApiResponse<AnalyticsOverviewOut> AnalyticsOverviewV1ObservabilityOverviewGetWithHttpInfo(DateTime? start = default, DateTime? end = default, Guid? agentId = default, int? topTools = default, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Bulk Runs
+        /// </summary>
+        /// <remarks>
+        /// Apply one action to selected runs; ids outside this workspace come back as missing.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runBulkIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>RunBulkOut</returns>
+        RunBulkOut BulkRunsV1ObservabilityRunsBulkPost(RunBulkIn runBulkIn, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Bulk Runs
+        /// </summary>
+        /// <remarks>
+        /// Apply one action to selected runs; ids outside this workspace come back as missing.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runBulkIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunBulkOut</returns>
+        ApiResponse<RunBulkOut> BulkRunsV1ObservabilityRunsBulkPostWithHttpInfo(RunBulkIn runBulkIn, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Conversation Detail
+        /// </summary>
+        /// <remarks>
+        /// One conversation with its runs, scores, comments, tags, facts and capture state.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ConversationDetailOut</returns>
+        ConversationDetailOut ConversationDetailV1ObservabilityConversationsConversationIdDetailGet(Guid conversationId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Conversation Detail
+        /// </summary>
+        /// <remarks>
+        /// One conversation with its runs, scores, comments, tags, facts and capture state.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ConversationDetailOut</returns>
+        ApiResponse<ConversationDetailOut> ConversationDetailV1ObservabilityConversationsConversationIdDetailGetWithHttpInfo(Guid conversationId, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Conversation Rollup
         /// </summary>
         /// <remarks>
@@ -84,12 +134,40 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of ConversationRollupOut</returns>
         ApiResponse<ConversationRollupOut> ConversationRollupV1ObservabilityConversationsConversationIdGetWithHttpInfo(Guid conversationId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Export Before Purge
+        /// </summary>
+        /// <remarks>
+        /// One page of what the next purge would remove, for the caller&#39;s mode.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>TraceRetentionExportOut</returns>
+        TraceRetentionExportOut ExportBeforePurgeV1ObservabilityRetentionExportGet(int? offset = default, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Export Before Purge
+        /// </summary>
+        /// <remarks>
+        /// One page of what the next purge would remove, for the caller&#39;s mode.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of TraceRetentionExportOut</returns>
+        ApiResponse<TraceRetentionExportOut> ExportBeforePurgeV1ObservabilityRetentionExportGetWithHttpInfo(int? offset = default, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Export Runs
         /// </summary>
         /// <remarks>
-        /// Stream the matching runs as a CSV file (capped server-side).
+        /// Stream the matching runs as CSV or JSON, capped server-side and masked by role.  &#x60;&#x60;run_ids&#x60;&#x60; narrows to a selection; &#x60;&#x60;include&#x3D;steps,payloads&#x60;&#x60; adds steps and their payloads to a JSON export. Rows are loaded and masked before streaming starts, so the body cannot be built on a session the framework has already closed.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="format"> (optional)</param>
+        /// <param name="runIds"> (optional)</param>
+        /// <param name="include"> (optional)</param>
         /// <param name="agentId"> (optional)</param>
         /// <param name="status"> (optional)</param>
         /// <param name="source"> (optional)</param>
@@ -100,18 +178,22 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>Object</returns>
-        Object ExportRunsV1ObservabilityRunsExportGet(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default);
+        Object ExportRunsV1ObservabilityRunsExportGet(HiroAiDomainAnnotationExportFormat? format = default, List<string> runIds = default, List<string> include = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default);
 
         /// <summary>
         /// Export Runs
         /// </summary>
         /// <remarks>
-        /// Stream the matching runs as a CSV file (capped server-side).
+        /// Stream the matching runs as CSV or JSON, capped server-side and masked by role.  &#x60;&#x60;run_ids&#x60;&#x60; narrows to a selection; &#x60;&#x60;include&#x3D;steps,payloads&#x60;&#x60; adds steps and their payloads to a JSON export. Rows are loaded and masked before streaming starts, so the body cannot be built on a session the framework has already closed.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="format"> (optional)</param>
+        /// <param name="runIds"> (optional)</param>
+        /// <param name="include"> (optional)</param>
         /// <param name="agentId"> (optional)</param>
         /// <param name="status"> (optional)</param>
         /// <param name="source"> (optional)</param>
@@ -122,10 +204,157 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> ExportRunsV1ObservabilityRunsExportGetWithHttpInfo(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default);
+        ApiResponse<Object> ExportRunsV1ObservabilityRunsExportGetWithHttpInfo(HiroAiDomainAnnotationExportFormat? format = default, List<string> runIds = default, List<string> include = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Get Ingest Masks
+        /// </summary>
+        /// <remarks>
+        /// The masks applied to run content before it is stored. All off until turned on.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>IngestMasksOut</returns>
+        IngestMasksOut GetIngestMasksV1WorkspaceSettingsIngestMasksGet(string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Get Ingest Masks
+        /// </summary>
+        /// <remarks>
+        /// The masks applied to run content before it is stored. All off until turned on.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of IngestMasksOut</returns>
+        ApiResponse<IngestMasksOut> GetIngestMasksV1WorkspaceSettingsIngestMasksGetWithHttpInfo(string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Get Live Run
+        /// </summary>
+        /// <remarks>
+        /// One in-flight run with the steps published so far; 404 once stored or expired.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>LiveRunOut</returns>
+        LiveRunOut GetLiveRunV1ObservabilityRunsRunIdLiveGet(Guid runId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Get Live Run
+        /// </summary>
+        /// <remarks>
+        /// One in-flight run with the steps published so far; 404 once stored or expired.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of LiveRunOut</returns>
+        ApiResponse<LiveRunOut> GetLiveRunV1ObservabilityRunsRunIdLiveGetWithHttpInfo(Guid runId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Get Retention
+        /// </summary>
+        /// <remarks>
+        /// The retention in force, the plan&#39;s limits and the dates they produce.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>TraceRetentionOut</returns>
+        TraceRetentionOut GetRetentionV1ObservabilityRetentionGet(string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Get Retention
+        /// </summary>
+        /// <remarks>
+        /// The retention in force, the plan&#39;s limits and the dates they produce.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of TraceRetentionOut</returns>
+        ApiResponse<TraceRetentionOut> GetRetentionV1ObservabilityRetentionGetWithHttpInfo(string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Import Runs
+        /// </summary>
+        /// <remarks>
+        /// Store the runs of a JSON run export; ones already stored are skipped.  Every agent the file names must be this workspace&#39;s, or the whole file is refused with 404 and nothing is written.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runImportRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>RunImportOut</returns>
+        RunImportOut ImportRunsV1ObservabilityRunsImportPost(RunImportRequest runImportRequest, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Import Runs
+        /// </summary>
+        /// <remarks>
+        /// Store the runs of a JSON run export; ones already stored are skipped.  Every agent the file names must be this workspace&#39;s, or the whole file is refused with 404 and nothing is written.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runImportRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunImportOut</returns>
+        ApiResponse<RunImportOut> ImportRunsV1ObservabilityRunsImportPostWithHttpInfo(RunImportRequest runImportRequest, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// List Live Runs
+        /// </summary>
+        /// <remarks>
+        /// Hosted runs still in progress, newest first; a run leaves the list once it is stored.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>LiveRunList</returns>
+        LiveRunList ListLiveRunsV1ObservabilityRunsLiveGet(Guid? agentId = default, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// List Live Runs
+        /// </summary>
+        /// <remarks>
+        /// Hosted runs still in progress, newest first; a run leaves the list once it is stored.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of LiveRunList</returns>
+        ApiResponse<LiveRunList> ListLiveRunsV1ObservabilityRunsLiveGetWithHttpInfo(Guid? agentId = default, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Put Ingest Masks
+        /// </summary>
+        /// <remarks>
+        /// Replace the masks. They apply to spans stored from now on; stored spans are unchanged.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ingestMasksUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>IngestMasksOut</returns>
+        IngestMasksOut PutIngestMasksV1WorkspaceSettingsIngestMasksPut(IngestMasksUpdate ingestMasksUpdate, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Put Ingest Masks
+        /// </summary>
+        /// <remarks>
+        /// Replace the masks. They apply to spans stored from now on; stored spans are unchanged.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ingestMasksUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of IngestMasksOut</returns>
+        ApiResponse<IngestMasksOut> PutIngestMasksV1WorkspaceSettingsIngestMasksPutWithHttpInfo(IngestMasksUpdate ingestMasksUpdate, string authorization = default, string xApiKey = default);
         /// <summary>
         /// Run Aggregates
         /// </summary>
@@ -143,10 +372,11 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ObservabilityRunAggregatesOut</returns>
-        ObservabilityRunAggregatesOut RunAggregatesV1ObservabilityRunsAggregatesGet(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default);
+        ObservabilityRunAggregatesOut RunAggregatesV1ObservabilityRunsAggregatesGet(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default);
 
         /// <summary>
         /// Run Aggregates
@@ -165,10 +395,86 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of ObservabilityRunAggregatesOut</returns>
-        ApiResponse<ObservabilityRunAggregatesOut> RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfo(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default);
+        ApiResponse<ObservabilityRunAggregatesOut> RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfo(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Run Composition
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>RunCompositionOut</returns>
+        RunCompositionOut RunCompositionV1ObservabilityRunsRunIdCompositionGet(Guid runId, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Run Composition
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunCompositionOut</returns>
+        ApiResponse<RunCompositionOut> RunCompositionV1ObservabilityRunsRunIdCompositionGetWithHttpInfo(Guid runId, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Search Conversations
+        /// </summary>
+        /// <remarks>
+        /// One row per conversation, over the same filters as the run list.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="module"> (optional)</param>
+        /// <param name="start"> (optional)</param>
+        /// <param name="end"> (optional)</param>
+        /// <param name="hasError"> (optional)</param>
+        /// <param name="minCostUsd"> (optional)</param>
+        /// <param name="model"> (optional)</param>
+        /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ObservabilityConversationPage</returns>
+        ObservabilityConversationPage SearchConversationsV1ObservabilityConversationsGet(ConversationSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Search Conversations
+        /// </summary>
+        /// <remarks>
+        /// One row per conversation, over the same filters as the run list.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="module"> (optional)</param>
+        /// <param name="start"> (optional)</param>
+        /// <param name="end"> (optional)</param>
+        /// <param name="hasError"> (optional)</param>
+        /// <param name="minCostUsd"> (optional)</param>
+        /// <param name="model"> (optional)</param>
+        /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ObservabilityConversationPage</returns>
+        ApiResponse<ObservabilityConversationPage> SearchConversationsV1ObservabilityConversationsGetWithHttpInfo(ConversationSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default);
         /// <summary>
         /// Search Runs
         /// </summary>
@@ -190,10 +496,11 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ObservabilityRunPage</returns>
-        ObservabilityRunPage SearchRunsV1ObservabilityRunsGet(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default);
+        ObservabilityRunPage SearchRunsV1ObservabilityRunsGet(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default);
 
         /// <summary>
         /// Search Runs
@@ -216,10 +523,36 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of ObservabilityRunPage</returns>
-        ApiResponse<ObservabilityRunPage> SearchRunsV1ObservabilityRunsGetWithHttpInfo(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default);
+        ApiResponse<ObservabilityRunPage> SearchRunsV1ObservabilityRunsGetWithHttpInfo(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Update Retention
+        /// </summary>
+        /// <remarks>
+        /// Change retention; lowering it schedules the first purge after the grace period.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceRetentionUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>TraceRetentionOut</returns>
+        TraceRetentionOut UpdateRetentionV1ObservabilityRetentionPut(TraceRetentionUpdate traceRetentionUpdate, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Update Retention
+        /// </summary>
+        /// <remarks>
+        /// Change retention; lowering it schedules the first purge after the grace period.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceRetentionUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of TraceRetentionOut</returns>
+        ApiResponse<TraceRetentionOut> UpdateRetentionV1ObservabilityRetentionPutWithHttpInfo(TraceRetentionUpdate traceRetentionUpdate, string authorization = default, string xApiKey = default);
         #endregion Synchronous Operations
     }
 
@@ -263,6 +596,60 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (AnalyticsOverviewOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<AnalyticsOverviewOut>> AnalyticsOverviewV1ObservabilityOverviewGetWithHttpInfoAsync(DateTime? start = default, DateTime? end = default, Guid? agentId = default, int? topTools = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Bulk Runs
+        /// </summary>
+        /// <remarks>
+        /// Apply one action to selected runs; ids outside this workspace come back as missing.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runBulkIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunBulkOut</returns>
+        System.Threading.Tasks.Task<RunBulkOut> BulkRunsV1ObservabilityRunsBulkPostAsync(RunBulkIn runBulkIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Bulk Runs
+        /// </summary>
+        /// <remarks>
+        /// Apply one action to selected runs; ids outside this workspace come back as missing.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runBulkIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunBulkOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RunBulkOut>> BulkRunsV1ObservabilityRunsBulkPostWithHttpInfoAsync(RunBulkIn runBulkIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Conversation Detail
+        /// </summary>
+        /// <remarks>
+        /// One conversation with its runs, scores, comments, tags, facts and capture state.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ConversationDetailOut</returns>
+        System.Threading.Tasks.Task<ConversationDetailOut> ConversationDetailV1ObservabilityConversationsConversationIdDetailGetAsync(Guid conversationId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Conversation Detail
+        /// </summary>
+        /// <remarks>
+        /// One conversation with its runs, scores, comments, tags, facts and capture state.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ConversationDetailOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ConversationDetailOut>> ConversationDetailV1ObservabilityConversationsConversationIdDetailGetWithHttpInfoAsync(Guid conversationId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Conversation Rollup
         /// </summary>
         /// <remarks>
@@ -290,12 +677,42 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (ConversationRollupOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<ConversationRollupOut>> ConversationRollupV1ObservabilityConversationsConversationIdGetWithHttpInfoAsync(Guid conversationId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Export Before Purge
+        /// </summary>
+        /// <remarks>
+        /// One page of what the next purge would remove, for the caller&#39;s mode.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TraceRetentionExportOut</returns>
+        System.Threading.Tasks.Task<TraceRetentionExportOut> ExportBeforePurgeV1ObservabilityRetentionExportGetAsync(int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Export Before Purge
+        /// </summary>
+        /// <remarks>
+        /// One page of what the next purge would remove, for the caller&#39;s mode.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TraceRetentionExportOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<TraceRetentionExportOut>> ExportBeforePurgeV1ObservabilityRetentionExportGetWithHttpInfoAsync(int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Export Runs
         /// </summary>
         /// <remarks>
-        /// Stream the matching runs as a CSV file (capped server-side).
+        /// Stream the matching runs as CSV or JSON, capped server-side and masked by role.  &#x60;&#x60;run_ids&#x60;&#x60; narrows to a selection; &#x60;&#x60;include&#x3D;steps,payloads&#x60;&#x60; adds steps and their payloads to a JSON export. Rows are loaded and masked before streaming starts, so the body cannot be built on a session the framework has already closed.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="format"> (optional)</param>
+        /// <param name="runIds"> (optional)</param>
+        /// <param name="include"> (optional)</param>
         /// <param name="agentId"> (optional)</param>
         /// <param name="status"> (optional)</param>
         /// <param name="source"> (optional)</param>
@@ -306,19 +723,23 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> ExportRunsV1ObservabilityRunsExportGetAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> ExportRunsV1ObservabilityRunsExportGetAsync(HiroAiDomainAnnotationExportFormat? format = default, List<string> runIds = default, List<string> include = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Export Runs
         /// </summary>
         /// <remarks>
-        /// Stream the matching runs as a CSV file (capped server-side).
+        /// Stream the matching runs as CSV or JSON, capped server-side and masked by role.  &#x60;&#x60;run_ids&#x60;&#x60; narrows to a selection; &#x60;&#x60;include&#x3D;steps,payloads&#x60;&#x60; adds steps and their payloads to a JSON export. Rows are loaded and masked before streaming starts, so the body cannot be built on a session the framework has already closed.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="format"> (optional)</param>
+        /// <param name="runIds"> (optional)</param>
+        /// <param name="include"> (optional)</param>
         /// <param name="agentId"> (optional)</param>
         /// <param name="status"> (optional)</param>
         /// <param name="source"> (optional)</param>
@@ -329,11 +750,170 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ExportRunsV1ObservabilityRunsExportGetWithHttpInfoAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> ExportRunsV1ObservabilityRunsExportGetWithHttpInfoAsync(HiroAiDomainAnnotationExportFormat? format = default, List<string> runIds = default, List<string> include = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get Ingest Masks
+        /// </summary>
+        /// <remarks>
+        /// The masks applied to run content before it is stored. All off until turned on.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IngestMasksOut</returns>
+        System.Threading.Tasks.Task<IngestMasksOut> GetIngestMasksV1WorkspaceSettingsIngestMasksGetAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Ingest Masks
+        /// </summary>
+        /// <remarks>
+        /// The masks applied to run content before it is stored. All off until turned on.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IngestMasksOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<IngestMasksOut>> GetIngestMasksV1WorkspaceSettingsIngestMasksGetWithHttpInfoAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get Live Run
+        /// </summary>
+        /// <remarks>
+        /// One in-flight run with the steps published so far; 404 once stored or expired.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LiveRunOut</returns>
+        System.Threading.Tasks.Task<LiveRunOut> GetLiveRunV1ObservabilityRunsRunIdLiveGetAsync(Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Live Run
+        /// </summary>
+        /// <remarks>
+        /// One in-flight run with the steps published so far; 404 once stored or expired.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LiveRunOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<LiveRunOut>> GetLiveRunV1ObservabilityRunsRunIdLiveGetWithHttpInfoAsync(Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get Retention
+        /// </summary>
+        /// <remarks>
+        /// The retention in force, the plan&#39;s limits and the dates they produce.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TraceRetentionOut</returns>
+        System.Threading.Tasks.Task<TraceRetentionOut> GetRetentionV1ObservabilityRetentionGetAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Retention
+        /// </summary>
+        /// <remarks>
+        /// The retention in force, the plan&#39;s limits and the dates they produce.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TraceRetentionOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<TraceRetentionOut>> GetRetentionV1ObservabilityRetentionGetWithHttpInfoAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Import Runs
+        /// </summary>
+        /// <remarks>
+        /// Store the runs of a JSON run export; ones already stored are skipped.  Every agent the file names must be this workspace&#39;s, or the whole file is refused with 404 and nothing is written.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runImportRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunImportOut</returns>
+        System.Threading.Tasks.Task<RunImportOut> ImportRunsV1ObservabilityRunsImportPostAsync(RunImportRequest runImportRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Import Runs
+        /// </summary>
+        /// <remarks>
+        /// Store the runs of a JSON run export; ones already stored are skipped.  Every agent the file names must be this workspace&#39;s, or the whole file is refused with 404 and nothing is written.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runImportRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunImportOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RunImportOut>> ImportRunsV1ObservabilityRunsImportPostWithHttpInfoAsync(RunImportRequest runImportRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List Live Runs
+        /// </summary>
+        /// <remarks>
+        /// Hosted runs still in progress, newest first; a run leaves the list once it is stored.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LiveRunList</returns>
+        System.Threading.Tasks.Task<LiveRunList> ListLiveRunsV1ObservabilityRunsLiveGetAsync(Guid? agentId = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List Live Runs
+        /// </summary>
+        /// <remarks>
+        /// Hosted runs still in progress, newest first; a run leaves the list once it is stored.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LiveRunList)</returns>
+        System.Threading.Tasks.Task<ApiResponse<LiveRunList>> ListLiveRunsV1ObservabilityRunsLiveGetWithHttpInfoAsync(Guid? agentId = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Put Ingest Masks
+        /// </summary>
+        /// <remarks>
+        /// Replace the masks. They apply to spans stored from now on; stored spans are unchanged.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ingestMasksUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IngestMasksOut</returns>
+        System.Threading.Tasks.Task<IngestMasksOut> PutIngestMasksV1WorkspaceSettingsIngestMasksPutAsync(IngestMasksUpdate ingestMasksUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Put Ingest Masks
+        /// </summary>
+        /// <remarks>
+        /// Replace the masks. They apply to spans stored from now on; stored spans are unchanged.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ingestMasksUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IngestMasksOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<IngestMasksOut>> PutIngestMasksV1WorkspaceSettingsIngestMasksPutWithHttpInfoAsync(IngestMasksUpdate ingestMasksUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Run Aggregates
         /// </summary>
@@ -351,11 +931,12 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ObservabilityRunAggregatesOut</returns>
-        System.Threading.Tasks.Task<ObservabilityRunAggregatesOut> RunAggregatesV1ObservabilityRunsAggregatesGetAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ObservabilityRunAggregatesOut> RunAggregatesV1ObservabilityRunsAggregatesGetAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Run Aggregates
@@ -374,11 +955,94 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ObservabilityRunAggregatesOut)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ObservabilityRunAggregatesOut>> RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfoAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<ObservabilityRunAggregatesOut>> RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfoAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Run Composition
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunCompositionOut</returns>
+        System.Threading.Tasks.Task<RunCompositionOut> RunCompositionV1ObservabilityRunsRunIdCompositionGetAsync(Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Run Composition
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunCompositionOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RunCompositionOut>> RunCompositionV1ObservabilityRunsRunIdCompositionGetWithHttpInfoAsync(Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Search Conversations
+        /// </summary>
+        /// <remarks>
+        /// One row per conversation, over the same filters as the run list.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="module"> (optional)</param>
+        /// <param name="start"> (optional)</param>
+        /// <param name="end"> (optional)</param>
+        /// <param name="hasError"> (optional)</param>
+        /// <param name="minCostUsd"> (optional)</param>
+        /// <param name="model"> (optional)</param>
+        /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ObservabilityConversationPage</returns>
+        System.Threading.Tasks.Task<ObservabilityConversationPage> SearchConversationsV1ObservabilityConversationsGetAsync(ConversationSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Search Conversations
+        /// </summary>
+        /// <remarks>
+        /// One row per conversation, over the same filters as the run list.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="module"> (optional)</param>
+        /// <param name="start"> (optional)</param>
+        /// <param name="end"> (optional)</param>
+        /// <param name="hasError"> (optional)</param>
+        /// <param name="minCostUsd"> (optional)</param>
+        /// <param name="model"> (optional)</param>
+        /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ObservabilityConversationPage)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ObservabilityConversationPage>> SearchConversationsV1ObservabilityConversationsGetWithHttpInfoAsync(ConversationSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Search Runs
         /// </summary>
@@ -400,11 +1064,12 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ObservabilityRunPage</returns>
-        System.Threading.Tasks.Task<ObservabilityRunPage> SearchRunsV1ObservabilityRunsGetAsync(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ObservabilityRunPage> SearchRunsV1ObservabilityRunsGetAsync(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Search Runs
@@ -427,11 +1092,39 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ObservabilityRunPage)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ObservabilityRunPage>> SearchRunsV1ObservabilityRunsGetWithHttpInfoAsync(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<ObservabilityRunPage>> SearchRunsV1ObservabilityRunsGetWithHttpInfoAsync(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Update Retention
+        /// </summary>
+        /// <remarks>
+        /// Change retention; lowering it schedules the first purge after the grace period.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceRetentionUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TraceRetentionOut</returns>
+        System.Threading.Tasks.Task<TraceRetentionOut> UpdateRetentionV1ObservabilityRetentionPutAsync(TraceRetentionUpdate traceRetentionUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update Retention
+        /// </summary>
+        /// <remarks>
+        /// Change retention; lowering it schedules the first purge after the grace period.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceRetentionUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TraceRetentionOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<TraceRetentionOut>> UpdateRetentionV1ObservabilityRetentionPutWithHttpInfoAsync(TraceRetentionUpdate traceRetentionUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -831,6 +1524,302 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Bulk Runs Apply one action to selected runs; ids outside this workspace come back as missing.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runBulkIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>RunBulkOut</returns>
+        public RunBulkOut BulkRunsV1ObservabilityRunsBulkPost(RunBulkIn runBulkIn, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<RunBulkOut> localVarResponse = BulkRunsV1ObservabilityRunsBulkPostWithHttpInfo(runBulkIn, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Bulk Runs Apply one action to selected runs; ids outside this workspace come back as missing.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runBulkIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunBulkOut</returns>
+        public HiroAi.Client.ApiResponse<RunBulkOut> BulkRunsV1ObservabilityRunsBulkPostWithHttpInfo(RunBulkIn runBulkIn, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'runBulkIn' is set
+            if (runBulkIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'runBulkIn' when calling ObservabilityApi->BulkRunsV1ObservabilityRunsBulkPost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = runBulkIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<RunBulkOut>("/v1/observability/runs:bulk", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BulkRunsV1ObservabilityRunsBulkPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Bulk Runs Apply one action to selected runs; ids outside this workspace come back as missing.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runBulkIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunBulkOut</returns>
+        public async System.Threading.Tasks.Task<RunBulkOut> BulkRunsV1ObservabilityRunsBulkPostAsync(RunBulkIn runBulkIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<RunBulkOut> localVarResponse = await BulkRunsV1ObservabilityRunsBulkPostWithHttpInfoAsync(runBulkIn, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Bulk Runs Apply one action to selected runs; ids outside this workspace come back as missing.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runBulkIn"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunBulkOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<RunBulkOut>> BulkRunsV1ObservabilityRunsBulkPostWithHttpInfoAsync(RunBulkIn runBulkIn, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'runBulkIn' is set
+            if (runBulkIn == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'runBulkIn' when calling ObservabilityApi->BulkRunsV1ObservabilityRunsBulkPost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = runBulkIn;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<RunBulkOut>("/v1/observability/runs:bulk", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BulkRunsV1ObservabilityRunsBulkPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Conversation Detail One conversation with its runs, scores, comments, tags, facts and capture state.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ConversationDetailOut</returns>
+        public ConversationDetailOut ConversationDetailV1ObservabilityConversationsConversationIdDetailGet(Guid conversationId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<ConversationDetailOut> localVarResponse = ConversationDetailV1ObservabilityConversationsConversationIdDetailGetWithHttpInfo(conversationId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Conversation Detail One conversation with its runs, scores, comments, tags, facts and capture state.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ConversationDetailOut</returns>
+        public HiroAi.Client.ApiResponse<ConversationDetailOut> ConversationDetailV1ObservabilityConversationsConversationIdDetailGetWithHttpInfo(Guid conversationId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("conversation_id", HiroAi.Client.ClientUtils.ParameterToString(conversationId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ConversationDetailOut>("/v1/observability/conversations/{conversation_id}/detail", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ConversationDetailV1ObservabilityConversationsConversationIdDetailGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Conversation Detail One conversation with its runs, scores, comments, tags, facts and capture state.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ConversationDetailOut</returns>
+        public async System.Threading.Tasks.Task<ConversationDetailOut> ConversationDetailV1ObservabilityConversationsConversationIdDetailGetAsync(Guid conversationId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<ConversationDetailOut> localVarResponse = await ConversationDetailV1ObservabilityConversationsConversationIdDetailGetWithHttpInfoAsync(conversationId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Conversation Detail One conversation with its runs, scores, comments, tags, facts and capture state.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="conversationId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ConversationDetailOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ConversationDetailOut>> ConversationDetailV1ObservabilityConversationsConversationIdDetailGetWithHttpInfoAsync(Guid conversationId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("conversation_id", HiroAi.Client.ClientUtils.ParameterToString(conversationId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ConversationDetailOut>("/v1/observability/conversations/{conversation_id}/detail", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ConversationDetailV1ObservabilityConversationsConversationIdDetailGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Conversation Rollup One conversation&#39;s aggregate cost/token/latency/error counters.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -974,46 +1963,28 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Export Runs Stream the matching runs as a CSV file (capped server-side).
+        /// Export Before Purge One page of what the next purge would remove, for the caller&#39;s mode.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="agentId"> (optional)</param>
-        /// <param name="status"> (optional)</param>
-        /// <param name="source"> (optional)</param>
-        /// <param name="module"> (optional)</param>
-        /// <param name="start"> (optional)</param>
-        /// <param name="end"> (optional)</param>
-        /// <param name="hasError"> (optional)</param>
-        /// <param name="minCostUsd"> (optional)</param>
-        /// <param name="model"> (optional)</param>
-        /// <param name="search"> (optional)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>Object</returns>
-        public Object ExportRunsV1ObservabilityRunsExportGet(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default)
+        /// <returns>TraceRetentionExportOut</returns>
+        public TraceRetentionExportOut ExportBeforePurgeV1ObservabilityRetentionExportGet(int? offset = default, string authorization = default, string xApiKey = default)
         {
-            HiroAi.Client.ApiResponse<Object> localVarResponse = ExportRunsV1ObservabilityRunsExportGetWithHttpInfo(agentId, status, source, module, start, end, hasError, minCostUsd, model, search, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<TraceRetentionExportOut> localVarResponse = ExportBeforePurgeV1ObservabilityRetentionExportGetWithHttpInfo(offset, authorization, xApiKey);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Export Runs Stream the matching runs as a CSV file (capped server-side).
+        /// Export Before Purge One page of what the next purge would remove, for the caller&#39;s mode.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="agentId"> (optional)</param>
-        /// <param name="status"> (optional)</param>
-        /// <param name="source"> (optional)</param>
-        /// <param name="module"> (optional)</param>
-        /// <param name="start"> (optional)</param>
-        /// <param name="end"> (optional)</param>
-        /// <param name="hasError"> (optional)</param>
-        /// <param name="minCostUsd"> (optional)</param>
-        /// <param name="model"> (optional)</param>
-        /// <param name="search"> (optional)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of Object</returns>
-        public HiroAi.Client.ApiResponse<Object> ExportRunsV1ObservabilityRunsExportGetWithHttpInfo(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default)
+        /// <returns>ApiResponse of TraceRetentionExportOut</returns>
+        public HiroAi.Client.ApiResponse<TraceRetentionExportOut> ExportBeforePurgeV1ObservabilityRetentionExportGetWithHttpInfo(int? offset = default, string authorization = default, string xApiKey = default)
         {
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -1031,6 +2002,193 @@ namespace HiroAi.Api
             var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<TraceRetentionExportOut>("/v1/observability/retention/export", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportBeforePurgeV1ObservabilityRetentionExportGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Export Before Purge One page of what the next purge would remove, for the caller&#39;s mode.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TraceRetentionExportOut</returns>
+        public async System.Threading.Tasks.Task<TraceRetentionExportOut> ExportBeforePurgeV1ObservabilityRetentionExportGetAsync(int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<TraceRetentionExportOut> localVarResponse = await ExportBeforePurgeV1ObservabilityRetentionExportGetWithHttpInfoAsync(offset, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Export Before Purge One page of what the next purge would remove, for the caller&#39;s mode.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TraceRetentionExportOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<TraceRetentionExportOut>> ExportBeforePurgeV1ObservabilityRetentionExportGetWithHttpInfoAsync(int? offset = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<TraceRetentionExportOut>("/v1/observability/retention/export", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportBeforePurgeV1ObservabilityRetentionExportGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Export Runs Stream the matching runs as CSV or JSON, capped server-side and masked by role.  &#x60;&#x60;run_ids&#x60;&#x60; narrows to a selection; &#x60;&#x60;include&#x3D;steps,payloads&#x60;&#x60; adds steps and their payloads to a JSON export. Rows are loaded and masked before streaming starts, so the body cannot be built on a session the framework has already closed.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="format"> (optional)</param>
+        /// <param name="runIds"> (optional)</param>
+        /// <param name="include"> (optional)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="module"> (optional)</param>
+        /// <param name="start"> (optional)</param>
+        /// <param name="end"> (optional)</param>
+        /// <param name="hasError"> (optional)</param>
+        /// <param name="minCostUsd"> (optional)</param>
+        /// <param name="model"> (optional)</param>
+        /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>Object</returns>
+        public Object ExportRunsV1ObservabilityRunsExportGet(HiroAiDomainAnnotationExportFormat? format = default, List<string> runIds = default, List<string> include = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<Object> localVarResponse = ExportRunsV1ObservabilityRunsExportGetWithHttpInfo(format, runIds, include, agentId, status, source, module, start, end, hasError, minCostUsd, model, search, filter, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Export Runs Stream the matching runs as CSV or JSON, capped server-side and masked by role.  &#x60;&#x60;run_ids&#x60;&#x60; narrows to a selection; &#x60;&#x60;include&#x3D;steps,payloads&#x60;&#x60; adds steps and their payloads to a JSON export. Rows are loaded and masked before streaming starts, so the body cannot be built on a session the framework has already closed.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="format"> (optional)</param>
+        /// <param name="runIds"> (optional)</param>
+        /// <param name="include"> (optional)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="module"> (optional)</param>
+        /// <param name="start"> (optional)</param>
+        /// <param name="end"> (optional)</param>
+        /// <param name="hasError"> (optional)</param>
+        /// <param name="minCostUsd"> (optional)</param>
+        /// <param name="model"> (optional)</param>
+        /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        public HiroAi.Client.ApiResponse<Object> ExportRunsV1ObservabilityRunsExportGetWithHttpInfo(HiroAiDomainAnnotationExportFormat? format = default, List<string> runIds = default, List<string> include = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            if (runIds != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("multi", "run_ids", runIds));
+            }
+            if (include != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("multi", "include", include));
+            }
             if (agentId != null)
             {
                 localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "agent_id", agentId));
@@ -1070,6 +2228,10 @@ namespace HiroAi.Api
             if (search != null)
             {
                 localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (filter != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
             }
             if (authorization != null)
             {
@@ -1100,9 +2262,12 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Export Runs Stream the matching runs as a CSV file (capped server-side).
+        /// Export Runs Stream the matching runs as CSV or JSON, capped server-side and masked by role.  &#x60;&#x60;run_ids&#x60;&#x60; narrows to a selection; &#x60;&#x60;include&#x3D;steps,payloads&#x60;&#x60; adds steps and their payloads to a JSON export. Rows are loaded and masked before streaming starts, so the body cannot be built on a session the framework has already closed.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="format"> (optional)</param>
+        /// <param name="runIds"> (optional)</param>
+        /// <param name="include"> (optional)</param>
         /// <param name="agentId"> (optional)</param>
         /// <param name="status"> (optional)</param>
         /// <param name="source"> (optional)</param>
@@ -1113,20 +2278,24 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> ExportRunsV1ObservabilityRunsExportGetAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> ExportRunsV1ObservabilityRunsExportGetAsync(HiroAiDomainAnnotationExportFormat? format = default, List<string> runIds = default, List<string> include = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<Object> localVarResponse = await ExportRunsV1ObservabilityRunsExportGetWithHttpInfoAsync(agentId, status, source, module, start, end, hasError, minCostUsd, model, search, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<Object> localVarResponse = await ExportRunsV1ObservabilityRunsExportGetWithHttpInfoAsync(format, runIds, include, agentId, status, source, module, start, end, hasError, minCostUsd, model, search, filter, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Export Runs Stream the matching runs as a CSV file (capped server-side).
+        /// Export Runs Stream the matching runs as CSV or JSON, capped server-side and masked by role.  &#x60;&#x60;run_ids&#x60;&#x60; narrows to a selection; &#x60;&#x60;include&#x3D;steps,payloads&#x60;&#x60; adds steps and their payloads to a JSON export. Rows are loaded and masked before streaming starts, so the body cannot be built on a session the framework has already closed.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="format"> (optional)</param>
+        /// <param name="runIds"> (optional)</param>
+        /// <param name="include"> (optional)</param>
         /// <param name="agentId"> (optional)</param>
         /// <param name="status"> (optional)</param>
         /// <param name="source"> (optional)</param>
@@ -1137,11 +2306,12 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<Object>> ExportRunsV1ObservabilityRunsExportGetWithHttpInfoAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<Object>> ExportRunsV1ObservabilityRunsExportGetWithHttpInfoAsync(HiroAiDomainAnnotationExportFormat? format = default, List<string> runIds = default, List<string> include = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -1161,6 +2331,18 @@ namespace HiroAi.Api
             var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            if (runIds != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("multi", "run_ids", runIds));
+            }
+            if (include != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("multi", "include", include));
+            }
             if (agentId != null)
             {
                 localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "agent_id", agentId));
@@ -1200,6 +2382,10 @@ namespace HiroAi.Api
             if (search != null)
             {
                 localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (filter != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
             }
             if (authorization != null)
             {
@@ -1231,6 +2417,878 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Get Ingest Masks The masks applied to run content before it is stored. All off until turned on.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>IngestMasksOut</returns>
+        public IngestMasksOut GetIngestMasksV1WorkspaceSettingsIngestMasksGet(string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<IngestMasksOut> localVarResponse = GetIngestMasksV1WorkspaceSettingsIngestMasksGetWithHttpInfo(authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Ingest Masks The masks applied to run content before it is stored. All off until turned on.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of IngestMasksOut</returns>
+        public HiroAi.Client.ApiResponse<IngestMasksOut> GetIngestMasksV1WorkspaceSettingsIngestMasksGetWithHttpInfo(string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<IngestMasksOut>("/v1/workspace-settings/ingest-masks", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetIngestMasksV1WorkspaceSettingsIngestMasksGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Ingest Masks The masks applied to run content before it is stored. All off until turned on.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IngestMasksOut</returns>
+        public async System.Threading.Tasks.Task<IngestMasksOut> GetIngestMasksV1WorkspaceSettingsIngestMasksGetAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<IngestMasksOut> localVarResponse = await GetIngestMasksV1WorkspaceSettingsIngestMasksGetWithHttpInfoAsync(authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Ingest Masks The masks applied to run content before it is stored. All off until turned on.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IngestMasksOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<IngestMasksOut>> GetIngestMasksV1WorkspaceSettingsIngestMasksGetWithHttpInfoAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<IngestMasksOut>("/v1/workspace-settings/ingest-masks", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetIngestMasksV1WorkspaceSettingsIngestMasksGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Live Run One in-flight run with the steps published so far; 404 once stored or expired.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>LiveRunOut</returns>
+        public LiveRunOut GetLiveRunV1ObservabilityRunsRunIdLiveGet(Guid runId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<LiveRunOut> localVarResponse = GetLiveRunV1ObservabilityRunsRunIdLiveGetWithHttpInfo(runId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Live Run One in-flight run with the steps published so far; 404 once stored or expired.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of LiveRunOut</returns>
+        public HiroAi.Client.ApiResponse<LiveRunOut> GetLiveRunV1ObservabilityRunsRunIdLiveGetWithHttpInfo(Guid runId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<LiveRunOut>("/v1/observability/runs/{run_id}/live", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetLiveRunV1ObservabilityRunsRunIdLiveGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Live Run One in-flight run with the steps published so far; 404 once stored or expired.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LiveRunOut</returns>
+        public async System.Threading.Tasks.Task<LiveRunOut> GetLiveRunV1ObservabilityRunsRunIdLiveGetAsync(Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<LiveRunOut> localVarResponse = await GetLiveRunV1ObservabilityRunsRunIdLiveGetWithHttpInfoAsync(runId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Live Run One in-flight run with the steps published so far; 404 once stored or expired.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LiveRunOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<LiveRunOut>> GetLiveRunV1ObservabilityRunsRunIdLiveGetWithHttpInfoAsync(Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<LiveRunOut>("/v1/observability/runs/{run_id}/live", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetLiveRunV1ObservabilityRunsRunIdLiveGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Retention The retention in force, the plan&#39;s limits and the dates they produce.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>TraceRetentionOut</returns>
+        public TraceRetentionOut GetRetentionV1ObservabilityRetentionGet(string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<TraceRetentionOut> localVarResponse = GetRetentionV1ObservabilityRetentionGetWithHttpInfo(authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Retention The retention in force, the plan&#39;s limits and the dates they produce.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of TraceRetentionOut</returns>
+        public HiroAi.Client.ApiResponse<TraceRetentionOut> GetRetentionV1ObservabilityRetentionGetWithHttpInfo(string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<TraceRetentionOut>("/v1/observability/retention", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetRetentionV1ObservabilityRetentionGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Retention The retention in force, the plan&#39;s limits and the dates they produce.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TraceRetentionOut</returns>
+        public async System.Threading.Tasks.Task<TraceRetentionOut> GetRetentionV1ObservabilityRetentionGetAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<TraceRetentionOut> localVarResponse = await GetRetentionV1ObservabilityRetentionGetWithHttpInfoAsync(authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Retention The retention in force, the plan&#39;s limits and the dates they produce.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TraceRetentionOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<TraceRetentionOut>> GetRetentionV1ObservabilityRetentionGetWithHttpInfoAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<TraceRetentionOut>("/v1/observability/retention", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetRetentionV1ObservabilityRetentionGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Import Runs Store the runs of a JSON run export; ones already stored are skipped.  Every agent the file names must be this workspace&#39;s, or the whole file is refused with 404 and nothing is written.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runImportRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>RunImportOut</returns>
+        public RunImportOut ImportRunsV1ObservabilityRunsImportPost(RunImportRequest runImportRequest, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<RunImportOut> localVarResponse = ImportRunsV1ObservabilityRunsImportPostWithHttpInfo(runImportRequest, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Import Runs Store the runs of a JSON run export; ones already stored are skipped.  Every agent the file names must be this workspace&#39;s, or the whole file is refused with 404 and nothing is written.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runImportRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunImportOut</returns>
+        public HiroAi.Client.ApiResponse<RunImportOut> ImportRunsV1ObservabilityRunsImportPostWithHttpInfo(RunImportRequest runImportRequest, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'runImportRequest' is set
+            if (runImportRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'runImportRequest' when calling ObservabilityApi->ImportRunsV1ObservabilityRunsImportPost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = runImportRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<RunImportOut>("/v1/observability/runs:import", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ImportRunsV1ObservabilityRunsImportPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Import Runs Store the runs of a JSON run export; ones already stored are skipped.  Every agent the file names must be this workspace&#39;s, or the whole file is refused with 404 and nothing is written.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runImportRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunImportOut</returns>
+        public async System.Threading.Tasks.Task<RunImportOut> ImportRunsV1ObservabilityRunsImportPostAsync(RunImportRequest runImportRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<RunImportOut> localVarResponse = await ImportRunsV1ObservabilityRunsImportPostWithHttpInfoAsync(runImportRequest, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Import Runs Store the runs of a JSON run export; ones already stored are skipped.  Every agent the file names must be this workspace&#39;s, or the whole file is refused with 404 and nothing is written.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runImportRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunImportOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<RunImportOut>> ImportRunsV1ObservabilityRunsImportPostWithHttpInfoAsync(RunImportRequest runImportRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'runImportRequest' is set
+            if (runImportRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'runImportRequest' when calling ObservabilityApi->ImportRunsV1ObservabilityRunsImportPost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = runImportRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<RunImportOut>("/v1/observability/runs:import", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ImportRunsV1ObservabilityRunsImportPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Live Runs Hosted runs still in progress, newest first; a run leaves the list once it is stored.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>LiveRunList</returns>
+        public LiveRunList ListLiveRunsV1ObservabilityRunsLiveGet(Guid? agentId = default, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<LiveRunList> localVarResponse = ListLiveRunsV1ObservabilityRunsLiveGetWithHttpInfo(agentId, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Live Runs Hosted runs still in progress, newest first; a run leaves the list once it is stored.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of LiveRunList</returns>
+        public HiroAi.Client.ApiResponse<LiveRunList> ListLiveRunsV1ObservabilityRunsLiveGetWithHttpInfo(Guid? agentId = default, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (agentId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "agent_id", agentId));
+            }
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<LiveRunList>("/v1/observability/runs/live", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListLiveRunsV1ObservabilityRunsLiveGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Live Runs Hosted runs still in progress, newest first; a run leaves the list once it is stored.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LiveRunList</returns>
+        public async System.Threading.Tasks.Task<LiveRunList> ListLiveRunsV1ObservabilityRunsLiveGetAsync(Guid? agentId = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<LiveRunList> localVarResponse = await ListLiveRunsV1ObservabilityRunsLiveGetWithHttpInfoAsync(agentId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Live Runs Hosted runs still in progress, newest first; a run leaves the list once it is stored.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LiveRunList)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<LiveRunList>> ListLiveRunsV1ObservabilityRunsLiveGetWithHttpInfoAsync(Guid? agentId = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (agentId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "agent_id", agentId));
+            }
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<LiveRunList>("/v1/observability/runs/live", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListLiveRunsV1ObservabilityRunsLiveGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Put Ingest Masks Replace the masks. They apply to spans stored from now on; stored spans are unchanged.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ingestMasksUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>IngestMasksOut</returns>
+        public IngestMasksOut PutIngestMasksV1WorkspaceSettingsIngestMasksPut(IngestMasksUpdate ingestMasksUpdate, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<IngestMasksOut> localVarResponse = PutIngestMasksV1WorkspaceSettingsIngestMasksPutWithHttpInfo(ingestMasksUpdate, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Put Ingest Masks Replace the masks. They apply to spans stored from now on; stored spans are unchanged.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ingestMasksUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of IngestMasksOut</returns>
+        public HiroAi.Client.ApiResponse<IngestMasksOut> PutIngestMasksV1WorkspaceSettingsIngestMasksPutWithHttpInfo(IngestMasksUpdate ingestMasksUpdate, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'ingestMasksUpdate' is set
+            if (ingestMasksUpdate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'ingestMasksUpdate' when calling ObservabilityApi->PutIngestMasksV1WorkspaceSettingsIngestMasksPut");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = ingestMasksUpdate;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<IngestMasksOut>("/v1/workspace-settings/ingest-masks", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PutIngestMasksV1WorkspaceSettingsIngestMasksPut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Put Ingest Masks Replace the masks. They apply to spans stored from now on; stored spans are unchanged.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ingestMasksUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IngestMasksOut</returns>
+        public async System.Threading.Tasks.Task<IngestMasksOut> PutIngestMasksV1WorkspaceSettingsIngestMasksPutAsync(IngestMasksUpdate ingestMasksUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<IngestMasksOut> localVarResponse = await PutIngestMasksV1WorkspaceSettingsIngestMasksPutWithHttpInfoAsync(ingestMasksUpdate, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Put Ingest Masks Replace the masks. They apply to spans stored from now on; stored spans are unchanged.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ingestMasksUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IngestMasksOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<IngestMasksOut>> PutIngestMasksV1WorkspaceSettingsIngestMasksPutWithHttpInfoAsync(IngestMasksUpdate ingestMasksUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ingestMasksUpdate' is set
+            if (ingestMasksUpdate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'ingestMasksUpdate' when calling ObservabilityApi->PutIngestMasksV1WorkspaceSettingsIngestMasksPut");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = ingestMasksUpdate;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<IngestMasksOut>("/v1/workspace-settings/ingest-masks", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PutIngestMasksV1WorkspaceSettingsIngestMasksPut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Run Aggregates Counters over the same rows :func:&#x60;search_runs&#x60; returns for these filters.  Registered ahead of where a &#x60;&#x60;/runs/{run_id}&#x60;&#x60; route would sit (there is none on this router today) so &#x60;&#x60;aggregates&#x60;&#x60; cannot be swallowed as a path parameter.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1244,12 +3302,13 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ObservabilityRunAggregatesOut</returns>
-        public ObservabilityRunAggregatesOut RunAggregatesV1ObservabilityRunsAggregatesGet(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default)
+        public ObservabilityRunAggregatesOut RunAggregatesV1ObservabilityRunsAggregatesGet(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default)
         {
-            HiroAi.Client.ApiResponse<ObservabilityRunAggregatesOut> localVarResponse = RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfo(agentId, status, source, module, start, end, hasError, minCostUsd, model, search, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<ObservabilityRunAggregatesOut> localVarResponse = RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfo(agentId, status, source, module, start, end, hasError, minCostUsd, model, search, filter, authorization, xApiKey);
             return localVarResponse.Data;
         }
 
@@ -1267,10 +3326,11 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of ObservabilityRunAggregatesOut</returns>
-        public HiroAi.Client.ApiResponse<ObservabilityRunAggregatesOut> RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfo(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default)
+        public HiroAi.Client.ApiResponse<ObservabilityRunAggregatesOut> RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfo(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default)
         {
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -1327,6 +3387,10 @@ namespace HiroAi.Api
             if (search != null)
             {
                 localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (filter != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
             }
             if (authorization != null)
             {
@@ -1370,13 +3434,14 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ObservabilityRunAggregatesOut</returns>
-        public async System.Threading.Tasks.Task<ObservabilityRunAggregatesOut> RunAggregatesV1ObservabilityRunsAggregatesGetAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ObservabilityRunAggregatesOut> RunAggregatesV1ObservabilityRunsAggregatesGetAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<ObservabilityRunAggregatesOut> localVarResponse = await RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfoAsync(agentId, status, source, module, start, end, hasError, minCostUsd, model, search, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<ObservabilityRunAggregatesOut> localVarResponse = await RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfoAsync(agentId, status, source, module, start, end, hasError, minCostUsd, model, search, filter, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1394,11 +3459,12 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ObservabilityRunAggregatesOut)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ObservabilityRunAggregatesOut>> RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfoAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ObservabilityRunAggregatesOut>> RunAggregatesV1ObservabilityRunsAggregatesGetWithHttpInfoAsync(Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -1458,6 +3524,10 @@ namespace HiroAi.Api
             {
                 localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "search", search));
             }
+            if (filter != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
+            }
             if (authorization != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
@@ -1488,34 +3558,150 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Search Runs Search the workspace&#39;s runs across every agent, newest first unless sorted.
+        /// Run Composition 
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sort"> (optional)</param>
-        /// <param name="direction"> (optional, default to desc)</param>
-        /// <param name="limit"> (optional, default to 50)</param>
-        /// <param name="offset"> (optional, default to 0)</param>
-        /// <param name="agentId"> (optional)</param>
-        /// <param name="status"> (optional)</param>
-        /// <param name="source"> (optional)</param>
-        /// <param name="module"> (optional)</param>
-        /// <param name="start"> (optional)</param>
-        /// <param name="end"> (optional)</param>
-        /// <param name="hasError"> (optional)</param>
-        /// <param name="minCostUsd"> (optional)</param>
-        /// <param name="model"> (optional)</param>
-        /// <param name="search"> (optional)</param>
+        /// <param name="runId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ObservabilityRunPage</returns>
-        public ObservabilityRunPage SearchRunsV1ObservabilityRunsGet(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default)
+        /// <returns>RunCompositionOut</returns>
+        public RunCompositionOut RunCompositionV1ObservabilityRunsRunIdCompositionGet(Guid runId, string authorization = default, string xApiKey = default)
         {
-            HiroAi.Client.ApiResponse<ObservabilityRunPage> localVarResponse = SearchRunsV1ObservabilityRunsGetWithHttpInfo(sort, direction, limit, offset, agentId, status, source, module, start, end, hasError, minCostUsd, model, search, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<RunCompositionOut> localVarResponse = RunCompositionV1ObservabilityRunsRunIdCompositionGetWithHttpInfo(runId, authorization, xApiKey);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Search Runs Search the workspace&#39;s runs across every agent, newest first unless sorted.
+        /// Run Composition 
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of RunCompositionOut</returns>
+        public HiroAi.Client.ApiResponse<RunCompositionOut> RunCompositionV1ObservabilityRunsRunIdCompositionGetWithHttpInfo(Guid runId, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<RunCompositionOut>("/v1/observability/runs/{run_id}/composition", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RunCompositionV1ObservabilityRunsRunIdCompositionGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Run Composition 
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RunCompositionOut</returns>
+        public async System.Threading.Tasks.Task<RunCompositionOut> RunCompositionV1ObservabilityRunsRunIdCompositionGetAsync(Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<RunCompositionOut> localVarResponse = await RunCompositionV1ObservabilityRunsRunIdCompositionGetWithHttpInfoAsync(runId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Run Composition 
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runId"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RunCompositionOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<RunCompositionOut>> RunCompositionV1ObservabilityRunsRunIdCompositionGetWithHttpInfoAsync(Guid runId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("run_id", HiroAi.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<RunCompositionOut>("/v1/observability/runs/{run_id}/composition", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RunCompositionV1ObservabilityRunsRunIdCompositionGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Search Conversations One row per conversation, over the same filters as the run list.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sort"> (optional)</param>
@@ -1532,10 +3718,39 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
-        /// <returns>ApiResponse of ObservabilityRunPage</returns>
-        public HiroAi.Client.ApiResponse<ObservabilityRunPage> SearchRunsV1ObservabilityRunsGetWithHttpInfo(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default)
+        /// <returns>ObservabilityConversationPage</returns>
+        public ObservabilityConversationPage SearchConversationsV1ObservabilityConversationsGet(ConversationSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<ObservabilityConversationPage> localVarResponse = SearchConversationsV1ObservabilityConversationsGetWithHttpInfo(sort, direction, limit, offset, agentId, status, source, module, start, end, hasError, minCostUsd, model, search, filter, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Search Conversations One row per conversation, over the same filters as the run list.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="module"> (optional)</param>
+        /// <param name="start"> (optional)</param>
+        /// <param name="end"> (optional)</param>
+        /// <param name="hasError"> (optional)</param>
+        /// <param name="minCostUsd"> (optional)</param>
+        /// <param name="model"> (optional)</param>
+        /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ObservabilityConversationPage</returns>
+        public HiroAi.Client.ApiResponse<ObservabilityConversationPage> SearchConversationsV1ObservabilityConversationsGetWithHttpInfo(ConversationSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default)
         {
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -1608,6 +3823,327 @@ namespace HiroAi.Api
             if (search != null)
             {
                 localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (filter != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
+            }
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ObservabilityConversationPage>("/v1/observability/conversations", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchConversationsV1ObservabilityConversationsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Search Conversations One row per conversation, over the same filters as the run list.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="module"> (optional)</param>
+        /// <param name="start"> (optional)</param>
+        /// <param name="end"> (optional)</param>
+        /// <param name="hasError"> (optional)</param>
+        /// <param name="minCostUsd"> (optional)</param>
+        /// <param name="model"> (optional)</param>
+        /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ObservabilityConversationPage</returns>
+        public async System.Threading.Tasks.Task<ObservabilityConversationPage> SearchConversationsV1ObservabilityConversationsGetAsync(ConversationSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<ObservabilityConversationPage> localVarResponse = await SearchConversationsV1ObservabilityConversationsGetWithHttpInfoAsync(sort, direction, limit, offset, agentId, status, source, module, start, end, hasError, minCostUsd, model, search, filter, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Search Conversations One row per conversation, over the same filters as the run list.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="module"> (optional)</param>
+        /// <param name="start"> (optional)</param>
+        /// <param name="end"> (optional)</param>
+        /// <param name="hasError"> (optional)</param>
+        /// <param name="minCostUsd"> (optional)</param>
+        /// <param name="model"> (optional)</param>
+        /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ObservabilityConversationPage)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ObservabilityConversationPage>> SearchConversationsV1ObservabilityConversationsGetWithHttpInfoAsync(ConversationSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (direction != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "direction", direction));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+            if (agentId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "agent_id", agentId));
+            }
+            if (status != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "status", status));
+            }
+            if (source != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "source", source));
+            }
+            if (module != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "module", module));
+            }
+            if (start != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "start", start));
+            }
+            if (end != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "end", end));
+            }
+            if (hasError != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "has_error", hasError));
+            }
+            if (minCostUsd != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "min_cost_usd", minCostUsd));
+            }
+            if (model != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "model", model));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (filter != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
+            }
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ObservabilityConversationPage>("/v1/observability/conversations", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchConversationsV1ObservabilityConversationsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Search Runs Search the workspace&#39;s runs across every agent, newest first unless sorted.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="module"> (optional)</param>
+        /// <param name="start"> (optional)</param>
+        /// <param name="end"> (optional)</param>
+        /// <param name="hasError"> (optional)</param>
+        /// <param name="minCostUsd"> (optional)</param>
+        /// <param name="model"> (optional)</param>
+        /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ObservabilityRunPage</returns>
+        public ObservabilityRunPage SearchRunsV1ObservabilityRunsGet(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<ObservabilityRunPage> localVarResponse = SearchRunsV1ObservabilityRunsGetWithHttpInfo(sort, direction, limit, offset, agentId, status, source, module, start, end, hasError, minCostUsd, model, search, filter, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Search Runs Search the workspace&#39;s runs across every agent, newest first unless sorted.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sort"> (optional)</param>
+        /// <param name="direction"> (optional, default to desc)</param>
+        /// <param name="limit"> (optional, default to 50)</param>
+        /// <param name="offset"> (optional, default to 0)</param>
+        /// <param name="agentId"> (optional)</param>
+        /// <param name="status"> (optional)</param>
+        /// <param name="source"> (optional)</param>
+        /// <param name="module"> (optional)</param>
+        /// <param name="start"> (optional)</param>
+        /// <param name="end"> (optional)</param>
+        /// <param name="hasError"> (optional)</param>
+        /// <param name="minCostUsd"> (optional)</param>
+        /// <param name="model"> (optional)</param>
+        /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of ObservabilityRunPage</returns>
+        public HiroAi.Client.ApiResponse<ObservabilityRunPage> SearchRunsV1ObservabilityRunsGetWithHttpInfo(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (direction != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "direction", direction));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+            if (agentId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "agent_id", agentId));
+            }
+            if (status != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "status", status));
+            }
+            if (source != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "source", source));
+            }
+            if (module != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "module", module));
+            }
+            if (start != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "start", start));
+            }
+            if (end != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "end", end));
+            }
+            if (hasError != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "has_error", hasError));
+            }
+            if (minCostUsd != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "min_cost_usd", minCostUsd));
+            }
+            if (model != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "model", model));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (filter != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
             }
             if (authorization != null)
             {
@@ -1655,13 +4191,14 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ObservabilityRunPage</returns>
-        public async System.Threading.Tasks.Task<ObservabilityRunPage> SearchRunsV1ObservabilityRunsGetAsync(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ObservabilityRunPage> SearchRunsV1ObservabilityRunsGetAsync(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<ObservabilityRunPage> localVarResponse = await SearchRunsV1ObservabilityRunsGetWithHttpInfoAsync(sort, direction, limit, offset, agentId, status, source, module, start, end, hasError, minCostUsd, model, search, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<ObservabilityRunPage> localVarResponse = await SearchRunsV1ObservabilityRunsGetWithHttpInfoAsync(sort, direction, limit, offset, agentId, status, source, module, start, end, hasError, minCostUsd, model, search, filter, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1683,11 +4220,12 @@ namespace HiroAi.Api
         /// <param name="minCostUsd"> (optional)</param>
         /// <param name="model"> (optional)</param>
         /// <param name="search"> (optional)</param>
+        /// <param name="filter"> (optional)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ObservabilityRunPage)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ObservabilityRunPage>> SearchRunsV1ObservabilityRunsGetWithHttpInfoAsync(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ObservabilityRunPage>> SearchRunsV1ObservabilityRunsGetWithHttpInfoAsync(RunSortColumn? sort = default, string direction = default, int? limit = default, int? offset = default, Guid? agentId = default, string status = default, string source = default, string module = default, DateTime? start = default, DateTime? end = default, bool? hasError = default, MinCostUsd minCostUsd = default, string model = default, string search = default, string filter = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -1763,6 +4301,10 @@ namespace HiroAi.Api
             {
                 localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "search", search));
             }
+            if (filter != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
+            }
             if (authorization != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
@@ -1786,6 +4328,159 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SearchRunsV1ObservabilityRunsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update Retention Change retention; lowering it schedules the first purge after the grace period.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceRetentionUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>TraceRetentionOut</returns>
+        public TraceRetentionOut UpdateRetentionV1ObservabilityRetentionPut(TraceRetentionUpdate traceRetentionUpdate, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<TraceRetentionOut> localVarResponse = UpdateRetentionV1ObservabilityRetentionPutWithHttpInfo(traceRetentionUpdate, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update Retention Change retention; lowering it schedules the first purge after the grace period.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceRetentionUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of TraceRetentionOut</returns>
+        public HiroAi.Client.ApiResponse<TraceRetentionOut> UpdateRetentionV1ObservabilityRetentionPutWithHttpInfo(TraceRetentionUpdate traceRetentionUpdate, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'traceRetentionUpdate' is set
+            if (traceRetentionUpdate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'traceRetentionUpdate' when calling ObservabilityApi->UpdateRetentionV1ObservabilityRetentionPut");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = traceRetentionUpdate;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<TraceRetentionOut>("/v1/observability/retention", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateRetentionV1ObservabilityRetentionPut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update Retention Change retention; lowering it schedules the first purge after the grace period.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceRetentionUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TraceRetentionOut</returns>
+        public async System.Threading.Tasks.Task<TraceRetentionOut> UpdateRetentionV1ObservabilityRetentionPutAsync(TraceRetentionUpdate traceRetentionUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<TraceRetentionOut> localVarResponse = await UpdateRetentionV1ObservabilityRetentionPutWithHttpInfoAsync(traceRetentionUpdate, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update Retention Change retention; lowering it schedules the first purge after the grace period.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="traceRetentionUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TraceRetentionOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<TraceRetentionOut>> UpdateRetentionV1ObservabilityRetentionPutWithHttpInfoAsync(TraceRetentionUpdate traceRetentionUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'traceRetentionUpdate' is set
+            if (traceRetentionUpdate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'traceRetentionUpdate' when calling ObservabilityApi->UpdateRetentionV1ObservabilityRetentionPut");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = traceRetentionUpdate;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<TraceRetentionOut>("/v1/observability/retention", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateRetentionV1ObservabilityRetentionPut", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

@@ -55,7 +55,13 @@ namespace HiroAi.Model
         /// Enum Tools for value: tools
         /// </summary>
         [EnumMember(Value = "tools")]
-        Tools = 4
+        Tools = 4,
+
+        /// <summary>
+        /// Enum Conversation for value: conversation
+        /// </summary>
+        [EnumMember(Value = "conversation")]
+        Conversation = 5
     }
 
 }

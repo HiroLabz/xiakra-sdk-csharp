@@ -50,18 +50,22 @@ namespace HiroAi.Model
         /// <param name="name">name.</param>
         /// <param name="eventType">eventType.</param>
         /// <param name="agentId">agentId.</param>
+        /// <param name="events">events.</param>
         /// <param name="config">config.</param>
         /// <param name="destination">destination.</param>
         /// <param name="destinationTarget">destinationTarget.</param>
+        /// <param name="destinationConfig">destinationConfig.</param>
         /// <param name="isActive">isActive.</param>
-        public AlertRuleUpdate(string name = default, AlertEventType? eventType = default, Guid? agentId = default, Dictionary<string, decimal> config = default, AlertDestination? destination = default, string destinationTarget = default, bool? isActive = default)
+        public AlertRuleUpdate(string name = default, AlertEventType? eventType = default, Guid? agentId = default, List<AlertEventIn> events = default, Dictionary<string, decimal> config = default, AlertDestination? destination = default, string destinationTarget = default, DestinationConfigIn destinationConfig = default, bool? isActive = default)
         {
             this.Name = name;
             this.EventType = eventType;
             this.AgentId = agentId;
+            this.Events = events;
             this.Config = config;
             this.Destination = destination;
             this.DestinationTarget = destinationTarget;
+            this.DestinationConfig = destinationConfig;
             this.IsActive = isActive;
         }
 
@@ -78,6 +82,12 @@ namespace HiroAi.Model
         public Guid? AgentId { get; set; }
 
         /// <summary>
+        /// Gets or Sets Events
+        /// </summary>
+        [DataMember(Name = "events", EmitDefaultValue = true)]
+        public List<AlertEventIn> Events { get; set; }
+
+        /// <summary>
         /// Gets or Sets Config
         /// </summary>
         [DataMember(Name = "config", EmitDefaultValue = true)]
@@ -88,6 +98,12 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "destination_target", EmitDefaultValue = true)]
         public string DestinationTarget { get; set; }
+
+        /// <summary>
+        /// Gets or Sets DestinationConfig
+        /// </summary>
+        [DataMember(Name = "destination_config", EmitDefaultValue = true)]
+        public DestinationConfigIn DestinationConfig { get; set; }
 
         /// <summary>
         /// Gets or Sets IsActive
@@ -106,9 +122,11 @@ namespace HiroAi.Model
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  EventType: ").Append(EventType).Append("\n");
             sb.Append("  AgentId: ").Append(AgentId).Append("\n");
+            sb.Append("  Events: ").Append(Events).Append("\n");
             sb.Append("  Config: ").Append(Config).Append("\n");
             sb.Append("  Destination: ").Append(Destination).Append("\n");
             sb.Append("  DestinationTarget: ").Append(DestinationTarget).Append("\n");
+            sb.Append("  DestinationConfig: ").Append(DestinationConfig).Append("\n");
             sb.Append("  IsActive: ").Append(IsActive).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

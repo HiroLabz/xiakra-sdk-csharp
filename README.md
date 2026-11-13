@@ -184,12 +184,84 @@ The other SSE endpoints have hand-written companions that yield raw
 | `GET /v1/agents/{agent_id}/events/stream` | `AgentEventsApi.StreamAgentEventsAsync` |
 
 The ledger, presence, dev-space change and event streams stay open until cancelled, so pass a `CancellationToken`.
+
+## Agent signals (Dojo S1–S7)
+
+Every agent signal reads as one type, `HiroSignal` (`Streaming/HiroSignal.cs`), wherever it
+arrives:
+
+| Where | How |
+|---|---|
+| One agent's stream, `GET /v1/agents/{agent_id}/events/stream` | `AgentEventsApi.StreamAgentSignalsAsync(agentId, lastEventId)` |
+| The company stream, `GET /v1/events/stream` | `AgentEventsApi.StreamSignalsAsync(lastEventId)` |
+| The list route, `GET /v1/events` | `HiroSignal.FromEvent(agentEventOut)` |
+| A chat chunk's `x_hiro.event` | `chunk.Signal` on `StreamChatCompletionsAsync`'s chunks |
+
+```csharp
+await foreach (var signal in events.StreamAgentSignalsAsync(agentId, lastEventId, cancellationToken))
+{
+    lastEventId = signal.Seq?.ToString();
+    switch (signal.DataAs<object>())
+    {
+        case BlockedData blocked:        /* blocked.Kind, blocked.Reason, signal.GetDataString("code") */ break;
+        case BudgetWarningData warning:  /* warning.Level: "soft" or "hard" */ break;
+        case IncidentControlData control:/* control.Control == "pause_all_agents", control.Engaged */ break;
+        case AgentStatusData status:     /* status.State, status.QueueLength */ break;
+        case RunEndedData ended:         /* ended.Outcome, ended.CitationCount */ break;
+    }
+}
+```
+
+`signal.Type` is the wire type and `signal.KnownType` the generated `AgentEventType`. `Data`
+is the generated model for that type (`RunStartedData`, `RunEndedData` with `Citations`,
+`ActivityData`, `PlanUpdatedData`, `NeedsInputData`, `ApprovalData` for the three approval
+types, `BlockedData`, `IntegrationStatusData`, `SecurityData`, `AgentLifecycleData`,
+`IncidentControlData`, `AgentStatusData`, `AgentHealthData`, `AgentConfigData`,
+`BudgetWarningData`, `EvalFinishedData`). A type this SDK does not know yet, or data that no
+longer fits its model, keeps `Data` null and `RawData` set: a new server signal never throws.
+Signals on the chat carry no `Seq`, `Livemode`, `RootRunId` or `IncidentId`; the chat's own
+`run.ended` is the only one with `Citations` (the streams carry `CitationCount` alone).
+
+The typed streams end on the server's `done` frame (session revoked or time limit); reconnect
+with the last `Seq` as `lastEventId`. The generated frame models (`BlockedFrame`,
+`AgentEventFrame` …) describe the same wire and are there for completeness; `HiroSignal` is the
+reader to use.
+
+Chat chunks also expose `Id`, `Model`, `FinishReason`, `Content`, and `XHiro` with `Status`,
+`Interrupt` (raw JSON, or `ToInterrupt()` for the generated model), `ConversationId`,
+`ThreadId` and `Cache`.
+
+## Error codes
+
+`ApiException.ErrorCode` is the HTTP status. `ApiException.HiroCode` and `HiroMessage` are the
+API's own `{"error": {"code", "message"}}`, on buffered calls and on a streamed chat refused
+before it opens. `HiroErrorCodes` names the refusals:
+
+| HTTP | `HiroCode` | Meaning |
+|---|---|---|
+| 402 | `budget_exceeded` | The agent spent its budget for the window |
+| 402 | `insufficient_credits` | The workspace has no credits |
+| 402 | `spend_frozen` | An admin froze spend |
+| 402 | `team_budget_exceeded`, `team_budget_soft_limit` | The agent's team budget |
+| 429 | `rate_limit_exceeded` | Too many requests or tokens per minute |
+| 429 | `concurrency_limit_exceeded` | Too many runs at once |
+| 409 | `agents_paused` | An admin paused every agent |
+
+```csharp
+catch (ApiException ex) when (ex.HasHiroCode(HiroErrorCodes.BudgetExceeded)) { /* show "out of budget" */ }
+```
+
+A refusal also leaves a `blocked` signal (with `code`) on the agent's stream; an exhausted
+budget adds a `budget.warning` at level `hard`, and a workspace pause an `incident.control` on
+the company stream.
+
+`GET /v1/billing/summary` (`BillingApi`) answers a console session only; an API key gets 403.
 Both transports send a GET when a streamed call has no body and a POST when it has one.
 
 ## Validation and limits
 
-The recording transport exercises all 550 generated async operations and records
-399 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
+The recording transport exercises all 642 generated async operations and records
+474 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
 agent array, full agent configuration decoding, bearer authentication, 401 errors,
 cancellation and replacing the default transport through interfaces.
 

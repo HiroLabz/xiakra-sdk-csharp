@@ -44,6 +44,12 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "type", IsRequired = true, EmitDefaultValue = true)]
         public CheckType Type { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Scope
+        /// </summary>
+        [DataMember(Name = "scope", EmitDefaultValue = false)]
+        public CheckScope? Scope { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="TemplateInfo" /> class.
         /// </summary>
@@ -74,7 +80,8 @@ namespace HiroAi.Model
         /// <param name="questionExample">questionExample.</param>
         /// <param name="documentsExample">documentsExample.</param>
         /// <param name="expectedAnswerExample">expectedAnswerExample.</param>
-        public TemplateInfo(string key = default, string label = default, string description = default, bool deterministic = default, string name = default, TemplateGroup group = default, CheckType type = default, string failsWhen = default, string passExample = default, string failExample = default, List<string> needs = default, List<string> runsOn = default, decimal suggestedPassingScore = default, int phaseAvailable = default, bool complete = default, string defaultCriteria = default, string questionExample = default, string documentsExample = default, string expectedAnswerExample = default)
+        /// <param name="scope">scope.</param>
+        public TemplateInfo(string key = default, string label = default, string description = default, bool deterministic = default, string name = default, TemplateGroup group = default, CheckType type = default, string failsWhen = default, string passExample = default, string failExample = default, List<string> needs = default, List<string> runsOn = default, decimal suggestedPassingScore = default, int phaseAvailable = default, bool complete = default, string defaultCriteria = default, string questionExample = default, string documentsExample = default, string expectedAnswerExample = default, CheckScope? scope = default)
         {
             // to ensure "key" is required (not null)
             if (key == null)
@@ -140,6 +147,7 @@ namespace HiroAi.Model
             this.QuestionExample = questionExample;
             this.DocumentsExample = documentsExample;
             this.ExpectedAnswerExample = expectedAnswerExample;
+            this.Scope = scope;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -278,6 +286,7 @@ namespace HiroAi.Model
             sb.Append("  QuestionExample: ").Append(QuestionExample).Append("\n");
             sb.Append("  DocumentsExample: ").Append(DocumentsExample).Append("\n");
             sb.Append("  ExpectedAnswerExample: ").Append(ExpectedAnswerExample).Append("\n");
+            sb.Append("  Scope: ").Append(Scope).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

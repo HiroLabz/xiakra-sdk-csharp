@@ -52,10 +52,46 @@ namespace HiroAi.Model
         TotalTokens = 3,
 
         /// <summary>
+        /// Enum PromptTokens for value: prompt_tokens
+        /// </summary>
+        [EnumMember(Value = "prompt_tokens")]
+        PromptTokens = 4,
+
+        /// <summary>
+        /// Enum CompletionTokens for value: completion_tokens
+        /// </summary>
+        [EnumMember(Value = "completion_tokens")]
+        CompletionTokens = 5,
+
+        /// <summary>
         /// Enum CostUsd for value: cost_usd
         /// </summary>
         [EnumMember(Value = "cost_usd")]
-        CostUsd = 4
+        CostUsd = 6,
+
+        /// <summary>
+        /// Enum Steps for value: steps
+        /// </summary>
+        [EnumMember(Value = "steps")]
+        Steps = 7,
+
+        /// <summary>
+        /// Enum LlmCalls for value: llm_calls
+        /// </summary>
+        [EnumMember(Value = "llm_calls")]
+        LlmCalls = 8,
+
+        /// <summary>
+        /// Enum Errors for value: errors
+        /// </summary>
+        [EnumMember(Value = "errors")]
+        Errors = 9,
+
+        /// <summary>
+        /// Enum Comments for value: comments
+        /// </summary>
+        [EnumMember(Value = "comments")]
+        Comments = 10
     }
 
 }

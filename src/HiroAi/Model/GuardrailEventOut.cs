@@ -53,7 +53,11 @@ namespace HiroAi.Model
         /// <param name="excerptHash">excerptHash (required).</param>
         /// <param name="livemode">livemode (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
-        public GuardrailEventOut(Guid id = default, Guid agentId = default, Guid? runId = default, string checkName = default, string stage = default, string action = default, string excerpt = default, string excerptHash = default, bool livemode = default, DateTime createdAt = default)
+        /// <param name="policyId">policyId.</param>
+        /// <param name="ruleId">ruleId.</param>
+        /// <param name="spanId">spanId.</param>
+        /// <param name="maskedExcerpt">maskedExcerpt (default to &quot;&quot;).</param>
+        public GuardrailEventOut(Guid id = default, Guid agentId = default, Guid? runId = default, string checkName = default, string stage = default, string action = default, string excerpt = default, string excerptHash = default, bool livemode = default, DateTime createdAt = default, Guid? policyId = default, string ruleId = default, Guid? spanId = default, string maskedExcerpt = @"")
         {
             this.Id = id;
             this.AgentId = agentId;
@@ -95,6 +99,11 @@ namespace HiroAi.Model
             this.ExcerptHash = excerptHash;
             this.Livemode = livemode;
             this.CreatedAt = createdAt;
+            this.PolicyId = policyId;
+            this.RuleId = ruleId;
+            this.SpanId = spanId;
+            // use default value if no "maskedExcerpt" provided
+            this.MaskedExcerpt = maskedExcerpt ?? @"";
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -159,6 +168,30 @@ namespace HiroAi.Model
         public DateTime CreatedAt { get; set; }
 
         /// <summary>
+        /// Gets or Sets PolicyId
+        /// </summary>
+        [DataMember(Name = "policy_id", EmitDefaultValue = true)]
+        public Guid? PolicyId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RuleId
+        /// </summary>
+        [DataMember(Name = "rule_id", EmitDefaultValue = true)]
+        public string RuleId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets SpanId
+        /// </summary>
+        [DataMember(Name = "span_id", EmitDefaultValue = true)]
+        public Guid? SpanId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MaskedExcerpt
+        /// </summary>
+        [DataMember(Name = "masked_excerpt", EmitDefaultValue = false)]
+        public string MaskedExcerpt { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -182,6 +215,10 @@ namespace HiroAi.Model
             sb.Append("  ExcerptHash: ").Append(ExcerptHash).Append("\n");
             sb.Append("  Livemode: ").Append(Livemode).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
+            sb.Append("  PolicyId: ").Append(PolicyId).Append("\n");
+            sb.Append("  RuleId: ").Append(RuleId).Append("\n");
+            sb.Append("  SpanId: ").Append(SpanId).Append("\n");
+            sb.Append("  MaskedExcerpt: ").Append(MaskedExcerpt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

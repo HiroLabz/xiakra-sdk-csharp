@@ -78,6 +78,31 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> DeleteRuleV1AlertsRuleIdDeleteWithHttpInfo(Guid ruleId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Draft Rule
+        /// </summary>
+        /// <remarks>
+        /// Hiro drafts an alert rule from a description; nothing is saved.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="alertDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>AlertDraftReply</returns>
+        AlertDraftReply DraftRuleV1AlertsDraftPost(AlertDraftRequest alertDraftRequest, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Draft Rule
+        /// </summary>
+        /// <remarks>
+        /// Hiro drafts an alert rule from a description; nothing is saved.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="alertDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of AlertDraftReply</returns>
+        ApiResponse<AlertDraftReply> DraftRuleV1AlertsDraftPostWithHttpInfo(AlertDraftRequest alertDraftRequest, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Get Catalog
         /// </summary>
         /// <remarks>
@@ -152,27 +177,29 @@ namespace HiroAi.Api
         /// Test Rule
         /// </summary>
         /// <remarks>
-        /// Send a sample alert to the rule&#39;s destination and report what the destination said.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
+        /// Send a sample alert to the rule&#39;s destination and report what the destination said.  The answer carries the body that was sent (secrets left out). &#x60;&#x60;event_type&#x60;&#x60; picks which of the rule&#39;s events the sample is about.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ruleId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
+        /// <param name="alertTestRequest"> (optional)</param>
         /// <returns>AlertTestResultOut</returns>
-        AlertTestResultOut TestRuleV1AlertsRuleIdTestPost(Guid ruleId, string authorization = default, string xApiKey = default);
+        AlertTestResultOut TestRuleV1AlertsRuleIdTestPost(Guid ruleId, string authorization = default, string xApiKey = default, AlertTestRequest alertTestRequest = default);
 
         /// <summary>
         /// Test Rule
         /// </summary>
         /// <remarks>
-        /// Send a sample alert to the rule&#39;s destination and report what the destination said.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
+        /// Send a sample alert to the rule&#39;s destination and report what the destination said.  The answer carries the body that was sent (secrets left out). &#x60;&#x60;event_type&#x60;&#x60; picks which of the rule&#39;s events the sample is about.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ruleId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
+        /// <param name="alertTestRequest"> (optional)</param>
         /// <returns>ApiResponse of AlertTestResultOut</returns>
-        ApiResponse<AlertTestResultOut> TestRuleV1AlertsRuleIdTestPostWithHttpInfo(Guid ruleId, string authorization = default, string xApiKey = default);
+        ApiResponse<AlertTestResultOut> TestRuleV1AlertsRuleIdTestPostWithHttpInfo(Guid ruleId, string authorization = default, string xApiKey = default, AlertTestRequest alertTestRequest = default);
         /// <summary>
         /// Update Rule
         /// </summary>
@@ -264,6 +291,33 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteRuleV1AlertsRuleIdDeleteWithHttpInfoAsync(Guid ruleId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Draft Rule
+        /// </summary>
+        /// <remarks>
+        /// Hiro drafts an alert rule from a description; nothing is saved.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="alertDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AlertDraftReply</returns>
+        System.Threading.Tasks.Task<AlertDraftReply> DraftRuleV1AlertsDraftPostAsync(AlertDraftRequest alertDraftRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Draft Rule
+        /// </summary>
+        /// <remarks>
+        /// Hiro drafts an alert rule from a description; nothing is saved.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="alertDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AlertDraftReply)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AlertDraftReply>> DraftRuleV1AlertsDraftPostWithHttpInfoAsync(AlertDraftRequest alertDraftRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Get Catalog
         /// </summary>
         /// <remarks>
@@ -344,29 +398,31 @@ namespace HiroAi.Api
         /// Test Rule
         /// </summary>
         /// <remarks>
-        /// Send a sample alert to the rule&#39;s destination and report what the destination said.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
+        /// Send a sample alert to the rule&#39;s destination and report what the destination said.  The answer carries the body that was sent (secrets left out). &#x60;&#x60;event_type&#x60;&#x60; picks which of the rule&#39;s events the sample is about.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ruleId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
+        /// <param name="alertTestRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AlertTestResultOut</returns>
-        System.Threading.Tasks.Task<AlertTestResultOut> TestRuleV1AlertsRuleIdTestPostAsync(Guid ruleId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AlertTestResultOut> TestRuleV1AlertsRuleIdTestPostAsync(Guid ruleId, string authorization = default, string xApiKey = default, AlertTestRequest alertTestRequest = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Test Rule
         /// </summary>
         /// <remarks>
-        /// Send a sample alert to the rule&#39;s destination and report what the destination said.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
+        /// Send a sample alert to the rule&#39;s destination and report what the destination said.  The answer carries the body that was sent (secrets left out). &#x60;&#x60;event_type&#x60;&#x60; picks which of the rule&#39;s events the sample is about.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ruleId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
+        /// <param name="alertTestRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AlertTestResultOut)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AlertTestResultOut>> TestRuleV1AlertsRuleIdTestPostWithHttpInfoAsync(Guid ruleId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AlertTestResultOut>> TestRuleV1AlertsRuleIdTestPostWithHttpInfoAsync(Guid ruleId, string authorization = default, string xApiKey = default, AlertTestRequest alertTestRequest = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update Rule
         /// </summary>
@@ -904,6 +960,159 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Draft Rule Hiro drafts an alert rule from a description; nothing is saved.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="alertDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>AlertDraftReply</returns>
+        public AlertDraftReply DraftRuleV1AlertsDraftPost(AlertDraftRequest alertDraftRequest, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<AlertDraftReply> localVarResponse = DraftRuleV1AlertsDraftPostWithHttpInfo(alertDraftRequest, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Draft Rule Hiro drafts an alert rule from a description; nothing is saved.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="alertDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of AlertDraftReply</returns>
+        public HiroAi.Client.ApiResponse<AlertDraftReply> DraftRuleV1AlertsDraftPostWithHttpInfo(AlertDraftRequest alertDraftRequest, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'alertDraftRequest' is set
+            if (alertDraftRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'alertDraftRequest' when calling AlertsApi->DraftRuleV1AlertsDraftPost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = alertDraftRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AlertDraftReply>("/v1/alerts/draft", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DraftRuleV1AlertsDraftPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Draft Rule Hiro drafts an alert rule from a description; nothing is saved.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="alertDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AlertDraftReply</returns>
+        public async System.Threading.Tasks.Task<AlertDraftReply> DraftRuleV1AlertsDraftPostAsync(AlertDraftRequest alertDraftRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<AlertDraftReply> localVarResponse = await DraftRuleV1AlertsDraftPostWithHttpInfoAsync(alertDraftRequest, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Draft Rule Hiro drafts an alert rule from a description; nothing is saved.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="alertDraftRequest"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AlertDraftReply)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<AlertDraftReply>> DraftRuleV1AlertsDraftPostWithHttpInfoAsync(AlertDraftRequest alertDraftRequest, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'alertDraftRequest' is set
+            if (alertDraftRequest == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'alertDraftRequest' when calling AlertsApi->DraftRuleV1AlertsDraftPost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = alertDraftRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AlertDraftReply>("/v1/alerts/draft", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DraftRuleV1AlertsDraftPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Get Catalog The selectable conditions, their thresholds, and the default values.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1321,32 +1530,35 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Test Rule Send a sample alert to the rule&#39;s destination and report what the destination said.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
+        /// Test Rule Send a sample alert to the rule&#39;s destination and report what the destination said.  The answer carries the body that was sent (secrets left out). &#x60;&#x60;event_type&#x60;&#x60; picks which of the rule&#39;s events the sample is about.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ruleId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
+        /// <param name="alertTestRequest"> (optional)</param>
         /// <returns>AlertTestResultOut</returns>
-        public AlertTestResultOut TestRuleV1AlertsRuleIdTestPost(Guid ruleId, string authorization = default, string xApiKey = default)
+        public AlertTestResultOut TestRuleV1AlertsRuleIdTestPost(Guid ruleId, string authorization = default, string xApiKey = default, AlertTestRequest alertTestRequest = default)
         {
-            HiroAi.Client.ApiResponse<AlertTestResultOut> localVarResponse = TestRuleV1AlertsRuleIdTestPostWithHttpInfo(ruleId, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<AlertTestResultOut> localVarResponse = TestRuleV1AlertsRuleIdTestPostWithHttpInfo(ruleId, authorization, xApiKey, alertTestRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Test Rule Send a sample alert to the rule&#39;s destination and report what the destination said.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
+        /// Test Rule Send a sample alert to the rule&#39;s destination and report what the destination said.  The answer carries the body that was sent (secrets left out). &#x60;&#x60;event_type&#x60;&#x60; picks which of the rule&#39;s events the sample is about.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ruleId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
+        /// <param name="alertTestRequest"> (optional)</param>
         /// <returns>ApiResponse of AlertTestResultOut</returns>
-        public HiroAi.Client.ApiResponse<AlertTestResultOut> TestRuleV1AlertsRuleIdTestPostWithHttpInfo(Guid ruleId, string authorization = default, string xApiKey = default)
+        public HiroAi.Client.ApiResponse<AlertTestResultOut> TestRuleV1AlertsRuleIdTestPostWithHttpInfo(Guid ruleId, string authorization = default, string xApiKey = default, AlertTestRequest alertTestRequest = default)
         {
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -1369,6 +1581,7 @@ namespace HiroAi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
             }
+            localVarRequestOptions.Data = alertTestRequest;
 
             // authentication (BearerAuth) required
             // bearer authentication required
@@ -1390,35 +1603,38 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Test Rule Send a sample alert to the rule&#39;s destination and report what the destination said.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
+        /// Test Rule Send a sample alert to the rule&#39;s destination and report what the destination said.  The answer carries the body that was sent (secrets left out). &#x60;&#x60;event_type&#x60;&#x60; picks which of the rule&#39;s events the sample is about.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ruleId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
+        /// <param name="alertTestRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AlertTestResultOut</returns>
-        public async System.Threading.Tasks.Task<AlertTestResultOut> TestRuleV1AlertsRuleIdTestPostAsync(Guid ruleId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AlertTestResultOut> TestRuleV1AlertsRuleIdTestPostAsync(Guid ruleId, string authorization = default, string xApiKey = default, AlertTestRequest alertTestRequest = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<AlertTestResultOut> localVarResponse = await TestRuleV1AlertsRuleIdTestPostWithHttpInfoAsync(ruleId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<AlertTestResultOut> localVarResponse = await TestRuleV1AlertsRuleIdTestPostWithHttpInfoAsync(ruleId, authorization, xApiKey, alertTestRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Test Rule Send a sample alert to the rule&#39;s destination and report what the destination said.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
+        /// Test Rule Send a sample alert to the rule&#39;s destination and report what the destination said.  The answer carries the body that was sent (secrets left out). &#x60;&#x60;event_type&#x60;&#x60; picks which of the rule&#39;s events the sample is about.  Guarded by &#x60;&#x60;MANAGE_AGENTS&#x60;&#x60; rather than &#x60;&#x60;VIEW&#x60;&#x60;: this really posts to the configured URL or address, so it is a mutation of the outside world even though it changes no row of ours.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ruleId"></param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
+        /// <param name="alertTestRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AlertTestResultOut)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<AlertTestResultOut>> TestRuleV1AlertsRuleIdTestPostWithHttpInfoAsync(Guid ruleId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<AlertTestResultOut>> TestRuleV1AlertsRuleIdTestPostWithHttpInfoAsync(Guid ruleId, string authorization = default, string xApiKey = default, AlertTestRequest alertTestRequest = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -1442,6 +1658,7 @@ namespace HiroAi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
             }
+            localVarRequestOptions.Data = alertTestRequest;
 
             // authentication (BearerAuth) required
             // bearer authentication required

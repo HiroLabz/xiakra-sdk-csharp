@@ -44,7 +44,10 @@ namespace HiroAi.Model
         /// Initializes a new instance of the <see cref="PromptRendered" /> class.
         /// </summary>
         /// <param name="rendered">rendered (required).</param>
-        public PromptRendered(string rendered = default)
+        /// <param name="messages">messages.</param>
+        /// <param name="varVersion">varVersion.</param>
+        /// <param name="promptVersionId">promptVersionId.</param>
+        public PromptRendered(string rendered = default, List<PromptMessage> messages = default, int? varVersion = default, Guid? promptVersionId = default)
         {
             // to ensure "rendered" is required (not null)
             if (rendered == null)
@@ -52,6 +55,9 @@ namespace HiroAi.Model
                 throw new ArgumentNullException("rendered is a required property for PromptRendered and cannot be null");
             }
             this.Rendered = rendered;
+            this.Messages = messages;
+            this.VarVersion = varVersion;
+            this.PromptVersionId = promptVersionId;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -60,6 +66,24 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "rendered", IsRequired = true, EmitDefaultValue = true)]
         public string Rendered { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Messages
+        /// </summary>
+        [DataMember(Name = "messages", EmitDefaultValue = true)]
+        public List<PromptMessage> Messages { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VarVersion
+        /// </summary>
+        [DataMember(Name = "version", EmitDefaultValue = true)]
+        public int? VarVersion { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PromptVersionId
+        /// </summary>
+        [DataMember(Name = "prompt_version_id", EmitDefaultValue = true)]
+        public Guid? PromptVersionId { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -76,6 +100,9 @@ namespace HiroAi.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class PromptRendered {\n");
             sb.Append("  Rendered: ").Append(Rendered).Append("\n");
+            sb.Append("  Messages: ").Append(Messages).Append("\n");
+            sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
+            sb.Append("  PromptVersionId: ").Append(PromptVersionId).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

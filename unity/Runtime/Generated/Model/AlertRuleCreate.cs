@@ -36,8 +36,8 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets EventType
         /// </summary>
-        [DataMember(Name = "event_type", IsRequired = true, EmitDefaultValue = true)]
-        public AlertEventType EventType { get; set; }
+        [DataMember(Name = "event_type", EmitDefaultValue = true)]
+        public AlertEventType? EventType { get; set; }
 
         /// <summary>
         /// Gets or Sets Destination
@@ -53,13 +53,15 @@ namespace HiroAi.Model
         /// Initializes a new instance of the <see cref="AlertRuleCreate" /> class.
         /// </summary>
         /// <param name="name">name (required).</param>
-        /// <param name="eventType">eventType (required).</param>
+        /// <param name="eventType">eventType.</param>
+        /// <param name="events">events.</param>
         /// <param name="agentId">agentId.</param>
         /// <param name="config">config.</param>
         /// <param name="destination">destination.</param>
-        /// <param name="destinationTarget">destinationTarget (required).</param>
+        /// <param name="destinationTarget">destinationTarget (default to &quot;&quot;).</param>
+        /// <param name="destinationConfig">destinationConfig.</param>
         /// <param name="isActive">isActive (default to true).</param>
-        public AlertRuleCreate(string name = default, AlertEventType eventType = default, Guid? agentId = default, Dictionary<string, decimal> config = default, AlertDestination? destination = default, string destinationTarget = default, bool isActive = true)
+        public AlertRuleCreate(string name = default, AlertEventType? eventType = default, List<AlertEventIn> events = default, Guid? agentId = default, Dictionary<string, decimal> config = default, AlertDestination? destination = default, string destinationTarget = @"", DestinationConfigIn destinationConfig = default, bool isActive = true)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -68,15 +70,13 @@ namespace HiroAi.Model
             }
             this.Name = name;
             this.EventType = eventType;
-            // to ensure "destinationTarget" is required (not null)
-            if (destinationTarget == null)
-            {
-                throw new ArgumentNullException("destinationTarget is a required property for AlertRuleCreate and cannot be null");
-            }
-            this.DestinationTarget = destinationTarget;
+            this.Events = events;
             this.AgentId = agentId;
             this.Config = config;
             this.Destination = destination;
+            // use default value if no "destinationTarget" provided
+            this.DestinationTarget = destinationTarget ?? @"";
+            this.DestinationConfig = destinationConfig;
             this.IsActive = isActive;
         }
 
@@ -85,6 +85,12 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Events
+        /// </summary>
+        [DataMember(Name = "events", EmitDefaultValue = true)]
+        public List<AlertEventIn> Events { get; set; }
 
         /// <summary>
         /// Gets or Sets AgentId
@@ -101,8 +107,14 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets DestinationTarget
         /// </summary>
-        [DataMember(Name = "destination_target", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "destination_target", EmitDefaultValue = false)]
         public string DestinationTarget { get; set; }
+
+        /// <summary>
+        /// Gets or Sets DestinationConfig
+        /// </summary>
+        [DataMember(Name = "destination_config", EmitDefaultValue = true)]
+        public DestinationConfigIn DestinationConfig { get; set; }
 
         /// <summary>
         /// Gets or Sets IsActive
@@ -120,10 +132,12 @@ namespace HiroAi.Model
             sb.Append("class AlertRuleCreate {\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  EventType: ").Append(EventType).Append("\n");
+            sb.Append("  Events: ").Append(Events).Append("\n");
             sb.Append("  AgentId: ").Append(AgentId).Append("\n");
             sb.Append("  Config: ").Append(Config).Append("\n");
             sb.Append("  Destination: ").Append(Destination).Append("\n");
             sb.Append("  DestinationTarget: ").Append(DestinationTarget).Append("\n");
+            sb.Append("  DestinationConfig: ").Append(DestinationConfig).Append("\n");
             sb.Append("  IsActive: ").Append(IsActive).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -161,12 +175,6 @@ namespace HiroAi.Model
             if (this.DestinationTarget != null && this.DestinationTarget.Length > 1024)
             {
                 yield return new ValidationResult("Invalid value for DestinationTarget, length must be less than 1024.", new [] { "DestinationTarget" });
-            }
-
-            // DestinationTarget (string) minLength
-            if (this.DestinationTarget != null && this.DestinationTarget.Length < 1)
-            {
-                yield return new ValidationResult("Invalid value for DestinationTarget, length must be greater than 1.", new [] { "DestinationTarget" });
             }
 
             yield break;

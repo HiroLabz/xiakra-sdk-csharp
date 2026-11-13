@@ -130,6 +130,35 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> DeletePromptV1AdminPromptsNameDeleteWithHttpInfo(string name, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Diff Prompt Versions
+        /// </summary>
+        /// <remarks>
+        /// What changed between two versions of &#x60;&#x60;name&#x60;&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptDiffOut</returns>
+        PromptDiffOut DiffPromptVersionsV1AdminPromptsNameDiffGet(string name, int from, int to, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Diff Prompt Versions
+        /// </summary>
+        /// <remarks>
+        /// What changed between two versions of &#x60;&#x60;name&#x60;&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptDiffOut</returns>
+        ApiResponse<PromptDiffOut> DiffPromptVersionsV1AdminPromptsNameDiffGetWithHttpInfo(string name, int from, int to, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Get Prompt Versions
         /// </summary>
         /// <remarks>
@@ -154,6 +183,31 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of PromptVersionsOut</returns>
         ApiResponse<PromptVersionsOut> GetPromptVersionsV1AdminPromptsNameGetWithHttpInfo(string name, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// List Prompt Environments
+        /// </summary>
+        /// <remarks>
+        /// Which version each environment serves for &#x60;&#x60;name&#x60;&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptEnvironmentsOut</returns>
+        PromptEnvironmentsOut ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGet(string name, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// List Prompt Environments
+        /// </summary>
+        /// <remarks>
+        /// Which version each environment serves for &#x60;&#x60;name&#x60;&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptEnvironmentsOut</returns>
+        ApiResponse<PromptEnvironmentsOut> ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGetWithHttpInfo(string name, string authorization = default, string xApiKey = default);
         /// <summary>
         /// List Prompts
         /// </summary>
@@ -205,10 +259,35 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of PromptOut</returns>
         ApiResponse<PromptOut> MaterializePromptV1AdminPromptsNameVersionMaterializePostWithHttpInfo(string name, int version, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Prompt Usage
+        /// </summary>
+        /// <remarks>
+        /// Agents whose instructions reference &#x60;&#x60;name&#x60;&#x60; and the recent runs that rendered it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptUsageOut</returns>
+        PromptUsageOut PromptUsageV1AdminPromptsNameUsageGet(string name, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Prompt Usage
+        /// </summary>
+        /// <remarks>
+        /// Agents whose instructions reference &#x60;&#x60;name&#x60;&#x60; and the recent runs that rendered it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptUsageOut</returns>
+        ApiResponse<PromptUsageOut> PromptUsageV1AdminPromptsNameUsageGetWithHttpInfo(string name, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Render Prompt
         /// </summary>
         /// <remarks>
-        /// Render the active version of &#x60;&#x60;name&#x60;&#x60; with the caller-supplied variables.
+        /// Render a version of &#x60;&#x60;name&#x60;&#x60; (explicit, by environment, else active) with variables.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="name"></param>
@@ -222,7 +301,7 @@ namespace HiroAi.Api
         /// Render Prompt
         /// </summary>
         /// <remarks>
-        /// Render the active version of &#x60;&#x60;name&#x60;&#x60; with the caller-supplied variables.
+        /// Render a version of &#x60;&#x60;name&#x60;&#x60; (explicit, by environment, else active) with variables.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="name"></param>
@@ -231,6 +310,91 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of PromptRendered</returns>
         ApiResponse<PromptRendered> RenderPromptV1AdminPromptsNameRenderPostWithHttpInfo(string name, PromptRender promptRender, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Set Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptOut</returns>
+        PromptOut SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPost(string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Set Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptOut</returns>
+        ApiResponse<PromptOut> SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfo(string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Set Prompt Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace the tags of one version; the version&#39;s text does not change.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="promptTagsUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptOut</returns>
+        PromptOut SetPromptTagsV1AdminPromptsNameVersionTagsPut(string name, int version, PromptTagsUpdate promptTagsUpdate, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Set Prompt Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace the tags of one version; the version&#39;s text does not change.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="promptTagsUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptOut</returns>
+        ApiResponse<PromptOut> SetPromptTagsV1AdminPromptsNameVersionTagsPutWithHttpInfo(string name, int version, PromptTagsUpdate promptTagsUpdate, string authorization = default, string xApiKey = default);
+        /// <summary>
+        /// Unset Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Stop &#x60;&#x60;environment&#x60;&#x60; serving a version; unsetting &#x60;&#x60;live&#x60;&#x60; archives the active version.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptEnvironmentsOut</returns>
+        PromptEnvironmentsOut UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDelete(string name, PromptEnvironment environment, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Unset Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Stop &#x60;&#x60;environment&#x60;&#x60; serving a version; unsetting &#x60;&#x60;live&#x60;&#x60; archives the active version.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptEnvironmentsOut</returns>
+        ApiResponse<PromptEnvironmentsOut> UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDeleteWithHttpInfo(string name, PromptEnvironment environment, string authorization = default, string xApiKey = default);
         #endregion Synchronous Operations
     }
 
@@ -351,6 +515,37 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> DeletePromptV1AdminPromptsNameDeleteWithHttpInfoAsync(string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Diff Prompt Versions
+        /// </summary>
+        /// <remarks>
+        /// What changed between two versions of &#x60;&#x60;name&#x60;&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptDiffOut</returns>
+        System.Threading.Tasks.Task<PromptDiffOut> DiffPromptVersionsV1AdminPromptsNameDiffGetAsync(string name, int from, int to, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Diff Prompt Versions
+        /// </summary>
+        /// <remarks>
+        /// What changed between two versions of &#x60;&#x60;name&#x60;&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptDiffOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PromptDiffOut>> DiffPromptVersionsV1AdminPromptsNameDiffGetWithHttpInfoAsync(string name, int from, int to, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Get Prompt Versions
         /// </summary>
         /// <remarks>
@@ -377,6 +572,33 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PromptVersionsOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<PromptVersionsOut>> GetPromptVersionsV1AdminPromptsNameGetWithHttpInfoAsync(string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List Prompt Environments
+        /// </summary>
+        /// <remarks>
+        /// Which version each environment serves for &#x60;&#x60;name&#x60;&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptEnvironmentsOut</returns>
+        System.Threading.Tasks.Task<PromptEnvironmentsOut> ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGetAsync(string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List Prompt Environments
+        /// </summary>
+        /// <remarks>
+        /// Which version each environment serves for &#x60;&#x60;name&#x60;&#x60;.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptEnvironmentsOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PromptEnvironmentsOut>> ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGetWithHttpInfoAsync(string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Prompts
         /// </summary>
@@ -432,10 +654,37 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (PromptOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<PromptOut>> MaterializePromptV1AdminPromptsNameVersionMaterializePostWithHttpInfoAsync(string name, int version, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Prompt Usage
+        /// </summary>
+        /// <remarks>
+        /// Agents whose instructions reference &#x60;&#x60;name&#x60;&#x60; and the recent runs that rendered it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptUsageOut</returns>
+        System.Threading.Tasks.Task<PromptUsageOut> PromptUsageV1AdminPromptsNameUsageGetAsync(string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Prompt Usage
+        /// </summary>
+        /// <remarks>
+        /// Agents whose instructions reference &#x60;&#x60;name&#x60;&#x60; and the recent runs that rendered it.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptUsageOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PromptUsageOut>> PromptUsageV1AdminPromptsNameUsageGetWithHttpInfoAsync(string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Render Prompt
         /// </summary>
         /// <remarks>
-        /// Render the active version of &#x60;&#x60;name&#x60;&#x60; with the caller-supplied variables.
+        /// Render a version of &#x60;&#x60;name&#x60;&#x60; (explicit, by environment, else active) with variables.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="name"></param>
@@ -450,7 +699,7 @@ namespace HiroAi.Api
         /// Render Prompt
         /// </summary>
         /// <remarks>
-        /// Render the active version of &#x60;&#x60;name&#x60;&#x60; with the caller-supplied variables.
+        /// Render a version of &#x60;&#x60;name&#x60;&#x60; (explicit, by environment, else active) with variables.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="name"></param>
@@ -460,6 +709,97 @@ namespace HiroAi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PromptRendered)</returns>
         System.Threading.Tasks.Task<ApiResponse<PromptRendered>> RenderPromptV1AdminPromptsNameRenderPostWithHttpInfoAsync(string name, PromptRender promptRender, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Set Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptOut</returns>
+        System.Threading.Tasks.Task<PromptOut> SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPostAsync(string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Set Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PromptOut>> SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfoAsync(string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Set Prompt Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace the tags of one version; the version&#39;s text does not change.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="promptTagsUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptOut</returns>
+        System.Threading.Tasks.Task<PromptOut> SetPromptTagsV1AdminPromptsNameVersionTagsPutAsync(string name, int version, PromptTagsUpdate promptTagsUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Set Prompt Tags
+        /// </summary>
+        /// <remarks>
+        /// Replace the tags of one version; the version&#39;s text does not change.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="promptTagsUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PromptOut>> SetPromptTagsV1AdminPromptsNameVersionTagsPutWithHttpInfoAsync(string name, int version, PromptTagsUpdate promptTagsUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Unset Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Stop &#x60;&#x60;environment&#x60;&#x60; serving a version; unsetting &#x60;&#x60;live&#x60;&#x60; archives the active version.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptEnvironmentsOut</returns>
+        System.Threading.Tasks.Task<PromptEnvironmentsOut> UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDeleteAsync(string name, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Unset Prompt Environment
+        /// </summary>
+        /// <remarks>
+        /// Stop &#x60;&#x60;environment&#x60;&#x60; serving a version; unsetting &#x60;&#x60;live&#x60;&#x60; archives the active version.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptEnvironmentsOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PromptEnvironmentsOut>> UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDeleteWithHttpInfoAsync(string name, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -1292,6 +1632,169 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Diff Prompt Versions What changed between two versions of &#x60;&#x60;name&#x60;&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptDiffOut</returns>
+        public PromptDiffOut DiffPromptVersionsV1AdminPromptsNameDiffGet(string name, int from, int to, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<PromptDiffOut> localVarResponse = DiffPromptVersionsV1AdminPromptsNameDiffGetWithHttpInfo(name, from, to, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Diff Prompt Versions What changed between two versions of &#x60;&#x60;name&#x60;&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptDiffOut</returns>
+        public HiroAi.Client.ApiResponse<PromptDiffOut> DiffPromptVersionsV1AdminPromptsNameDiffGetWithHttpInfo(string name, int from, int to, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->DiffPromptVersionsV1AdminPromptsNameDiffGet");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "from", from));
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "to", to));
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<PromptDiffOut>("/v1/admin/prompts/{name}/diff", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DiffPromptVersionsV1AdminPromptsNameDiffGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Diff Prompt Versions What changed between two versions of &#x60;&#x60;name&#x60;&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptDiffOut</returns>
+        public async System.Threading.Tasks.Task<PromptDiffOut> DiffPromptVersionsV1AdminPromptsNameDiffGetAsync(string name, int from, int to, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<PromptDiffOut> localVarResponse = await DiffPromptVersionsV1AdminPromptsNameDiffGetWithHttpInfoAsync(name, from, to, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Diff Prompt Versions What changed between two versions of &#x60;&#x60;name&#x60;&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptDiffOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<PromptDiffOut>> DiffPromptVersionsV1AdminPromptsNameDiffGetWithHttpInfoAsync(string name, int from, int to, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->DiffPromptVersionsV1AdminPromptsNameDiffGet");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "from", from));
+            localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "to", to));
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<PromptDiffOut>("/v1/admin/prompts/{name}/diff", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DiffPromptVersionsV1AdminPromptsNameDiffGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Get Prompt Versions All versions of one named prompt, with the active version called out.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1436,6 +1939,157 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetPromptVersionsV1AdminPromptsNameGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Prompt Environments Which version each environment serves for &#x60;&#x60;name&#x60;&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptEnvironmentsOut</returns>
+        public PromptEnvironmentsOut ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGet(string name, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<PromptEnvironmentsOut> localVarResponse = ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGetWithHttpInfo(name, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Prompt Environments Which version each environment serves for &#x60;&#x60;name&#x60;&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptEnvironmentsOut</returns>
+        public HiroAi.Client.ApiResponse<PromptEnvironmentsOut> ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGetWithHttpInfo(string name, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGet");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<PromptEnvironmentsOut>("/v1/admin/prompts/{name}/environments", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List Prompt Environments Which version each environment serves for &#x60;&#x60;name&#x60;&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptEnvironmentsOut</returns>
+        public async System.Threading.Tasks.Task<PromptEnvironmentsOut> ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGetAsync(string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<PromptEnvironmentsOut> localVarResponse = await ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGetWithHttpInfoAsync(name, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List Prompt Environments Which version each environment serves for &#x60;&#x60;name&#x60;&#x60;.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptEnvironmentsOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<PromptEnvironmentsOut>> ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGetWithHttpInfoAsync(string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGet");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<PromptEnvironmentsOut>("/v1/admin/prompts/{name}/environments", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListPromptEnvironmentsV1AdminPromptsNameEnvironmentsGet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -1737,7 +2391,158 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Render Prompt Render the active version of &#x60;&#x60;name&#x60;&#x60; with the caller-supplied variables.
+        /// Prompt Usage Agents whose instructions reference &#x60;&#x60;name&#x60;&#x60; and the recent runs that rendered it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptUsageOut</returns>
+        public PromptUsageOut PromptUsageV1AdminPromptsNameUsageGet(string name, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<PromptUsageOut> localVarResponse = PromptUsageV1AdminPromptsNameUsageGetWithHttpInfo(name, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Prompt Usage Agents whose instructions reference &#x60;&#x60;name&#x60;&#x60; and the recent runs that rendered it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptUsageOut</returns>
+        public HiroAi.Client.ApiResponse<PromptUsageOut> PromptUsageV1AdminPromptsNameUsageGetWithHttpInfo(string name, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->PromptUsageV1AdminPromptsNameUsageGet");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<PromptUsageOut>("/v1/admin/prompts/{name}/usage", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PromptUsageV1AdminPromptsNameUsageGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Prompt Usage Agents whose instructions reference &#x60;&#x60;name&#x60;&#x60; and the recent runs that rendered it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptUsageOut</returns>
+        public async System.Threading.Tasks.Task<PromptUsageOut> PromptUsageV1AdminPromptsNameUsageGetAsync(string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<PromptUsageOut> localVarResponse = await PromptUsageV1AdminPromptsNameUsageGetWithHttpInfoAsync(name, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Prompt Usage Agents whose instructions reference &#x60;&#x60;name&#x60;&#x60; and the recent runs that rendered it.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptUsageOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<PromptUsageOut>> PromptUsageV1AdminPromptsNameUsageGetWithHttpInfoAsync(string name, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->PromptUsageV1AdminPromptsNameUsageGet");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<PromptUsageOut>("/v1/admin/prompts/{name}/usage", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PromptUsageV1AdminPromptsNameUsageGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Render Prompt Render a version of &#x60;&#x60;name&#x60;&#x60; (explicit, by environment, else active) with variables.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="name"></param>
@@ -1752,7 +2557,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Render Prompt Render the active version of &#x60;&#x60;name&#x60;&#x60; with the caller-supplied variables.
+        /// Render Prompt Render a version of &#x60;&#x60;name&#x60;&#x60; (explicit, by environment, else active) with variables.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="name"></param>
@@ -1818,7 +2623,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Render Prompt Render the active version of &#x60;&#x60;name&#x60;&#x60; with the caller-supplied variables.
+        /// Render Prompt Render a version of &#x60;&#x60;name&#x60;&#x60; (explicit, by environment, else active) with variables.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="name"></param>
@@ -1834,7 +2639,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Render Prompt Render the active version of &#x60;&#x60;name&#x60;&#x60; with the caller-supplied variables.
+        /// Render Prompt Render a version of &#x60;&#x60;name&#x60;&#x60; (explicit, by environment, else active) with variables.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="name"></param>
@@ -1897,6 +2702,499 @@ namespace HiroAi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("RenderPromptV1AdminPromptsNameRenderPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set Prompt Environment Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptOut</returns>
+        public PromptOut SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPost(string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<PromptOut> localVarResponse = SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfo(name, version, environment, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set Prompt Environment Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptOut</returns>
+        public HiroAi.Client.ApiResponse<PromptOut> SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfo(string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPost");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.PathParameters.Add("version", HiroAi.Client.ClientUtils.ParameterToString(version)); // path parameter
+            localVarRequestOptions.PathParameters.Add("environment", HiroAi.Client.ClientUtils.ParameterToString(environment)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<PromptOut>("/v1/admin/prompts/{name}/{version}/environments/{environment}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set Prompt Environment Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptOut</returns>
+        public async System.Threading.Tasks.Task<PromptOut> SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPostAsync(string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<PromptOut> localVarResponse = await SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfoAsync(name, version, environment, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set Prompt Environment Make &#x60;&#x60;version&#x60;&#x60; the one &#x60;&#x60;environment&#x60;&#x60; serves; &#x60;&#x60;live&#x60;&#x60; also sets it active.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<PromptOut>> SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPostWithHttpInfoAsync(string name, int version, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPost");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.PathParameters.Add("version", HiroAi.Client.ClientUtils.ParameterToString(version)); // path parameter
+            localVarRequestOptions.PathParameters.Add("environment", HiroAi.Client.ClientUtils.ParameterToString(environment)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<PromptOut>("/v1/admin/prompts/{name}/{version}/environments/{environment}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetPromptEnvironmentV1AdminPromptsNameVersionEnvironmentsEnvironmentPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set Prompt Tags Replace the tags of one version; the version&#39;s text does not change.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="promptTagsUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptOut</returns>
+        public PromptOut SetPromptTagsV1AdminPromptsNameVersionTagsPut(string name, int version, PromptTagsUpdate promptTagsUpdate, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<PromptOut> localVarResponse = SetPromptTagsV1AdminPromptsNameVersionTagsPutWithHttpInfo(name, version, promptTagsUpdate, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set Prompt Tags Replace the tags of one version; the version&#39;s text does not change.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="promptTagsUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptOut</returns>
+        public HiroAi.Client.ApiResponse<PromptOut> SetPromptTagsV1AdminPromptsNameVersionTagsPutWithHttpInfo(string name, int version, PromptTagsUpdate promptTagsUpdate, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->SetPromptTagsV1AdminPromptsNameVersionTagsPut");
+
+            // verify the required parameter 'promptTagsUpdate' is set
+            if (promptTagsUpdate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'promptTagsUpdate' when calling PromptsApi->SetPromptTagsV1AdminPromptsNameVersionTagsPut");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.PathParameters.Add("version", HiroAi.Client.ClientUtils.ParameterToString(version)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = promptTagsUpdate;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<PromptOut>("/v1/admin/prompts/{name}/{version}/tags", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetPromptTagsV1AdminPromptsNameVersionTagsPut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set Prompt Tags Replace the tags of one version; the version&#39;s text does not change.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="promptTagsUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptOut</returns>
+        public async System.Threading.Tasks.Task<PromptOut> SetPromptTagsV1AdminPromptsNameVersionTagsPutAsync(string name, int version, PromptTagsUpdate promptTagsUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<PromptOut> localVarResponse = await SetPromptTagsV1AdminPromptsNameVersionTagsPutWithHttpInfoAsync(name, version, promptTagsUpdate, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set Prompt Tags Replace the tags of one version; the version&#39;s text does not change.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="version"></param>
+        /// <param name="promptTagsUpdate"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<PromptOut>> SetPromptTagsV1AdminPromptsNameVersionTagsPutWithHttpInfoAsync(string name, int version, PromptTagsUpdate promptTagsUpdate, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->SetPromptTagsV1AdminPromptsNameVersionTagsPut");
+
+            // verify the required parameter 'promptTagsUpdate' is set
+            if (promptTagsUpdate == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'promptTagsUpdate' when calling PromptsApi->SetPromptTagsV1AdminPromptsNameVersionTagsPut");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.PathParameters.Add("version", HiroAi.Client.ClientUtils.ParameterToString(version)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+            localVarRequestOptions.Data = promptTagsUpdate;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<PromptOut>("/v1/admin/prompts/{name}/{version}/tags", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetPromptTagsV1AdminPromptsNameVersionTagsPut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Unset Prompt Environment Stop &#x60;&#x60;environment&#x60;&#x60; serving a version; unsetting &#x60;&#x60;live&#x60;&#x60; archives the active version.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>PromptEnvironmentsOut</returns>
+        public PromptEnvironmentsOut UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDelete(string name, PromptEnvironment environment, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<PromptEnvironmentsOut> localVarResponse = UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDeleteWithHttpInfo(name, environment, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Unset Prompt Environment Stop &#x60;&#x60;environment&#x60;&#x60; serving a version; unsetting &#x60;&#x60;live&#x60;&#x60; archives the active version.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of PromptEnvironmentsOut</returns>
+        public HiroAi.Client.ApiResponse<PromptEnvironmentsOut> UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDeleteWithHttpInfo(string name, PromptEnvironment environment, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDelete");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.PathParameters.Add("environment", HiroAi.Client.ClientUtils.ParameterToString(environment)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<PromptEnvironmentsOut>("/v1/admin/prompts/{name}/environments/{environment}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Unset Prompt Environment Stop &#x60;&#x60;environment&#x60;&#x60; serving a version; unsetting &#x60;&#x60;live&#x60;&#x60; archives the active version.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PromptEnvironmentsOut</returns>
+        public async System.Threading.Tasks.Task<PromptEnvironmentsOut> UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDeleteAsync(string name, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<PromptEnvironmentsOut> localVarResponse = await UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDeleteWithHttpInfoAsync(name, environment, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Unset Prompt Environment Stop &#x60;&#x60;environment&#x60;&#x60; serving a version; unsetting &#x60;&#x60;live&#x60;&#x60; archives the active version.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="name"></param>
+        /// <param name="environment"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PromptEnvironmentsOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<PromptEnvironmentsOut>> UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDeleteWithHttpInfoAsync(string name, PromptEnvironment environment, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'name' is set
+            if (name == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'name' when calling PromptsApi->UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDelete");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("name", HiroAi.Client.ClientUtils.ParameterToString(name)); // path parameter
+            localVarRequestOptions.PathParameters.Add("environment", HiroAi.Client.ClientUtils.ParameterToString(environment)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<PromptEnvironmentsOut>("/v1/admin/prompts/{name}/environments/{environment}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UnsetPromptEnvironmentV1AdminPromptsNameEnvironmentsEnvironmentDelete", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

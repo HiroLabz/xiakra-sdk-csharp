@@ -57,8 +57,9 @@ namespace HiroAi.Model
         /// <param name="errorCode">errorCode (required).</param>
         /// <param name="detail">detail (required).</param>
         /// <param name="durationMs">durationMs (required).</param>
+        /// <param name="costUsd">costUsd.</param>
         /// <param name="createdAt">createdAt (required).</param>
-        public EvaluatorAttemptOut(Guid id = default, Guid evaluatorId = default, Guid? runId = default, Guid? datasetExampleId = default, EvaluatorAttemptOutcome outcome = default, string errorCode = default, string detail = default, int durationMs = default, DateTime createdAt = default)
+        public EvaluatorAttemptOut(Guid id = default, Guid evaluatorId = default, Guid? runId = default, Guid? datasetExampleId = default, EvaluatorAttemptOutcome outcome = default, string errorCode = default, string detail = default, int durationMs = default, decimal? costUsd = default, DateTime createdAt = default)
         {
             this.Id = id;
             this.EvaluatorId = evaluatorId;
@@ -89,6 +90,7 @@ namespace HiroAi.Model
             this.Detail = detail;
             this.DurationMs = durationMs;
             this.CreatedAt = createdAt;
+            this.CostUsd = costUsd;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -135,6 +137,12 @@ namespace HiroAi.Model
         public int DurationMs { get; set; }
 
         /// <summary>
+        /// Gets or Sets CostUsd
+        /// </summary>
+        [DataMember(Name = "cost_usd", EmitDefaultValue = true)]
+        public decimal? CostUsd { get; set; }
+
+        /// <summary>
         /// Gets or Sets CreatedAt
         /// </summary>
         [DataMember(Name = "created_at", IsRequired = true, EmitDefaultValue = true)]
@@ -162,6 +170,7 @@ namespace HiroAi.Model
             sb.Append("  ErrorCode: ").Append(ErrorCode).Append("\n");
             sb.Append("  Detail: ").Append(Detail).Append("\n");
             sb.Append("  DurationMs: ").Append(DurationMs).Append("\n");
+            sb.Append("  CostUsd: ").Append(CostUsd).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");

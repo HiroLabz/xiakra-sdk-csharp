@@ -60,10 +60,10 @@ namespace HiroAi.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Value" /> class
-        /// with the <see cref="string" /> class
+        /// with the <see cref="List{String}" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of string.</param>
-        public Value(string actualInstance)
+        /// <param name="actualInstance">An instance of List&lt;string&gt;.</param>
+        public Value(List<string> actualInstance)
         {
             IsNullable = false;
             SchemaType= "anyOf";
@@ -84,7 +84,11 @@ namespace HiroAi.Model
             }
             set
             {
-                if (value.GetType() == typeof(bool))
+                if (value.GetType() == typeof(List<string>))
+                {
+                    _actualInstance = value;
+                }
+                else if (value.GetType() == typeof(bool))
                 {
                     _actualInstance = value;
                 }
@@ -92,13 +96,9 @@ namespace HiroAi.Model
                 {
                     _actualInstance = value;
                 }
-                else if (value.GetType() == typeof(string))
-                {
-                    _actualInstance = value;
-                }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: bool, decimal, string");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: List<string>, bool, decimal");
                 }
             }
         }
@@ -124,13 +124,13 @@ namespace HiroAi.Model
         }
 
         /// <summary>
-        /// Get the actual instance of `string`. If the actual instance is not `string`,
+        /// Get the actual instance of `List&lt;string&gt;`. If the actual instance is not `List&lt;string&gt;`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of string</returns>
-        public string GetString()
+        /// <returns>An instance of List&lt;string&gt;</returns>
+        public List<string> GetList()
         {
-            return (string)ActualInstance;
+            return (List<string>)ActualInstance;
         }
 
         /// <summary>
@@ -171,6 +171,18 @@ namespace HiroAi.Model
 
             try
             {
+                newValue = new Value(JsonConvert.DeserializeObject<List<string>>(jsonString, Value.SerializerSettings));
+                // deserialization is considered successful at this point if no exception has been thrown.
+                return newValue;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into List<string>: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
                 newValue = new Value(JsonConvert.DeserializeObject<bool>(jsonString, Value.SerializerSettings));
                 // deserialization is considered successful at this point if no exception has been thrown.
                 return newValue;
@@ -191,18 +203,6 @@ namespace HiroAi.Model
             {
                 // deserialization failed, try the next one
                 System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into decimal: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                newValue = new Value(JsonConvert.DeserializeObject<string>(jsonString, Value.SerializerSettings));
-                // deserialization is considered successful at this point if no exception has been thrown.
-                return newValue;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into string: {1}", jsonString, exception.ToString()));
             }
 
             // no match found, throw an exception
@@ -252,8 +252,6 @@ namespace HiroAi.Model
                     return new Value(Convert.ToBoolean(reader.Value));
                 case JsonToken.Float: 
                     return new Value(Convert.ToDecimal(reader.Value));
-                case JsonToken.String: 
-                    return new Value(Convert.ToString(reader.Value));
                 case JsonToken.StartObject:
                     return Value.FromJson(JObject.Load(reader).ToString(Formatting.None));
                 case JsonToken.StartArray:

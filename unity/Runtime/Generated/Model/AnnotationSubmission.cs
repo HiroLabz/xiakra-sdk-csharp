@@ -27,7 +27,7 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// One reviewer&#39;s labels for one item.
+    /// A reviewer&#39;s verdict: typed scores, a comment, or &#x60;&#x60;skip&#x60;&#x60; to hand the item back.
     /// </summary>
     [DataContract(Name = "AnnotationSubmission")]
     public partial class AnnotationSubmission : IValidatableObject
@@ -37,10 +37,16 @@ namespace HiroAi.Model
         /// </summary>
         /// <param name="scores">scores.</param>
         /// <param name="note">note.</param>
-        public AnnotationSubmission(Dictionary<string, Object> scores = default, string note = default)
+        /// <param name="typedScores">typedScores.</param>
+        /// <param name="comment">comment.</param>
+        /// <param name="skip">skip (default to false).</param>
+        public AnnotationSubmission(Dictionary<string, Object> scores = default, string note = default, List<TypedScoreIn> typedScores = default, string comment = default, bool skip = false)
         {
             this.Scores = scores;
             this.Note = note;
+            this.TypedScores = typedScores;
+            this.Comment = comment;
+            this.Skip = skip;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -55,6 +61,24 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "note", EmitDefaultValue = true)]
         public string Note { get; set; }
+
+        /// <summary>
+        /// Gets or Sets TypedScores
+        /// </summary>
+        [DataMember(Name = "typed_scores", EmitDefaultValue = false)]
+        public List<TypedScoreIn> TypedScores { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Comment
+        /// </summary>
+        [DataMember(Name = "comment", EmitDefaultValue = true)]
+        public string Comment { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Skip
+        /// </summary>
+        [DataMember(Name = "skip", EmitDefaultValue = true)]
+        public bool Skip { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -72,6 +96,9 @@ namespace HiroAi.Model
             sb.Append("class AnnotationSubmission {\n");
             sb.Append("  Scores: ").Append(Scores).Append("\n");
             sb.Append("  Note: ").Append(Note).Append("\n");
+            sb.Append("  TypedScores: ").Append(TypedScores).Append("\n");
+            sb.Append("  Comment: ").Append(Comment).Append("\n");
+            sb.Append("  Skip: ").Append(Skip).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -97,6 +124,12 @@ namespace HiroAi.Model
             if (this.Note != null && this.Note.Length > 4000)
             {
                 yield return new ValidationResult("Invalid value for Note, length must be less than 4000.", new [] { "Note" });
+            }
+
+            // Comment (string) maxLength
+            if (this.Comment != null && this.Comment.Length > 4000)
+            {
+                yield return new ValidationResult("Invalid value for Comment, length must be less than 4000.", new [] { "Comment" });
             }
 
             yield break;

@@ -32,6 +32,12 @@ namespace HiroAi.Model
     [DataContract(Name = "PromptRender")]
     public partial class PromptRender : IValidatableObject
     {
+
+        /// <summary>
+        /// Gets or Sets VarEnvironment
+        /// </summary>
+        [DataMember(Name = "environment", EmitDefaultValue = true)]
+        public PromptEnvironment? VarEnvironment { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="PromptRender" /> class.
         /// </summary>
@@ -44,7 +50,9 @@ namespace HiroAi.Model
         /// Initializes a new instance of the <see cref="PromptRender" /> class.
         /// </summary>
         /// <param name="variables">variables (required).</param>
-        public PromptRender(Dictionary<string, string> variables = default)
+        /// <param name="varEnvironment">varEnvironment.</param>
+        /// <param name="varVersion">varVersion.</param>
+        public PromptRender(Dictionary<string, string> variables = default, PromptEnvironment? varEnvironment = default, int? varVersion = default)
         {
             // to ensure "variables" is required (not null)
             if (variables == null)
@@ -52,6 +60,8 @@ namespace HiroAi.Model
                 throw new ArgumentNullException("variables is a required property for PromptRender and cannot be null");
             }
             this.Variables = variables;
+            this.VarEnvironment = varEnvironment;
+            this.VarVersion = varVersion;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -60,6 +70,12 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "variables", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, string> Variables { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VarVersion
+        /// </summary>
+        [DataMember(Name = "version", EmitDefaultValue = true)]
+        public int? VarVersion { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -76,6 +92,8 @@ namespace HiroAi.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class PromptRender {\n");
             sb.Append("  Variables: ").Append(Variables).Append("\n");
+            sb.Append("  VarEnvironment: ").Append(VarEnvironment).Append("\n");
+            sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

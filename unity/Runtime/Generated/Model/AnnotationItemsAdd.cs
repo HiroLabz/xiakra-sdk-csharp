@@ -27,11 +27,36 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// Add runs to a queue. Re-adding one already present is a no-op.
+    /// Add runs to a queue; &#x60;&#x60;source&#x60;&#x60; says whether a person picked them or Logs did.
     /// </summary>
     [DataContract(Name = "AnnotationItemsAdd")]
     public partial class AnnotationItemsAdd : IValidatableObject
     {
+        /// <summary>
+        /// Defines Source
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum SourceEnum
+        {
+            /// <summary>
+            /// Enum Manual for value: manual
+            /// </summary>
+            [EnumMember(Value = "manual")]
+            Manual = 1,
+
+            /// <summary>
+            /// Enum Logs for value: logs
+            /// </summary>
+            [EnumMember(Value = "logs")]
+            Logs = 2
+        }
+
+
+        /// <summary>
+        /// Gets or Sets Source
+        /// </summary>
+        [DataMember(Name = "source", EmitDefaultValue = false)]
+        public SourceEnum? Source { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="AnnotationItemsAdd" /> class.
         /// </summary>
@@ -41,7 +66,8 @@ namespace HiroAi.Model
         /// Initializes a new instance of the <see cref="AnnotationItemsAdd" /> class.
         /// </summary>
         /// <param name="runIds">runIds (required).</param>
-        public AnnotationItemsAdd(List<Guid> runIds = default)
+        /// <param name="source">source (default to SourceEnum.Manual).</param>
+        public AnnotationItemsAdd(List<Guid> runIds = default, SourceEnum? source = SourceEnum.Manual)
         {
             // to ensure "runIds" is required (not null)
             if (runIds == null)
@@ -49,6 +75,7 @@ namespace HiroAi.Model
                 throw new ArgumentNullException("runIds is a required property for AnnotationItemsAdd and cannot be null");
             }
             this.RunIds = runIds;
+            this.Source = source;
         }
 
         /// <summary>
@@ -66,6 +93,7 @@ namespace HiroAi.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AnnotationItemsAdd {\n");
             sb.Append("  RunIds: ").Append(RunIds).Append("\n");
+            sb.Append("  Source: ").Append(Source).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

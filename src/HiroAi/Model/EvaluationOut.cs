@@ -59,7 +59,10 @@ namespace HiroAi.Model
         /// <param name="source">source (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="outputExcerpt">outputExcerpt.</param>
-        public EvaluationOut(Guid id = default, Guid evaluatorId = default, Guid? runId = default, Guid? datasetExampleId = default, decimal? score = default, bool? passed = default, string reason = default, EvaluationSource source = default, DateTime createdAt = default, string outputExcerpt = default)
+        /// <param name="spanId">spanId.</param>
+        /// <param name="outputs">outputs.</param>
+        /// <param name="judgeRunId">judgeRunId.</param>
+        public EvaluationOut(Guid id = default, Guid evaluatorId = default, Guid? runId = default, Guid? datasetExampleId = default, decimal? score = default, bool? passed = default, string reason = default, EvaluationSource source = default, DateTime createdAt = default, string outputExcerpt = default, Guid? spanId = default, List<Dictionary<string, Object>> outputs = default, Guid? judgeRunId = default)
         {
             this.Id = id;
             this.EvaluatorId = evaluatorId;
@@ -96,6 +99,9 @@ namespace HiroAi.Model
             this.Source = source;
             this.CreatedAt = createdAt;
             this.OutputExcerpt = outputExcerpt;
+            this.SpanId = spanId;
+            this.Outputs = outputs;
+            this.JudgeRunId = judgeRunId;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -154,6 +160,24 @@ namespace HiroAi.Model
         public string OutputExcerpt { get; set; }
 
         /// <summary>
+        /// Gets or Sets SpanId
+        /// </summary>
+        [DataMember(Name = "span_id", EmitDefaultValue = true)]
+        public Guid? SpanId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Outputs
+        /// </summary>
+        [DataMember(Name = "outputs", EmitDefaultValue = true)]
+        public List<Dictionary<string, Object>> Outputs { get; set; }
+
+        /// <summary>
+        /// Gets or Sets JudgeRunId
+        /// </summary>
+        [DataMember(Name = "judge_run_id", EmitDefaultValue = true)]
+        public Guid? JudgeRunId { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -177,6 +201,9 @@ namespace HiroAi.Model
             sb.Append("  Source: ").Append(Source).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  OutputExcerpt: ").Append(OutputExcerpt).Append("\n");
+            sb.Append("  SpanId: ").Append(SpanId).Append("\n");
+            sb.Append("  Outputs: ").Append(Outputs).Append("\n");
+            sb.Append("  JudgeRunId: ").Append(JudgeRunId).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

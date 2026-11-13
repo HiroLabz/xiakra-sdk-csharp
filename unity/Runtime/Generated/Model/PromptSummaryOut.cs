@@ -47,7 +47,8 @@ namespace HiroAi.Model
         /// <param name="activeVersion">activeVersion (required).</param>
         /// <param name="latestVersion">latestVersion (required).</param>
         /// <param name="active">active (required).</param>
-        public PromptSummaryOut(string name = default, int? activeVersion = default, int latestVersion = default, PromptOut active = default)
+        /// <param name="environments">environments.</param>
+        public PromptSummaryOut(string name = default, int? activeVersion = default, int latestVersion = default, PromptOut active = default, Dictionary<string, int> environments = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -68,6 +69,7 @@ namespace HiroAi.Model
                 throw new ArgumentNullException("active is a required property for PromptSummaryOut and cannot be null");
             }
             this.Active = active;
+            this.Environments = environments;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -96,6 +98,12 @@ namespace HiroAi.Model
         public PromptOut Active { get; set; }
 
         /// <summary>
+        /// Gets or Sets Environments
+        /// </summary>
+        [DataMember(Name = "environments", EmitDefaultValue = false)]
+        public Dictionary<string, int> Environments { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -113,6 +121,7 @@ namespace HiroAi.Model
             sb.Append("  ActiveVersion: ").Append(ActiveVersion).Append("\n");
             sb.Append("  LatestVersion: ").Append(LatestVersion).Append("\n");
             sb.Append("  Active: ").Append(Active).Append("\n");
+            sb.Append("  Environments: ").Append(Environments).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

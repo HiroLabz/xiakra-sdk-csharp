@@ -43,7 +43,7 @@ namespace HiroAi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="VisionModelOut" /> class.
         /// </summary>
-        /// <param name="value">The slug to store, e.g. google/gemini-2.5-flash. (required).</param>
+        /// <param name="value">The slug to store, e.g. google/gemini-3.8-flash. (required).</param>
         /// <param name="label">label (required).</param>
         public VisionModelOut(string value = default, string label = default)
         {
@@ -63,9 +63,9 @@ namespace HiroAi.Model
         }
 
         /// <summary>
-        /// The slug to store, e.g. google/gemini-2.5-flash.
+        /// The slug to store, e.g. google/gemini-3.8-flash.
         /// </summary>
-        /// <value>The slug to store, e.g. google/gemini-2.5-flash.</value>
+        /// <value>The slug to store, e.g. google/gemini-3.8-flash.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public string Value { get; set; }
 

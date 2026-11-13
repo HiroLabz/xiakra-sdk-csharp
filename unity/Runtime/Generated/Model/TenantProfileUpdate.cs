@@ -43,7 +43,7 @@ namespace HiroAi.Model
         /// </summary>
         /// <param name="persona">persona.</param>
         /// <param name="modelAlias">modelAlias.</param>
-        /// <param name="modules">modules.</param>
+        /// <param name="modules">A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;..</param>
         /// <param name="guardrails">guardrails.</param>
         /// <param name="conversationVisibility">conversationVisibility.</param>
         /// <param name="fullAutonomyAllowed">fullAutonomyAllowed.</param>
@@ -73,8 +73,9 @@ namespace HiroAi.Model
         public string ModelAlias { get; set; }
 
         /// <summary>
-        /// Gets or Sets Modules
+        /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
         /// </summary>
+        /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
         [DataMember(Name = "modules", EmitDefaultValue = true)]
         public Dictionary<string, Object> Modules { get; set; }
 

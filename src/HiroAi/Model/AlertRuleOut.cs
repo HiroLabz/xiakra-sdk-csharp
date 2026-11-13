@@ -63,10 +63,13 @@ namespace HiroAi.Model
         /// <param name="destination">destination (required).</param>
         /// <param name="destinationTarget">destinationTarget (required).</param>
         /// <param name="hasDestinationTarget">hasDestinationTarget (required).</param>
+        /// <param name="destinationConfig">destinationConfig (required).</param>
+        /// <param name="events">events (required).</param>
         /// <param name="isActive">isActive (required).</param>
         /// <param name="lastFiredAt">lastFiredAt (required).</param>
+        /// <param name="createdBy">createdBy (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
-        public AlertRuleOut(Guid id = default, string name = default, AlertEventType eventType = default, Guid? agentId = default, Dictionary<string, decimal> config = default, AlertDestination destination = default, string destinationTarget = default, bool hasDestinationTarget = default, bool isActive = default, DateTime? lastFiredAt = default, DateTime createdAt = default)
+        public AlertRuleOut(Guid id = default, string name = default, AlertEventType eventType = default, Guid? agentId = default, Dictionary<string, decimal> config = default, AlertDestination destination = default, string destinationTarget = default, bool hasDestinationTarget = default, DestinationConfigOut destinationConfig = default, List<AlertEventOut> events = default, bool isActive = default, DateTime? lastFiredAt = default, Guid? createdBy = default, DateTime createdAt = default)
         {
             this.Id = id;
             // to ensure "name" is required (not null)
@@ -96,6 +99,18 @@ namespace HiroAi.Model
             }
             this.DestinationTarget = destinationTarget;
             this.HasDestinationTarget = hasDestinationTarget;
+            // to ensure "destinationConfig" is required (not null)
+            if (destinationConfig == null)
+            {
+                throw new ArgumentNullException("destinationConfig is a required property for AlertRuleOut and cannot be null");
+            }
+            this.DestinationConfig = destinationConfig;
+            // to ensure "events" is required (not null)
+            if (events == null)
+            {
+                throw new ArgumentNullException("events is a required property for AlertRuleOut and cannot be null");
+            }
+            this.Events = events;
             this.IsActive = isActive;
             // to ensure "lastFiredAt" is required (not null)
             if (lastFiredAt == null)
@@ -103,6 +118,12 @@ namespace HiroAi.Model
                 throw new ArgumentNullException("lastFiredAt is a required property for AlertRuleOut and cannot be null");
             }
             this.LastFiredAt = lastFiredAt;
+            // to ensure "createdBy" is required (not null)
+            if (createdBy == null)
+            {
+                throw new ArgumentNullException("createdBy is a required property for AlertRuleOut and cannot be null");
+            }
+            this.CreatedBy = createdBy;
             this.CreatedAt = createdAt;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
@@ -144,6 +165,18 @@ namespace HiroAi.Model
         public bool HasDestinationTarget { get; set; }
 
         /// <summary>
+        /// Gets or Sets DestinationConfig
+        /// </summary>
+        [DataMember(Name = "destination_config", IsRequired = true, EmitDefaultValue = true)]
+        public DestinationConfigOut DestinationConfig { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Events
+        /// </summary>
+        [DataMember(Name = "events", IsRequired = true, EmitDefaultValue = true)]
+        public List<AlertEventOut> Events { get; set; }
+
+        /// <summary>
         /// Gets or Sets IsActive
         /// </summary>
         [DataMember(Name = "is_active", IsRequired = true, EmitDefaultValue = true)]
@@ -154,6 +187,12 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "last_fired_at", IsRequired = true, EmitDefaultValue = true)]
         public DateTime? LastFiredAt { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CreatedBy
+        /// </summary>
+        [DataMember(Name = "created_by", IsRequired = true, EmitDefaultValue = true)]
+        public Guid? CreatedBy { get; set; }
 
         /// <summary>
         /// Gets or Sets CreatedAt
@@ -183,8 +222,11 @@ namespace HiroAi.Model
             sb.Append("  Destination: ").Append(Destination).Append("\n");
             sb.Append("  DestinationTarget: ").Append(DestinationTarget).Append("\n");
             sb.Append("  HasDestinationTarget: ").Append(HasDestinationTarget).Append("\n");
+            sb.Append("  DestinationConfig: ").Append(DestinationConfig).Append("\n");
+            sb.Append("  Events: ").Append(Events).Append("\n");
             sb.Append("  IsActive: ").Append(IsActive).Append("\n");
             sb.Append("  LastFiredAt: ").Append(LastFiredAt).Append("\n");
+            sb.Append("  CreatedBy: ").Append(CreatedBy).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
