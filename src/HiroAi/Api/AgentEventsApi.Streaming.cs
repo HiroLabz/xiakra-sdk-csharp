@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using System.Threading.Tasks;
 using HiroAi.Client;
 using HiroAi.Streaming;
 
@@ -81,10 +82,9 @@ namespace HiroAi.Api
             IAsyncEnumerable<(string EventName, string Data)> frames,
             [EnumeratorCancellation] CancellationToken cancellationToken)
         {
-            // The frames already carry the caller's token; this one only flows a token passed to
+            // The frames already carry the caller's token; this also honours one passed to
             // WithCancellation on the result.
-            cancellationToken.ThrowIfCancellationRequested();
-            await foreach (var frame in frames)
+            await foreach (var frame in frames.WithCancellation(cancellationToken))
             {
                 if (frame.EventName == DoneEventName)
                 {

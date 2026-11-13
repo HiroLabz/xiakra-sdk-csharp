@@ -126,6 +126,26 @@ static class SignalTests
             companySignals.Add(signal);
         Check(recorder.Last!.Path == "/v1/events/stream" && recorder.Last.LastEventId == null && companySignals.Count == 2,
             "Company signal stream");
+        // A token given through WithCancellation stops the stream mid-way, not only before the first frame.
+        using (var cts = new CancellationTokenSource())
+        {
+            var beforeCancel = 0;
+            try
+            {
+                await foreach (var _ in events.StreamSignalsAsync().WithCancellation(cts.Token))
+                {
+                    beforeCancel++;
+                    cts.Cancel();
+                }
+                throw new Exception("Expected cancellation");
+            }
+            catch (OperationCanceledException) { }
+            Check(beforeCancel == 1, "WithCancellation stops the signal stream");
+        }
+        // An approval pause without a question is unreadable as Interrupt, not a crash.
+        Check(new ChatCompletionChunkHiro { Interrupt = Newtonsoft.Json.Linq.JObject.Parse("""{"kind":"approval","tool":"send_email"}""") }
+            .ToInterrupt() == null, "ToInterrupt with a missing required field");
+        checks += 2;
         checks += 2;
 
         // The chat stream: role chunk, a signal chunk, text, a pause, the finish chunk, [DONE].
