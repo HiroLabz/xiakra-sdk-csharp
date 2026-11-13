@@ -504,6 +504,7 @@
   "Model/IntegrationKeyRotate.cs",
   "Model/IntegrationKeyScope.cs",
   "Model/IntegrationKeySet.cs",
+  "Model/IntegrationKeyStatus.cs",
   "Model/IntegrationStatusData.cs",
   "Model/IntegrationStatusFrame.cs",
   "Model/Interrupt.cs",

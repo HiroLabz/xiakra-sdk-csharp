@@ -38,6 +38,12 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "scope", EmitDefaultValue = false)]
         public IntegrationKeyScope? Scope { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Status
+        /// </summary>
+        [DataMember(Name = "status", EmitDefaultValue = false)]
+        public IntegrationKeyStatus? Status { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="IntegrationKeyOut" /> class.
         /// </summary>
@@ -59,7 +65,9 @@ namespace HiroAi.Model
         /// <param name="teamId">teamId.</param>
         /// <param name="expiresAt">expiresAt.</param>
         /// <param name="scope">scope.</param>
-        public IntegrationKeyOut(Guid id = default, string slug = default, bool hasKey = default, bool hasSecret = false, string baseUrl = default, DateTime updatedAt = default, Guid? agentId = default, Guid? teamId = default, DateTime? expiresAt = default, IntegrationKeyScope? scope = default)
+        /// <param name="status">status.</param>
+        /// <param name="rotatedAt">rotatedAt.</param>
+        public IntegrationKeyOut(Guid id = default, string slug = default, bool hasKey = default, bool hasSecret = false, string baseUrl = default, DateTime updatedAt = default, Guid? agentId = default, Guid? teamId = default, DateTime? expiresAt = default, IntegrationKeyScope? scope = default, IntegrationKeyStatus? status = default, DateTime? rotatedAt = default)
         {
             this.Id = id;
             // to ensure "slug" is required (not null)
@@ -76,6 +84,8 @@ namespace HiroAi.Model
             this.TeamId = teamId;
             this.ExpiresAt = expiresAt;
             this.Scope = scope;
+            this.Status = status;
+            this.RotatedAt = rotatedAt;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -134,6 +144,12 @@ namespace HiroAi.Model
         public DateTime? ExpiresAt { get; set; }
 
         /// <summary>
+        /// Gets or Sets RotatedAt
+        /// </summary>
+        [DataMember(Name = "rotated_at", EmitDefaultValue = true)]
+        public DateTime? RotatedAt { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -157,6 +173,8 @@ namespace HiroAi.Model
             sb.Append("  TeamId: ").Append(TeamId).Append("\n");
             sb.Append("  ExpiresAt: ").Append(ExpiresAt).Append("\n");
             sb.Append("  Scope: ").Append(Scope).Append("\n");
+            sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  RotatedAt: ").Append(RotatedAt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

@@ -157,7 +157,7 @@ namespace HiroAi.Api
         /// Create Subagent
         /// </summary>
         /// <remarks>
-        /// Create a subagent with its own instructions and assigned tools.
+        /// Create a subagent; on a published agent it is added to the draft, not made live.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -171,7 +171,7 @@ namespace HiroAi.Api
         /// Create Subagent
         /// </summary>
         /// <remarks>
-        /// Create a subagent with its own instructions and assigned tools.
+        /// Create a subagent; on a published agent it is added to the draft, not made live.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -234,7 +234,7 @@ namespace HiroAi.Api
         /// Delete Subagent
         /// </summary>
         /// <remarks>
-        /// Delete a subagent.
+        /// Delete a subagent; on a published agent it is removed in the draft until publish.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -248,7 +248,7 @@ namespace HiroAi.Api
         /// Delete Subagent
         /// </summary>
         /// <remarks>
-        /// Delete a subagent.
+        /// Delete a subagent; on a published agent it is removed in the draft until publish.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -421,7 +421,7 @@ namespace HiroAi.Api
         /// List Subagents
         /// </summary>
         /// <remarks>
-        /// List this agent&#39;s subagents (specialists it can delegate to).
+        /// List this agent&#39;s subagents as the draft has them, each with its unpublished change.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -434,7 +434,7 @@ namespace HiroAi.Api
         /// List Subagents
         /// </summary>
         /// <remarks>
-        /// List this agent&#39;s subagents (specialists it can delegate to).
+        /// List this agent&#39;s subagents as the draft has them, each with its unpublished change.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -496,7 +496,7 @@ namespace HiroAi.Api
         /// Publish
         /// </summary>
         /// <remarks>
-        /// Apply the draft to the live config and append an immutable version.
+        /// Apply the draft to the live config and append an immutable version.  An &#x60;&#x60;override_reason&#x60;&#x60; publishes past a failed release rule or must-pass test only for a caller who may manage the workspace; anyone else gets a 403 naming who can.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -510,7 +510,7 @@ namespace HiroAi.Api
         /// Publish
         /// </summary>
         /// <remarks>
-        /// Apply the draft to the live config and append an immutable version.
+        /// Apply the draft to the live config and append an immutable version.  An &#x60;&#x60;override_reason&#x60;&#x60; publishes past a failed release rule or must-pass test only for a caller who may manage the workspace; anyone else gets a 403 naming who can.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -903,7 +903,7 @@ namespace HiroAi.Api
         /// Update Subagent
         /// </summary>
         /// <remarks>
-        /// Update a subagent&#39;s name/instructions/tools/status.
+        /// Update a subagent; on a published agent the change goes to the draft (pausing is live).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -918,7 +918,7 @@ namespace HiroAi.Api
         /// Update Subagent
         /// </summary>
         /// <remarks>
-        /// Update a subagent&#39;s name/instructions/tools/status.
+        /// Update a subagent; on a published agent the change goes to the draft (pausing is live).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1080,7 +1080,7 @@ namespace HiroAi.Api
         /// Create Subagent
         /// </summary>
         /// <remarks>
-        /// Create a subagent with its own instructions and assigned tools.
+        /// Create a subagent; on a published agent it is added to the draft, not made live.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1095,7 +1095,7 @@ namespace HiroAi.Api
         /// Create Subagent
         /// </summary>
         /// <remarks>
-        /// Create a subagent with its own instructions and assigned tools.
+        /// Create a subagent; on a published agent it is added to the draft, not made live.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1163,7 +1163,7 @@ namespace HiroAi.Api
         /// Delete Subagent
         /// </summary>
         /// <remarks>
-        /// Delete a subagent.
+        /// Delete a subagent; on a published agent it is removed in the draft until publish.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1178,7 +1178,7 @@ namespace HiroAi.Api
         /// Delete Subagent
         /// </summary>
         /// <remarks>
-        /// Delete a subagent.
+        /// Delete a subagent; on a published agent it is removed in the draft until publish.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1364,7 +1364,7 @@ namespace HiroAi.Api
         /// List Subagents
         /// </summary>
         /// <remarks>
-        /// List this agent&#39;s subagents (specialists it can delegate to).
+        /// List this agent&#39;s subagents as the draft has them, each with its unpublished change.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1378,7 +1378,7 @@ namespace HiroAi.Api
         /// List Subagents
         /// </summary>
         /// <remarks>
-        /// List this agent&#39;s subagents (specialists it can delegate to).
+        /// List this agent&#39;s subagents as the draft has them, each with its unpublished change.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1445,7 +1445,7 @@ namespace HiroAi.Api
         /// Publish
         /// </summary>
         /// <remarks>
-        /// Apply the draft to the live config and append an immutable version.
+        /// Apply the draft to the live config and append an immutable version.  An &#x60;&#x60;override_reason&#x60;&#x60; publishes past a failed release rule or must-pass test only for a caller who may manage the workspace; anyone else gets a 403 naming who can.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1460,7 +1460,7 @@ namespace HiroAi.Api
         /// Publish
         /// </summary>
         /// <remarks>
-        /// Apply the draft to the live config and append an immutable version.
+        /// Apply the draft to the live config and append an immutable version.  An &#x60;&#x60;override_reason&#x60;&#x60; publishes past a failed release rule or must-pass test only for a caller who may manage the workspace; anyone else gets a 403 naming who can.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1882,7 +1882,7 @@ namespace HiroAi.Api
         /// Update Subagent
         /// </summary>
         /// <remarks>
-        /// Update a subagent&#39;s name/instructions/tools/status.
+        /// Update a subagent; on a published agent the change goes to the draft (pausing is live).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1898,7 +1898,7 @@ namespace HiroAi.Api
         /// Update Subagent
         /// </summary>
         /// <remarks>
-        /// Update a subagent&#39;s name/instructions/tools/status.
+        /// Update a subagent; on a published agent the change goes to the draft (pausing is live).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2890,7 +2890,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Subagent Create a subagent with its own instructions and assigned tools.
+        /// Create Subagent Create a subagent; on a published agent it is added to the draft, not made live.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2905,7 +2905,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Subagent Create a subagent with its own instructions and assigned tools.
+        /// Create Subagent Create a subagent; on a published agent it is added to the draft, not made live.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2967,7 +2967,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Subagent Create a subagent with its own instructions and assigned tools.
+        /// Create Subagent Create a subagent; on a published agent it is added to the draft, not made live.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2983,7 +2983,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Subagent Create a subagent with its own instructions and assigned tools.
+        /// Create Subagent Create a subagent; on a published agent it is added to the draft, not made live.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -3333,7 +3333,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Delete Subagent Delete a subagent.
+        /// Delete Subagent Delete a subagent; on a published agent it is removed in the draft until publish.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -3347,7 +3347,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Delete Subagent Delete a subagent.
+        /// Delete Subagent Delete a subagent; on a published agent it is removed in the draft until publish.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -3404,7 +3404,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Delete Subagent Delete a subagent.
+        /// Delete Subagent Delete a subagent; on a published agent it is removed in the draft until publish.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -3419,7 +3419,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Delete Subagent Delete a subagent.
+        /// Delete Subagent Delete a subagent; on a published agent it is removed in the draft until publish.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4404,7 +4404,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Subagents List this agent&#39;s subagents (specialists it can delegate to).
+        /// List Subagents List this agent&#39;s subagents as the draft has them, each with its unpublished change.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4418,7 +4418,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Subagents List this agent&#39;s subagents (specialists it can delegate to).
+        /// List Subagents List this agent&#39;s subagents as the draft has them, each with its unpublished change.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4473,7 +4473,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Subagents List this agent&#39;s subagents (specialists it can delegate to).
+        /// List Subagents List this agent&#39;s subagents as the draft has them, each with its unpublished change.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4488,7 +4488,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Subagents List this agent&#39;s subagents (specialists it can delegate to).
+        /// List Subagents List this agent&#39;s subagents as the draft has them, each with its unpublished change.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4833,7 +4833,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Publish Apply the draft to the live config and append an immutable version.
+        /// Publish Apply the draft to the live config and append an immutable version.  An &#x60;&#x60;override_reason&#x60;&#x60; publishes past a failed release rule or must-pass test only for a caller who may manage the workspace; anyone else gets a 403 naming who can.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4848,7 +4848,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Publish Apply the draft to the live config and append an immutable version.
+        /// Publish Apply the draft to the live config and append an immutable version.  An &#x60;&#x60;override_reason&#x60;&#x60; publishes past a failed release rule or must-pass test only for a caller who may manage the workspace; anyone else gets a 403 naming who can.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4910,7 +4910,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Publish Apply the draft to the live config and append an immutable version.
+        /// Publish Apply the draft to the live config and append an immutable version.  An &#x60;&#x60;override_reason&#x60;&#x60; publishes past a failed release rule or must-pass test only for a caller who may manage the workspace; anyone else gets a 403 naming who can.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4926,7 +4926,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Publish Apply the draft to the live config and append an immutable version.
+        /// Publish Apply the draft to the live config and append an immutable version.  An &#x60;&#x60;override_reason&#x60;&#x60; publishes past a failed release rule or must-pass test only for a caller who may manage the workspace; anyone else gets a 403 naming who can.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -7168,7 +7168,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Update Subagent Update a subagent&#39;s name/instructions/tools/status.
+        /// Update Subagent Update a subagent; on a published agent the change goes to the draft (pausing is live).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -7184,7 +7184,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Update Subagent Update a subagent&#39;s name/instructions/tools/status.
+        /// Update Subagent Update a subagent; on a published agent the change goes to the draft (pausing is live).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -7248,7 +7248,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Update Subagent Update a subagent&#39;s name/instructions/tools/status.
+        /// Update Subagent Update a subagent; on a published agent the change goes to the draft (pausing is live).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -7265,7 +7265,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Update Subagent Update a subagent&#39;s name/instructions/tools/status.
+        /// Update Subagent Update a subagent; on a published agent the change goes to the draft (pausing is live).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>

@@ -12111,7 +12111,7 @@
           "agents"
         ],
         "summary": "List Subagents",
-        "description": "List this agent's subagents (specialists it can delegate to).",
+        "description": "List this agent's subagents as the draft has them, each with its unpublished change.",
         "operationId": "list_subagents_v1_agents__agent_id__subagents_get",
         "parameters": [
           {
@@ -12189,7 +12189,7 @@
           "agents"
         ],
         "summary": "Create Subagent",
-        "description": "Create a subagent with its own instructions and assigned tools.",
+        "description": "Create a subagent; on a published agent it is added to the draft, not made live.",
         "operationId": "create_subagent_v1_agents__agent_id__subagents_post",
         "parameters": [
           {
@@ -12275,7 +12275,7 @@
           "agents"
         ],
         "summary": "Update Subagent",
-        "description": "Update a subagent's name/instructions/tools/status.",
+        "description": "Update a subagent; on a published agent the change goes to the draft (pausing is live).",
         "operationId": "update_subagent_v1_agents__agent_id__subagents__subagent_id__patch",
         "parameters": [
           {
@@ -12369,7 +12369,7 @@
           "agents"
         ],
         "summary": "Delete Subagent",
-        "description": "Delete a subagent.",
+        "description": "Delete a subagent; on a published agent it is removed in the draft until publish.",
         "operationId": "delete_subagent_v1_agents__agent_id__subagents__subagent_id__delete",
         "parameters": [
           {
@@ -13688,7 +13688,7 @@
           "agents"
         ],
         "summary": "Publish",
-        "description": "Apply the draft to the live config and append an immutable version.",
+        "description": "Apply the draft to the live config and append an immutable version.\n\nAn ``override_reason`` publishes past a failed release rule or must-pass test only for a\ncaller who may manage the workspace; anyone else gets a 403 naming who can.",
         "operationId": "publish_v1_agents__agent_id__publish_post",
         "parameters": [
           {
@@ -50107,7 +50107,7 @@
           "workflow"
         ],
         "summary": "Cancel Agent Workflow Execution",
-        "description": "Stop a run that is still in flight.",
+        "description": "Stop a run that is still in flight.\n\nA draft run always executes in test mode, so ``source=draft`` looks for it there even\nfrom a Live mode console session, which is where the Test panel's Draft switch runs it.",
         "operationId": "cancel_agent_workflow_execution_v1_agents__agent_id__workflow_executions__execution_id__cancel_post",
         "parameters": [
           {
@@ -50128,6 +50128,20 @@
               "type": "string",
               "format": "uuid",
               "title": "Execution Id"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "published",
+                "draft"
+              ],
+              "type": "string",
+              "default": "published",
+              "title": "Source"
             }
           },
           {
@@ -59856,6 +59870,74 @@
               }
             ],
             "title": "Applied By"
+          },
+          "times_used": {
+            "type": "integer",
+            "title": "Times Used",
+            "default": 0
+          },
+          "last_loaded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Loaded At"
+          },
+          "confirmation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "not_confirmed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmation"
+          },
+          "confirmed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed At"
+          },
+          "confirmation_test_run_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmation Test Run Id"
+          },
+          "confirmation_test_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmation Test Id"
           }
         },
         "type": "object",
@@ -90556,6 +90638,22 @@
           "scope": {
             "$ref": "#/components/schemas/IntegrationKeyScope",
             "default": "workspace"
+          },
+          "status": {
+            "$ref": "#/components/schemas/IntegrationKeyStatus",
+            "default": "ok"
+          },
+          "rotated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rotated At"
           }
         },
         "type": "object",
@@ -90684,6 +90782,16 @@
         ],
         "title": "IntegrationKeySet",
         "description": "Write-only credentials for one integration (encrypted at rest, never returned).\n\n``api_secret`` is the second half of a ``key:secret`` Basic credential and\n``base_url`` the API origin of a self-hosted / regional deployment; both are\nadmin-entered tenant configuration, never agent-settable. Omitting either\nleaves the stored value untouched, sending ``\"\"`` clears it."
+      },
+      "IntegrationKeyStatus": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "expires_soon",
+          "expired"
+        ],
+        "title": "IntegrationKeyStatus",
+        "description": "Whether a stored key needs attention, read from its expiry at the moment it is listed.\n\n``expires_soon`` starts at the first expiry reminder (the largest of\n``credential_expiry_reminder_days``), so the console flags a key from the day its owners\nare first emailed about it."
       },
       "IntegrationStatusData": {
         "properties": {
@@ -127748,6 +127856,22 @@
             "type": "string",
             "format": "date-time",
             "title": "Updated At"
+          },
+          "draft_change": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "added",
+                  "changed",
+                  "removed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Draft Change"
           }
         },
         "type": "object",
@@ -130504,6 +130628,17 @@
             },
             "type": "array",
             "title": "Runs"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
           }
         },
         "type": "object",

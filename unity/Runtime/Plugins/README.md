@@ -23,7 +23,7 @@ Resolved from Polly 8.1.0's actual dependency graph (`nuget.org`, not guessed):
 | `Microsoft.Bcl.AsyncInterfaces.dll` | `Microsoft.Bcl.AsyncInterfaces` 6.0.0, **`lib/netstandard2.1/`** | `Polly.Core.dll`'s own `AssemblyRef` table names it at version `6.0.0.0` — see "Two versions of the same package" below for why this is the `netstandard2.1`, not `netstandard2.0`, binary |
 | `System.Runtime.CompilerServices.Unsafe.dll` | `System.Runtime.CompilerServices.Unsafe` **4.5.3**, `lib/netstandard2.0/` | `Polly.Core.dll`'s own `AssemblyRef` table names it at version `4.0.4.1` — package version 4.5.3 is the one whose `netstandard2.0` binary actually reports that assembly version (checked, not assumed: 6.0.0's reports `6.0.0.0` and does not satisfy Unity's reference validation) |
 | `System.ComponentModel.Annotations.dll` | `System.ComponentModel.Annotations` 4.5.0, `lib/netstandard2.0/` | The generated `Model/*.cs` classes reference `[Required]`/`IValidatableObject`/etc. directly — confirmed needed, see below |
-| `JsonSubTypes.dll` | `JsonSubTypes` 2.0.1, `lib/netstandard2.0/` | Generated `oneOf`/discriminator models (e.g. `Model/BuilderChatRequestResumePayload.cs`) reference it directly for their custom `JsonConverter` |
+| `JsonSubTypes.dll` | `JsonSubTypes` 2.0.1, `lib/netstandard2.0/` | Generated `oneOf`/discriminator models (today only `Model/AgentEventFrame.cs`) reference it directly for their custom `JsonConverter` |
 
 `Polly` and `Polly.Core` are BSD-3-Clause (App vNext); the rest are MIT (.NET
 Foundation / manuc66). No source was modified anywhere in this table — every file is
@@ -109,7 +109,7 @@ constructs `ApiClient` or configures `RetryConfiguration` — retry behavior for
 callers lives entirely in `dojo-game-app`'s own domain layer instead (e.g.
 `HiroAgentChat`'s three-attempt loop), independent of Polly. That made excluding those
 files look like it would remove the Polly dependency for free. It does not: **every
-one of this package's ~40 generated `Api/*.cs` classes has its own default
+one of this package's ~60 generated `Api/*.cs` classes has its own default
 constructors that call `new HiroAi.Client.ApiClient(...)` directly** (confirmed:
 `grep -n "new HiroAi.Client.ApiClient" src/HiroAi/Api/AgentsApi.cs` and the same in
 every other `*Api.cs`) — a reference the C# compiler must resolve at compile time

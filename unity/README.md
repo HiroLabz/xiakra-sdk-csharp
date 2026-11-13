@@ -61,11 +61,13 @@ regenerating/copying its `.meta` files will reproduce that.
   Editor session has confirmed this package compiles clean; device/IL2CPP and
   WebGL builds have not been run. See `Runtime/Plugins/README.md` for what
   Editor testing did and didn't confirm about the vendored dependencies.
-- **Streaming is supported for both `/v1/chat/completions` (`OpenaiCompatibleApi.StreamChatCompletionsAsync`)
-  and `/v1/agent-builder/chat/stream` (`AgentBuilderApi.StreamBuilderChatAsync`)**, both via
-  `UnityWebRequestClient`'s `IStreamingClient` implementation and `SseDownloadHandler` — see
-  `../README.md`'s "Streaming" section for usage and the named-event shape the builder-chat
-  path returns (`BuilderChatEvent`), which differs from chat completions' single delta shape.
+- **Every SSE endpoint has a streaming method** (`OpenaiCompatibleApi.StreamChatCompletionsAsync`
+  plus the raw-frame wrappers listed in `../README.md`'s "Streaming" section), all via
+  `UnityWebRequestClient`'s `IStreamingClient` implementation and `SseDownloadHandler`. The
+  long-lived streams (ledger, presence, dev-space changes, events) are cut off by
+  `UnityWebRequest.timeout`, which this transport sets from `Configuration.Timeout`.
+  Raise it for those calls. The builder-chat stream (`StreamBuilderChatAsync`) was removed
+  when `hiro-ai-api` deleted that endpoint.
 - **Agent signals and error codes:** `AgentEventsApi.StreamSignalsAsync` /
   `StreamAgentSignalsAsync` yield typed `HiroSignal`s, a chat chunk's `Signal` is its
   `x_hiro.event`, and `ApiException.HiroCode` carries `budget_exceeded`,

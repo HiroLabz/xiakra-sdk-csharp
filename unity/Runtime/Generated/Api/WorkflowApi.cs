@@ -31,29 +31,31 @@ namespace HiroAi.Api
         /// Cancel Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// Stop a run that is still in flight.
+        /// Stop a run that is still in flight.  A draft run always executes in test mode, so &#x60;&#x60;source&#x3D;draft&#x60;&#x60; looks for it there even from a Live mode console session, which is where the Test panel&#39;s Draft switch runs it.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="executionId"></param>
+        /// <param name="source"> (optional, default to published)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>WorkflowExecutionOut</returns>
-        WorkflowExecutionOut CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPost(Guid agentId, Guid executionId, string authorization = default, string xApiKey = default);
+        WorkflowExecutionOut CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPost(Guid agentId, Guid executionId, string source = default, string authorization = default, string xApiKey = default);
 
         /// <summary>
         /// Cancel Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// Stop a run that is still in flight.
+        /// Stop a run that is still in flight.  A draft run always executes in test mode, so &#x60;&#x60;source&#x3D;draft&#x60;&#x60; looks for it there even from a Live mode console session, which is where the Test panel&#39;s Draft switch runs it.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="executionId"></param>
+        /// <param name="source"> (optional, default to published)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of WorkflowExecutionOut</returns>
-        ApiResponse<WorkflowExecutionOut> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfo(Guid agentId, Guid executionId, string authorization = default, string xApiKey = default);
+        ApiResponse<WorkflowExecutionOut> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfo(Guid agentId, Guid executionId, string source = default, string authorization = default, string xApiKey = default);
         /// <summary>
         /// Estimate Agent Workflow
         /// </summary>
@@ -443,31 +445,33 @@ namespace HiroAi.Api
         /// Cancel Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// Stop a run that is still in flight.
+        /// Stop a run that is still in flight.  A draft run always executes in test mode, so &#x60;&#x60;source&#x3D;draft&#x60;&#x60; looks for it there even from a Live mode console session, which is where the Test panel&#39;s Draft switch runs it.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="executionId"></param>
+        /// <param name="source"> (optional, default to published)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkflowExecutionOut</returns>
-        System.Threading.Tasks.Task<WorkflowExecutionOut> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostAsync(Guid agentId, Guid executionId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<WorkflowExecutionOut> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostAsync(Guid agentId, Guid executionId, string source = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Cancel Agent Workflow Execution
         /// </summary>
         /// <remarks>
-        /// Stop a run that is still in flight.
+        /// Stop a run that is still in flight.  A draft run always executes in test mode, so &#x60;&#x60;source&#x3D;draft&#x60;&#x60; looks for it there even from a Live mode console session, which is where the Test panel&#39;s Draft switch runs it.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="executionId"></param>
+        /// <param name="source"> (optional, default to published)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkflowExecutionOut)</returns>
-        System.Threading.Tasks.Task<ApiResponse<WorkflowExecutionOut>> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfoAsync(Guid agentId, Guid executionId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<WorkflowExecutionOut>> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfoAsync(Guid agentId, Guid executionId, string source = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Estimate Agent Workflow
         /// </summary>
@@ -1086,30 +1090,32 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Cancel Agent Workflow Execution Stop a run that is still in flight.
+        /// Cancel Agent Workflow Execution Stop a run that is still in flight.  A draft run always executes in test mode, so &#x60;&#x60;source&#x3D;draft&#x60;&#x60; looks for it there even from a Live mode console session, which is where the Test panel&#39;s Draft switch runs it.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="executionId"></param>
+        /// <param name="source"> (optional, default to published)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>WorkflowExecutionOut</returns>
-        public WorkflowExecutionOut CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPost(Guid agentId, Guid executionId, string authorization = default, string xApiKey = default)
+        public WorkflowExecutionOut CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPost(Guid agentId, Guid executionId, string source = default, string authorization = default, string xApiKey = default)
         {
-            HiroAi.Client.ApiResponse<WorkflowExecutionOut> localVarResponse = CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfo(agentId, executionId, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<WorkflowExecutionOut> localVarResponse = CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfo(agentId, executionId, source, authorization, xApiKey);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Cancel Agent Workflow Execution Stop a run that is still in flight.
+        /// Cancel Agent Workflow Execution Stop a run that is still in flight.  A draft run always executes in test mode, so &#x60;&#x60;source&#x3D;draft&#x60;&#x60; looks for it there even from a Live mode console session, which is where the Test panel&#39;s Draft switch runs it.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="executionId"></param>
+        /// <param name="source"> (optional, default to published)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of WorkflowExecutionOut</returns>
-        public HiroAi.Client.ApiResponse<WorkflowExecutionOut> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfo(Guid agentId, Guid executionId, string authorization = default, string xApiKey = default)
+        public HiroAi.Client.ApiResponse<WorkflowExecutionOut> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfo(Guid agentId, Guid executionId, string source = default, string authorization = default, string xApiKey = default)
         {
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -1129,6 +1135,10 @@ namespace HiroAi.Api
 
             localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
             localVarRequestOptions.PathParameters.Add("execution_id", HiroAi.Client.ClientUtils.ParameterToString(executionId)); // path parameter
+            if (source != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "source", source));
+            }
             if (authorization != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
@@ -1158,32 +1168,34 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Cancel Agent Workflow Execution Stop a run that is still in flight.
+        /// Cancel Agent Workflow Execution Stop a run that is still in flight.  A draft run always executes in test mode, so &#x60;&#x60;source&#x3D;draft&#x60;&#x60; looks for it there even from a Live mode console session, which is where the Test panel&#39;s Draft switch runs it.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="executionId"></param>
+        /// <param name="source"> (optional, default to published)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WorkflowExecutionOut</returns>
-        public async System.Threading.Tasks.Task<WorkflowExecutionOut> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostAsync(Guid agentId, Guid executionId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<WorkflowExecutionOut> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostAsync(Guid agentId, Guid executionId, string source = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<WorkflowExecutionOut> localVarResponse = await CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfoAsync(agentId, executionId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<WorkflowExecutionOut> localVarResponse = await CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfoAsync(agentId, executionId, source, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Cancel Agent Workflow Execution Stop a run that is still in flight.
+        /// Cancel Agent Workflow Execution Stop a run that is still in flight.  A draft run always executes in test mode, so &#x60;&#x60;source&#x3D;draft&#x60;&#x60; looks for it there even from a Live mode console session, which is where the Test panel&#39;s Draft switch runs it.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
         /// <param name="executionId"></param>
+        /// <param name="source"> (optional, default to published)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkflowExecutionOut)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<WorkflowExecutionOut>> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfoAsync(Guid agentId, Guid executionId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<WorkflowExecutionOut>> CancelAgentWorkflowExecutionV1AgentsAgentIdWorkflowExecutionsExecutionIdCancelPostWithHttpInfoAsync(Guid agentId, Guid executionId, string source = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -1205,6 +1217,10 @@ namespace HiroAi.Api
 
             localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
             localVarRequestOptions.PathParameters.Add("execution_id", HiroAi.Client.ClientUtils.ParameterToString(executionId)); // path parameter
+            if (source != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "source", source));
+            }
             if (authorization != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter

@@ -33,6 +33,31 @@ namespace HiroAi.Model
     public partial class AgentLessonOut : IValidatableObject
     {
         /// <summary>
+        /// Defines Confirmation
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum ConfirmationEnum
+        {
+            /// <summary>
+            /// Enum Confirmed for value: confirmed
+            /// </summary>
+            [EnumMember(Value = "confirmed")]
+            Confirmed = 1,
+
+            /// <summary>
+            /// Enum NotConfirmed for value: not_confirmed
+            /// </summary>
+            [EnumMember(Value = "not_confirmed")]
+            NotConfirmed = 2
+        }
+
+
+        /// <summary>
+        /// Gets or Sets Confirmation
+        /// </summary>
+        [DataMember(Name = "confirmation", EmitDefaultValue = true)]
+        public ConfirmationEnum? Confirmation { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="AgentLessonOut" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -68,7 +93,13 @@ namespace HiroAi.Model
         /// <param name="pinned">pinned (default to false).</param>
         /// <param name="retiredReason">retiredReason.</param>
         /// <param name="appliedBy">appliedBy.</param>
-        public AgentLessonOut(Guid id = default, Guid agentId = default, string title = default, string instruction = default, List<string> evidence = default, List<string> sourceRunIds = default, decimal confidence = default, string status = default, int revision = default, int? testedRevision = default, Dictionary<string, Object> testReport = default, DateTime? testedAt = default, DateTime? approvedAt = default, DateTime createdAt = default, DateTime updatedAt = default, string scope = @"agent", Guid? principalId = default, string source = @"person", Guid? sourceConversationId = default, string situation = default, int useCount = 0, DateTime? lastUsedAt = default, bool pinned = false, string retiredReason = default, string appliedBy = default)
+        /// <param name="timesUsed">timesUsed (default to 0).</param>
+        /// <param name="lastLoadedAt">lastLoadedAt.</param>
+        /// <param name="confirmation">confirmation.</param>
+        /// <param name="confirmedAt">confirmedAt.</param>
+        /// <param name="confirmationTestRunId">confirmationTestRunId.</param>
+        /// <param name="confirmationTestId">confirmationTestId.</param>
+        public AgentLessonOut(Guid id = default, Guid agentId = default, string title = default, string instruction = default, List<string> evidence = default, List<string> sourceRunIds = default, decimal confidence = default, string status = default, int revision = default, int? testedRevision = default, Dictionary<string, Object> testReport = default, DateTime? testedAt = default, DateTime? approvedAt = default, DateTime createdAt = default, DateTime updatedAt = default, string scope = @"agent", Guid? principalId = default, string source = @"person", Guid? sourceConversationId = default, string situation = default, int useCount = 0, DateTime? lastUsedAt = default, bool pinned = false, string retiredReason = default, string appliedBy = default, int timesUsed = 0, DateTime? lastLoadedAt = default, ConfirmationEnum? confirmation = default, DateTime? confirmedAt = default, Guid? confirmationTestRunId = default, Guid? confirmationTestId = default)
         {
             this.Id = id;
             this.AgentId = agentId;
@@ -142,6 +173,12 @@ namespace HiroAi.Model
             this.Pinned = pinned;
             this.RetiredReason = retiredReason;
             this.AppliedBy = appliedBy;
+            this.TimesUsed = timesUsed;
+            this.LastLoadedAt = lastLoadedAt;
+            this.Confirmation = confirmation;
+            this.ConfirmedAt = confirmedAt;
+            this.ConfirmationTestRunId = confirmationTestRunId;
+            this.ConfirmationTestId = confirmationTestId;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -297,6 +334,36 @@ namespace HiroAi.Model
         public string AppliedBy { get; set; }
 
         /// <summary>
+        /// Gets or Sets TimesUsed
+        /// </summary>
+        [DataMember(Name = "times_used", EmitDefaultValue = false)]
+        public int TimesUsed { get; set; }
+
+        /// <summary>
+        /// Gets or Sets LastLoadedAt
+        /// </summary>
+        [DataMember(Name = "last_loaded_at", EmitDefaultValue = true)]
+        public DateTime? LastLoadedAt { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ConfirmedAt
+        /// </summary>
+        [DataMember(Name = "confirmed_at", EmitDefaultValue = true)]
+        public DateTime? ConfirmedAt { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ConfirmationTestRunId
+        /// </summary>
+        [DataMember(Name = "confirmation_test_run_id", EmitDefaultValue = true)]
+        public Guid? ConfirmationTestRunId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ConfirmationTestId
+        /// </summary>
+        [DataMember(Name = "confirmation_test_id", EmitDefaultValue = true)]
+        public Guid? ConfirmationTestId { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -335,6 +402,12 @@ namespace HiroAi.Model
             sb.Append("  Pinned: ").Append(Pinned).Append("\n");
             sb.Append("  RetiredReason: ").Append(RetiredReason).Append("\n");
             sb.Append("  AppliedBy: ").Append(AppliedBy).Append("\n");
+            sb.Append("  TimesUsed: ").Append(TimesUsed).Append("\n");
+            sb.Append("  LastLoadedAt: ").Append(LastLoadedAt).Append("\n");
+            sb.Append("  Confirmation: ").Append(Confirmation).Append("\n");
+            sb.Append("  ConfirmedAt: ").Append(ConfirmedAt).Append("\n");
+            sb.Append("  ConfirmationTestRunId: ").Append(ConfirmationTestRunId).Append("\n");
+            sb.Append("  ConfirmationTestId: ").Append(ConfirmationTestId).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

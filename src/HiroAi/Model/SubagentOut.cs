@@ -33,6 +33,37 @@ namespace HiroAi.Model
     public partial class SubagentOut : IValidatableObject
     {
         /// <summary>
+        /// Defines DraftChange
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum DraftChangeEnum
+        {
+            /// <summary>
+            /// Enum Added for value: added
+            /// </summary>
+            [EnumMember(Value = "added")]
+            Added = 1,
+
+            /// <summary>
+            /// Enum Changed for value: changed
+            /// </summary>
+            [EnumMember(Value = "changed")]
+            Changed = 2,
+
+            /// <summary>
+            /// Enum Removed for value: removed
+            /// </summary>
+            [EnumMember(Value = "removed")]
+            Removed = 3
+        }
+
+
+        /// <summary>
+        /// Gets or Sets DraftChange
+        /// </summary>
+        [DataMember(Name = "draft_change", EmitDefaultValue = true)]
+        public DraftChangeEnum? DraftChange { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="SubagentOut" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -54,7 +85,8 @@ namespace HiroAi.Model
         /// <param name="revision">revision (default to 1).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public SubagentOut(Guid id = default, Guid agentId = default, string name = default, string description = default, string systemPrompt = default, List<string> tools = default, bool isActive = default, Guid? modelProfileId = default, int revision = 1, DateTime createdAt = default, DateTime updatedAt = default)
+        /// <param name="draftChange">draftChange.</param>
+        public SubagentOut(Guid id = default, Guid agentId = default, string name = default, string description = default, string systemPrompt = default, List<string> tools = default, bool isActive = default, Guid? modelProfileId = default, int revision = 1, DateTime createdAt = default, DateTime updatedAt = default, DraftChangeEnum? draftChange = default)
         {
             this.Id = id;
             this.AgentId = agentId;
@@ -87,6 +119,7 @@ namespace HiroAi.Model
             this.UpdatedAt = updatedAt;
             this.ModelProfileId = modelProfileId;
             this.Revision = revision;
+            this.DraftChange = draftChange;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -181,6 +214,7 @@ namespace HiroAi.Model
             sb.Append("  Revision: ").Append(Revision).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
+            sb.Append("  DraftChange: ").Append(DraftChange).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

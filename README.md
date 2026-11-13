@@ -100,14 +100,15 @@ compilation has ever been exercised, and even that not for every change.
 
 This repo is standalone — it does not sit inside `hiro-ai-api`'s checkout, so
 `openapi.json` here is a **vendored, committed copy**, not read live from a sibling.
-Refresh it from a `hiro-ai-api` checkout first:
+Export it from the `staging` branch of a `hiro-ai-api` checkout first. Don't copy
+`hiro-ai-api`'s committed `sdks/openapi.json`: it can lag the source by weeks.
 
 ```sh
-# In hiro-ai-api:
-uv sync --extra dev --frozen
-uv run python scripts/export_sdk_openapi.py
-# Then copy the result into this repo:
-cp sdks/openapi.json /path/to/hiro-ai-sdk-csharp/openapi.json
+# In hiro-ai-api, on staging, from Linux or WSL (the API imports the Linux-only
+# `resource` module). --all-extras pulls in langchain, which the export imports.
+# The private hiro-agent-sdk dependency needs GitHub credentials. PYTHONPATH=. lets the
+# export load tests/test_sdk_coverage.py, which imports tests.monorepo.
+PYTHONPATH=. uv run --all-extras python scripts/export_sdk_openapi.py --output /path/to/hiro-ai-sdk-csharp/openapi.json
 ```
 
 Then run these commands from this directory (Python 3.12+, Java 11+, .NET SDK 10 for
@@ -141,8 +142,10 @@ not linger after regeneration. Put manual extensions outside that file list.
 
 The same run also mirrors `Api`/`Model`/`Client`/`Streaming` into `unity/Runtime/Generated/`
 (`mirror_unity_package()` in this script), deleting stale mirrored files the same
-way, so the Unity package can never drift from `src/HiroAi`. Nothing under `unity/`
-needs a separate regeneration step.
+way, so the Unity package can never drift from `src/HiroAi`, and writes a `.meta` for
+every new mirrored `.cs` file and folder (`write_missing_unity_metas()`), keeping existing
+GUIDs. Unity silently ignores a file without one — see `unity/README.md`. Hand-written `*.Streaming.cs` files
+live in `src/HiroAi` and are mirrored the same way.
 
 ## Streaming
 
@@ -184,6 +187,9 @@ The other SSE endpoints have hand-written companions that yield raw
 | `GET /v1/agents/{agent_id}/events/stream` | `AgentEventsApi.StreamAgentEventsAsync` |
 
 The ledger, presence, dev-space change and event streams stay open until cancelled, so pass a `CancellationToken`.
+In Unity they are also cut off after `Configuration.Timeout` (100 s by default), which
+`UnityWebRequestClient` applies to the whole request; raise it for those calls.
+Both transports send a GET when a streamed call has no body and a POST when it has one.
 
 ## Agent signals (Dojo S1–S7)
 
@@ -256,7 +262,6 @@ budget adds a `budget.warning` at level `hard`, and a workspace pause an `incide
 the company stream.
 
 `GET /v1/billing/summary` (`BillingApi`) answers a console session only; an API key gets 403.
-Both transports send a GET when a streamed call has no body and a POST when it has one.
 
 ## Validation and limits
 
@@ -267,14 +272,13 @@ cancellation and replacing the default transport through interfaces.
 
 Coverage proves request reachability, not every server-side business validation or
 response variant. Probes use synthetic request bodies and make no network calls, and
-none of them exercise `StreamChatCompletionsAsync` — that path is proven separately, by a real network call against the live API (see
-"Streaming" above); the coverage gate itself only checks that `/v1/chat/completions`
-is reachable at all, via its generated buffered method. The other streaming wrappers are
-checked against a fake HTTP handler for verb, path, auth and frame parsing.
+none of them exercise `StreamChatCompletionsAsync`; the coverage gate only checks that
+`/v1/chat/completions` is reachable through its generated buffered method. The other
+streaming wrappers are checked against a fake HTTP handler for verb, path, auth and frame
+parsing. No streaming wrapper is exercised against a live API by these tests.
 Do not treat the full `AgentOut` response as a restricted public agent view.
 
-`hiro-ai-api`'s own `tests/test_sdk_coverage.py` gate (Linux/WSL) still lists this
-package's `coverage.json` in its manifest, but no longer has a local copy of it to
-read now that this repo is standalone — that check will fail there until a sync step
-between the two repos exists. This repo's own coverage validation (above,
-`HiroAi.CoverageTests.csproj`) is authoritative for now.
+`hiro-ai-api`'s own `tests/test_sdk_coverage.py` gate still lists this package's
+`coverage.json`, but skips the C# case when that file is not checked out there, which
+is the normal state now that this repo is standalone. This repo's own coverage
+validation (above, `HiroAi.CoverageTests.csproj`) is authoritative.
