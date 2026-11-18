@@ -46,7 +46,8 @@ namespace HiroAi.Model
         /// <param name="planId">planId (required).</param>
         /// <param name="items">items (required).</param>
         /// <param name="progress">progress (required).</param>
-        public TaskLedgerOut(Guid planId = default, List<LedgerStepOut> items = default, LedgerProgress progress = default)
+        /// <param name="costUsd">costUsd.</param>
+        public TaskLedgerOut(Guid planId = default, List<LedgerStepOut> items = default, LedgerProgress progress = default, decimal? costUsd = default)
         {
             this.PlanId = planId;
             // to ensure "items" is required (not null)
@@ -61,6 +62,7 @@ namespace HiroAi.Model
                 throw new ArgumentNullException("progress is a required property for TaskLedgerOut and cannot be null");
             }
             this.Progress = progress;
+            this.CostUsd = costUsd;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -83,6 +85,12 @@ namespace HiroAi.Model
         public LedgerProgress Progress { get; set; }
 
         /// <summary>
+        /// Gets or Sets CostUsd
+        /// </summary>
+        [DataMember(Name = "cost_usd", EmitDefaultValue = true)]
+        public decimal? CostUsd { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -99,6 +107,7 @@ namespace HiroAi.Model
             sb.Append("  PlanId: ").Append(PlanId).Append("\n");
             sb.Append("  Items: ").Append(Items).Append("\n");
             sb.Append("  Progress: ").Append(Progress).Append("\n");
+            sb.Append("  CostUsd: ").Append(CostUsd).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

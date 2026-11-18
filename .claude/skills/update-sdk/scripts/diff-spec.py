@@ -36,6 +36,20 @@ for key in changed:
     fields = sorted(f for f in new_ops[key].keys() | old_ops[key].keys() if new_ops[key].get(f) != old_ops[key].get(f))
     print(f"  CHANGED {key[0]} {key[1]}: {', '.join(fields)}")
 
+# Models change without any operation changing (a new optional field, say).
+old_models, new_models = old["components"]["schemas"], new["components"]["schemas"]
+models = {
+    "ADDED": sorted(new_models.keys() - old_models.keys()),
+    "REMOVED": sorted(old_models.keys() - new_models.keys()),
+    "CHANGED": sorted(k for k in new_models.keys() & old_models.keys() if new_models[k] != old_models[k]),
+}
+print(f"Models: {len(models['ADDED'])} added, {len(models['REMOVED'])} removed, {len(models['CHANGED'])} changed")
+for label, names in models.items():
+    for name in names:
+        print(f"  {label} model {name}")
+if old == new:
+    print("Spec unchanged: nothing to update.")
+
 # Every path string a hand-written wrapper streams from.
 wrapped = {}
 for file in sorted((root / "src" / "HiroAi").rglob("*.Streaming.cs")):

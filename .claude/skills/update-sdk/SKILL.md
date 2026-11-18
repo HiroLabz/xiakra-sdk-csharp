@@ -34,8 +34,9 @@ bash .claude/skills/update-sdk/scripts/export-spec.sh main     # or a branch the
 ```
 
 It exports from a temporary worktree of `hiro-ai-api`, prints `Source: <branch> <commit>` and
-the report, then replaces `openapi.json`. Done when the report prints. A report of `0 added,
-0 removed, 0 changed` means nothing to update: say so and stop.
+the report, then replaces `openapi.json`. Done when the report prints. Only a report ending in
+`Spec unchanged` means nothing to update: say so and stop. Model changes alone still need steps
+2-7, and every REMOVED model goes to step 5.
 
 ### 2. Regenerate
 

@@ -288,10 +288,11 @@ namespace HiroAi.Model
         /// <param name="openByDefault">openByDefault (default to false).</param>
         /// <param name="showSources">showSources (default to true).</param>
         /// <param name="product">product (required).</param>
+        /// <param name="agentName">agentName.</param>
         /// <param name="chatWebSearchDefault">chatWebSearchDefault (default to false).</param>
         /// <param name="webSearchAvailable">webSearchAvailable (default to false).</param>
         /// <param name="attachments">attachments.</param>
-        public WidgetBootConfig(string primaryColor = default, string accentColor = default, ThemeEnum? theme = ThemeEnum.Auto, string logoUrl = default, string avatarUrl = default, CornerStyleEnum? cornerStyle = CornerStyleEnum.Rounded, FontEnum? font = FontEnum.System, LauncherIconEnum? launcherIcon = LauncherIconEnum.Chat, LauncherStyleEnum? launcherStyle = LauncherStyleEnum.Icon, string launcherLabel = default, string launcherColor = default, LauncherSizeEnum? launcherSize = LauncherSizeEnum.Medium, LauncherPositionEnum? launcherPosition = LauncherPositionEnum.Right, int launcherOffsetX = 24, int launcherOffsetY = 24, string welcomeMessage = default, List<WidgetShortcut> shortcuts = default, List<WidgetCommand> commands = default, bool widgetCommandsEnabled = true, bool shareCommandsEnabled = true, bool widgetAttachmentsEnabled = false, bool shareAttachmentsEnabled = true, string headerTitle = default, string headerSubtitle = default, Dictionary<string, string> localeOverrides = default, bool openByDefault = false, bool showSources = true, string product = default, bool chatWebSearchDefault = false, bool webSearchAvailable = false, SharePageAttachments attachments = default)
+        public WidgetBootConfig(string primaryColor = default, string accentColor = default, ThemeEnum? theme = ThemeEnum.Auto, string logoUrl = default, string avatarUrl = default, CornerStyleEnum? cornerStyle = CornerStyleEnum.Rounded, FontEnum? font = FontEnum.System, LauncherIconEnum? launcherIcon = LauncherIconEnum.Chat, LauncherStyleEnum? launcherStyle = LauncherStyleEnum.Icon, string launcherLabel = default, string launcherColor = default, LauncherSizeEnum? launcherSize = LauncherSizeEnum.Medium, LauncherPositionEnum? launcherPosition = LauncherPositionEnum.Right, int launcherOffsetX = 24, int launcherOffsetY = 24, string welcomeMessage = default, List<WidgetShortcut> shortcuts = default, List<WidgetCommand> commands = default, bool widgetCommandsEnabled = true, bool shareCommandsEnabled = true, bool widgetAttachmentsEnabled = false, bool shareAttachmentsEnabled = true, string headerTitle = default, string headerSubtitle = default, Dictionary<string, string> localeOverrides = default, bool openByDefault = false, bool showSources = true, string product = default, string agentName = default, bool chatWebSearchDefault = false, bool webSearchAvailable = false, SharePageAttachments attachments = default)
         {
             // to ensure "product" is required (not null)
             if (product == null)
@@ -326,6 +327,7 @@ namespace HiroAi.Model
             this.LocaleOverrides = localeOverrides;
             this.OpenByDefault = openByDefault;
             this.ShowSources = showSources;
+            this.AgentName = agentName;
             this.ChatWebSearchDefault = chatWebSearchDefault;
             this.WebSearchAvailable = webSearchAvailable;
             this.Attachments = attachments;
@@ -459,6 +461,12 @@ namespace HiroAi.Model
         public string Product { get; set; }
 
         /// <summary>
+        /// Gets or Sets AgentName
+        /// </summary>
+        [DataMember(Name = "agent_name", EmitDefaultValue = true)]
+        public string AgentName { get; set; }
+
+        /// <summary>
         /// Gets or Sets ChatWebSearchDefault
         /// </summary>
         [DataMember(Name = "chat_web_search_default", EmitDefaultValue = true)]
@@ -518,6 +526,7 @@ namespace HiroAi.Model
             sb.Append("  OpenByDefault: ").Append(OpenByDefault).Append("\n");
             sb.Append("  ShowSources: ").Append(ShowSources).Append("\n");
             sb.Append("  Product: ").Append(Product).Append("\n");
+            sb.Append("  AgentName: ").Append(AgentName).Append("\n");
             sb.Append("  ChatWebSearchDefault: ").Append(ChatWebSearchDefault).Append("\n");
             sb.Append("  WebSearchAvailable: ").Append(WebSearchAvailable).Append("\n");
             sb.Append("  Attachments: ").Append(Attachments).Append("\n");

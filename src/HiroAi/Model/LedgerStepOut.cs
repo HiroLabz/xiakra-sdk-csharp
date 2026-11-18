@@ -58,7 +58,8 @@ namespace HiroAi.Model
         /// <param name="lastError">lastError.</param>
         /// <param name="result">result.</param>
         /// <param name="lastRunId">lastRunId.</param>
-        public LedgerStepOut(Guid id = default, Guid planId = default, Guid agentId = default, int stepIndex = default, LedgerStatus status = default, int attempts = default, string lastError = default, Dictionary<string, Object> result = default, Guid? lastRunId = default)
+        /// <param name="costUsd">costUsd.</param>
+        public LedgerStepOut(Guid id = default, Guid planId = default, Guid agentId = default, int stepIndex = default, LedgerStatus status = default, int attempts = default, string lastError = default, Dictionary<string, Object> result = default, Guid? lastRunId = default, decimal? costUsd = default)
         {
             this.Id = id;
             this.PlanId = planId;
@@ -69,6 +70,7 @@ namespace HiroAi.Model
             this.LastError = lastError;
             this.Result = result;
             this.LastRunId = lastRunId;
+            this.CostUsd = costUsd;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -121,6 +123,12 @@ namespace HiroAi.Model
         public Guid? LastRunId { get; set; }
 
         /// <summary>
+        /// Gets or Sets CostUsd
+        /// </summary>
+        [DataMember(Name = "cost_usd", EmitDefaultValue = true)]
+        public decimal? CostUsd { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -143,6 +151,7 @@ namespace HiroAi.Model
             sb.Append("  LastError: ").Append(LastError).Append("\n");
             sb.Append("  Result: ").Append(Result).Append("\n");
             sb.Append("  LastRunId: ").Append(LastRunId).Append("\n");
+            sb.Append("  CostUsd: ").Append(CostUsd).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

@@ -85,7 +85,13 @@ namespace HiroAi.Model
         /// Enum CheckCriteria for value: check_criteria
         /// </summary>
         [EnumMember(Value = "check_criteria")]
-        CheckCriteria = 9
+        CheckCriteria = 9,
+
+        /// <summary>
+        /// Enum AgentIdentity for value: agent_identity
+        /// </summary>
+        [EnumMember(Value = "agent_identity")]
+        AgentIdentity = 10
     }
 
 }

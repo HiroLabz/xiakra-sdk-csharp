@@ -92933,6 +92933,17 @@
               }
             ],
             "title": "Last Run Id"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
           }
         },
         "type": "object",
@@ -102172,6 +102183,17 @@
             },
             "type": "array",
             "title": "Languages"
+          },
+          "sample_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Url"
           }
         },
         "type": "object",
@@ -102180,7 +102202,7 @@
           "name"
         ],
         "title": "NiruVoiceOut",
-        "description": "One voice Niru can speak with."
+        "description": "One voice Niru can speak with; ``sample_url`` is the provider's public preview clip.\n\nNiru sends ``sample_url`` for the voices of its ElevenLabs account (null for its catalog\nvoices, whose samples the console ships), so the console's pickers can play them."
       },
       "NiruWatchOut": {
         "properties": {
@@ -109612,6 +109634,23 @@
         "title": "PortalSessionOut",
         "description": "The hosted Stripe Customer Portal URL to redirect the browser to."
       },
+      "PortalSessionRequest": {
+        "properties": {
+          "tier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanTier"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "PortalSessionRequest",
+        "description": "Open the Customer Portal; name ``tier`` to open it on confirming that plan change."
+      },
       "PracticeSummaryOut": {
         "properties": {
           "passed": {
@@ -113658,9 +113697,7 @@
           "first_name": {
             "anyOf": [
               {
-                "type": "string",
-                "maxLength": 100,
-                "minLength": 1
+                "type": "string"
               },
               {
                 "type": "null"
@@ -113672,9 +113709,7 @@
           "last_name": {
             "anyOf": [
               {
-                "type": "string",
-                "maxLength": 100,
-                "minLength": 1
+                "type": "string"
               },
               {
                 "type": "null"
@@ -128528,6 +128563,17 @@
           },
           "progress": {
             "$ref": "#/components/schemas/LedgerProgress"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
           }
         },
         "type": "object",
@@ -135685,7 +135731,8 @@
           "description",
           "lesson_instruction",
           "lesson_evidence",
-          "check_criteria"
+          "check_criteria",
+          "agent_identity"
         ],
         "title": "WandGenerationType",
         "description": "The form fields the wand can fill (Sim's ``GenerationType``, trimmed to ours)."
@@ -136229,6 +136276,17 @@
           "product": {
             "type": "string",
             "title": "Product"
+          },
+          "agent_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Name"
           },
           "chat_web_search_default": {
             "type": "boolean",
