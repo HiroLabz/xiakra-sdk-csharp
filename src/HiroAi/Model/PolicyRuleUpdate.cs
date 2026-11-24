@@ -36,7 +36,7 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Outcome
         /// </summary>
-        [DataMember(Name = "outcome", EmitDefaultValue = true)]
+        [DataMember(Name = "outcome", EmitDefaultValue = false)]
         public PolicyOutcome? Outcome { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="PolicyRuleUpdate" /> class.
@@ -61,31 +61,31 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets ToolPattern
         /// </summary>
-        [DataMember(Name = "tool_pattern", EmitDefaultValue = true)]
+        [DataMember(Name = "tool_pattern", EmitDefaultValue = false)]
         public string ToolPattern { get; set; }
 
         /// <summary>
         /// Gets or Sets PermissionClasses
         /// </summary>
-        [DataMember(Name = "permission_classes", EmitDefaultValue = true)]
+        [DataMember(Name = "permission_classes", EmitDefaultValue = false)]
         public List<PermissionClass> PermissionClasses { get; set; }
 
         /// <summary>
         /// Gets or Sets Conditions
         /// </summary>
-        [DataMember(Name = "conditions", EmitDefaultValue = true)]
+        [DataMember(Name = "conditions", EmitDefaultValue = false)]
         public List<ConditionIn> Conditions { get; set; }
 
         /// <summary>
         /// Gets or Sets Enabled
         /// </summary>
-        [DataMember(Name = "enabled", EmitDefaultValue = true)]
+        [DataMember(Name = "enabled", EmitDefaultValue = false)]
         public bool? Enabled { get; set; }
 
         /// <summary>

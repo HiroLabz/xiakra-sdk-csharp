@@ -36,7 +36,7 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets ReasoningEffort
         /// </summary>
-        [DataMember(Name = "reasoning_effort", EmitDefaultValue = true)]
+        [DataMember(Name = "reasoning_effort", EmitDefaultValue = false)]
         public ReasoningEffort? ReasoningEffort { get; set; }
         /// <summary>
         /// Defines Harness
@@ -67,7 +67,7 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Harness
         /// </summary>
-        [DataMember(Name = "harness", EmitDefaultValue = true)]
+        [DataMember(Name = "harness", EmitDefaultValue = false)]
         public HarnessEnum? Harness { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelProfileUpdate" /> class.
@@ -98,43 +98,43 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Provider
         /// </summary>
-        [DataMember(Name = "provider", EmitDefaultValue = true)]
+        [DataMember(Name = "provider", EmitDefaultValue = false)]
         public string Provider { get; set; }
 
         /// <summary>
         /// Gets or Sets Model
         /// </summary>
-        [DataMember(Name = "model", EmitDefaultValue = true)]
+        [DataMember(Name = "model", EmitDefaultValue = false)]
         public string Model { get; set; }
 
         /// <summary>
         /// Gets or Sets Temperature
         /// </summary>
-        [DataMember(Name = "temperature", EmitDefaultValue = true)]
+        [DataMember(Name = "temperature", EmitDefaultValue = false)]
         public decimal? Temperature { get; set; }
 
         /// <summary>
         /// Gets or Sets ApiKey
         /// </summary>
-        [DataMember(Name = "api_key", EmitDefaultValue = true)]
+        [DataMember(Name = "api_key", EmitDefaultValue = false)]
         public string ApiKey { get; set; }
 
         /// <summary>
         /// Gets or Sets ApiBase
         /// </summary>
-        [DataMember(Name = "api_base", EmitDefaultValue = true)]
+        [DataMember(Name = "api_base", EmitDefaultValue = false)]
         public string ApiBase { get; set; }
 
         /// <summary>
         /// Gets or Sets FallbackModels
         /// </summary>
-        [DataMember(Name = "fallback_models", EmitDefaultValue = true)]
+        [DataMember(Name = "fallback_models", EmitDefaultValue = false)]
         public List<string> FallbackModels { get; set; }
 
         /// <summary>

@@ -38,8 +38,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
-        /// <returns>Object</returns>
-        Object ChatCompletionsV1ChatCompletionsPost(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default);
+        /// <returns>ChatCompletionResponse</returns>
+        ChatCompletionResponse ChatCompletionsV1ChatCompletionsPost(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default);
 
         /// <summary>
         /// Chat Completions
@@ -52,8 +52,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
-        /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> ChatCompletionsV1ChatCompletionsPostWithHttpInfo(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default);
+        /// <returns>ApiResponse of ChatCompletionResponse</returns>
+        ApiResponse<ChatCompletionResponse> ChatCompletionsV1ChatCompletionsPostWithHttpInfo(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default);
         /// <summary>
         /// List Models
         /// </summary>
@@ -98,8 +98,8 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> ChatCompletionsV1ChatCompletionsPostAsync(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ChatCompletionResponse</returns>
+        System.Threading.Tasks.Task<ChatCompletionResponse> ChatCompletionsV1ChatCompletionsPostAsync(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Chat Completions
@@ -113,8 +113,8 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ChatCompletionsV1ChatCompletionsPostWithHttpInfoAsync(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (ChatCompletionResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ChatCompletionResponse>> ChatCompletionsV1ChatCompletionsPostWithHttpInfoAsync(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Models
         /// </summary>
@@ -361,10 +361,10 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
-        /// <returns>Object</returns>
-        public Object ChatCompletionsV1ChatCompletionsPost(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default)
+        /// <returns>ChatCompletionResponse</returns>
+        public ChatCompletionResponse ChatCompletionsV1ChatCompletionsPost(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default)
         {
-            HiroAi.Client.ApiResponse<Object> localVarResponse = ChatCompletionsV1ChatCompletionsPostWithHttpInfo(chatCompletionRequest, authorization, xApiKey, idempotencyKey);
+            HiroAi.Client.ApiResponse<ChatCompletionResponse> localVarResponse = ChatCompletionsV1ChatCompletionsPostWithHttpInfo(chatCompletionRequest, authorization, xApiKey, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -376,8 +376,8 @@ namespace HiroAi.Api
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
-        /// <returns>ApiResponse of Object</returns>
-        public HiroAi.Client.ApiResponse<Object> ChatCompletionsV1ChatCompletionsPostWithHttpInfo(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default)
+        /// <returns>ApiResponse of ChatCompletionResponse</returns>
+        public HiroAi.Client.ApiResponse<ChatCompletionResponse> ChatCompletionsV1ChatCompletionsPostWithHttpInfo(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default)
         {
             // verify the required parameter 'chatCompletionRequest' is set
             if (chatCompletionRequest == null)
@@ -422,7 +422,7 @@ namespace HiroAi.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Object>("/v1/chat/completions", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ChatCompletionResponse>("/v1/chat/completions", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -442,10 +442,10 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> ChatCompletionsV1ChatCompletionsPostAsync(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ChatCompletionResponse</returns>
+        public async System.Threading.Tasks.Task<ChatCompletionResponse> ChatCompletionsV1ChatCompletionsPostAsync(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<Object> localVarResponse = await ChatCompletionsV1ChatCompletionsPostWithHttpInfoAsync(chatCompletionRequest, authorization, xApiKey, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<ChatCompletionResponse> localVarResponse = await ChatCompletionsV1ChatCompletionsPostWithHttpInfoAsync(chatCompletionRequest, authorization, xApiKey, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -458,8 +458,8 @@ namespace HiroAi.Api
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="idempotencyKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<Object>> ChatCompletionsV1ChatCompletionsPostWithHttpInfoAsync(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ChatCompletionResponse)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<ChatCompletionResponse>> ChatCompletionsV1ChatCompletionsPostWithHttpInfoAsync(ChatCompletionRequest chatCompletionRequest, string authorization = default, string xApiKey = default, string idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'chatCompletionRequest' is set
             if (chatCompletionRequest == null)
@@ -507,7 +507,7 @@ namespace HiroAi.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Object>("/v1/chat/completions", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ChatCompletionResponse>("/v1/chat/completions", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

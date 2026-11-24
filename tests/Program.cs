@@ -113,6 +113,7 @@ await foreach (var _ in agentEvents.StreamAgentEventsAsync(Guid.Empty, lastEvent
 Assert(recorder.Last!.Method == "GET" && recorder.Last.Path == "/v1/agents/*/events/stream", "Agent events stream");
 
 var signalChecks = await SignalTests.RunAsync(recorder, http, configuration);
+var contractChecks = await ContractTests.RunAsync(recorder, http, configuration);
 
 var manifest = JsonSerializer.Serialize(new
 {
@@ -125,7 +126,7 @@ if (System.Environment.GetEnvironmentVariable("UPDATE_SDK_COVERAGE") == "1")
 else
     Assert(File.Exists(manifestPath) && File.ReadAllText(manifestPath).Replace("\r\n", "\n") == manifest,
         "Coverage is stale. Run UPDATE_SDK_COVERAGE=1 dotnet run --project tests/HiroAi.CoverageTests.csproj");
-Console.WriteLine($"PASS: {methods} generated methods; {expected.Count} operations; {recorder.Operations.Select(o => o[(o.IndexOf(' ') + 1)..]).Distinct().Count()} paths; response/auth/error/cancellation checks; {signalChecks} signal/error-code checks.");
+Console.WriteLine($"PASS: {methods} generated methods; {expected.Count} operations; {recorder.Operations.Select(o => o[(o.IndexOf(' ') + 1)..]).Distinct().Count()} paths; response/auth/error/cancellation checks; {signalChecks} signal/error-code checks; {contractChecks} chat/PATCH/sign-in contract checks.");
 
 static string NormalizeTemplate(string path) => string.Join("/", path.Split('/').Select(p => p.StartsWith('{') && p.EndsWith('}') ? "*" : p));
 static void Assert(bool condition, string message) { if (!condition) throw new Exception(message); }

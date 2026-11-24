@@ -36,13 +36,13 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets EventType
         /// </summary>
-        [DataMember(Name = "event_type", EmitDefaultValue = true)]
+        [DataMember(Name = "event_type", EmitDefaultValue = false)]
         public AlertEventType? EventType { get; set; }
 
         /// <summary>
         /// Gets or Sets Destination
         /// </summary>
-        [DataMember(Name = "destination", EmitDefaultValue = true)]
+        [DataMember(Name = "destination", EmitDefaultValue = false)]
         public AlertDestination? Destination { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="AlertRuleUpdate" /> class.
@@ -72,43 +72,43 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets AgentId
         /// </summary>
-        [DataMember(Name = "agent_id", EmitDefaultValue = true)]
+        [DataMember(Name = "agent_id", EmitDefaultValue = false)]
         public Guid? AgentId { get; set; }
 
         /// <summary>
         /// Gets or Sets Events
         /// </summary>
-        [DataMember(Name = "events", EmitDefaultValue = true)]
+        [DataMember(Name = "events", EmitDefaultValue = false)]
         public List<AlertEventIn> Events { get; set; }
 
         /// <summary>
         /// Gets or Sets Config
         /// </summary>
-        [DataMember(Name = "config", EmitDefaultValue = true)]
+        [DataMember(Name = "config", EmitDefaultValue = false)]
         public Dictionary<string, decimal> Config { get; set; }
 
         /// <summary>
         /// Gets or Sets DestinationTarget
         /// </summary>
-        [DataMember(Name = "destination_target", EmitDefaultValue = true)]
+        [DataMember(Name = "destination_target", EmitDefaultValue = false)]
         public string DestinationTarget { get; set; }
 
         /// <summary>
         /// Gets or Sets DestinationConfig
         /// </summary>
-        [DataMember(Name = "destination_config", EmitDefaultValue = true)]
+        [DataMember(Name = "destination_config", EmitDefaultValue = false)]
         public DestinationConfigIn DestinationConfig { get; set; }
 
         /// <summary>
         /// Gets or Sets IsActive
         /// </summary>
-        [DataMember(Name = "is_active", EmitDefaultValue = true)]
+        [DataMember(Name = "is_active", EmitDefaultValue = false)]
         public bool? IsActive { get; set; }
 
         /// <summary>

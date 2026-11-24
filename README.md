@@ -265,8 +265,8 @@ the company stream.
 
 ## Validation and limits
 
-The recording transport exercises all 642 generated async operations and records
-474 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
+The recording transport exercises all 678 generated async operations and records
+508 paths. The manifest has no raw-only exemptions. Additional checks cover a bare
 agent array, full agent configuration decoding, bearer authentication, 401 errors,
 cancellation and replacing the default transport through interfaces.
 

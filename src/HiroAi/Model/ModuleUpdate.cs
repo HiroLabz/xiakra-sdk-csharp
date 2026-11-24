@@ -61,49 +61,49 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Key
         /// </summary>
-        [DataMember(Name = "key", EmitDefaultValue = true)]
+        [DataMember(Name = "key", EmitDefaultValue = false)]
         public string Key { get; set; }
 
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = true)]
+        [DataMember(Name = "description", EmitDefaultValue = false)]
         public string Description { get; set; }
 
         /// <summary>
         /// Gets or Sets Plugin
         /// </summary>
-        [DataMember(Name = "plugin", EmitDefaultValue = true)]
+        [DataMember(Name = "plugin", EmitDefaultValue = false)]
         public string Plugin { get; set; }
 
         /// <summary>
         /// Gets or Sets Stage2
         /// </summary>
-        [DataMember(Name = "stage2", EmitDefaultValue = true)]
+        [DataMember(Name = "stage2", EmitDefaultValue = false)]
         public bool? Stage2 { get; set; }
 
         /// <summary>
         /// Gets or Sets ModelAlias
         /// </summary>
-        [DataMember(Name = "model_alias", EmitDefaultValue = true)]
+        [DataMember(Name = "model_alias", EmitDefaultValue = false)]
         public string ModelAlias { get; set; }
 
         /// <summary>
         /// Gets or Sets Enabled
         /// </summary>
-        [DataMember(Name = "enabled", EmitDefaultValue = true)]
+        [DataMember(Name = "enabled", EmitDefaultValue = false)]
         public bool? Enabled { get; set; }
 
         /// <summary>
         /// Gets or Sets PromptFragment
         /// </summary>
-        [DataMember(Name = "prompt_fragment", EmitDefaultValue = true)]
+        [DataMember(Name = "prompt_fragment", EmitDefaultValue = false)]
         public string PromptFragment { get; set; }
 
         /// <summary>

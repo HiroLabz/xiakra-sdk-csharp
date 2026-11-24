@@ -36,7 +36,7 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Type
         /// </summary>
-        [DataMember(Name = "type", EmitDefaultValue = true)]
+        [DataMember(Name = "type", EmitDefaultValue = false)]
         public TableColumnType? Type { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColumnEdit" /> class.
@@ -55,13 +55,13 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Required
         /// </summary>
-        [DataMember(Name = "required", EmitDefaultValue = true)]
+        [DataMember(Name = "required", EmitDefaultValue = false)]
         public bool? Required { get; set; }
 
         /// <summary>

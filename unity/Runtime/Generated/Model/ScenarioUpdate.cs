@@ -51,25 +51,25 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Module
         /// </summary>
-        [DataMember(Name = "module", EmitDefaultValue = true)]
+        [DataMember(Name = "module", EmitDefaultValue = false)]
         public string Module { get; set; }
 
         /// <summary>
         /// Gets or Sets Message
         /// </summary>
-        [DataMember(Name = "message", EmitDefaultValue = true)]
+        [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }
 
         /// <summary>
         /// Gets or Sets Assertions
         /// </summary>
-        [DataMember(Name = "assertions", EmitDefaultValue = true)]
+        [DataMember(Name = "assertions", EmitDefaultValue = false)]
         public List<ScenarioAssertion> Assertions { get; set; }
 
         /// <summary>

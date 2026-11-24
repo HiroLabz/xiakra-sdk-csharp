@@ -153,13 +153,7 @@ namespace HiroAi.Client
 
                 var operation = request.SendWebRequest();
 
-                using (cancellationToken.Register(() =>
-                {
-                    if (!request.isDone)
-                    {
-                        request.Abort();
-                    }
-                }))
+                using (new MainThreadAbort(request, cancellationToken))
                 {
                     while (!operation.isDone)
                     {
@@ -238,20 +232,20 @@ namespace HiroAi.Client
                 signal.Release();
             };
 
-            using var registration = cancellationToken.Register(() =>
-            {
-                if (!request.isDone)
-                {
-                    request.Abort();
-                }
-            });
+            using var abort = new MainThreadAbort(request, cancellationToken);
+            var lastFrame = DateTime.UtcNow;
 
             while (true)
             {
                 // No ConfigureAwait(false): the continuation must resume on Unity's main thread,
                 // because it reads and aborts the UnityWebRequest and hands each frame to the
                 // caller; SemaphoreSlim would otherwise resume it on a thread-pool thread.
-                await signal.WaitAsync(cancellationToken);
+                if (!await WaitForFrameAsync(signal, lastFrame, cancellationToken))
+                {
+                    request.Abort();
+                    throw new TimeoutException(
+                        $"No event on the stream for {StreamIdleTimeout.TotalSeconds:0.#} s (StreamIdleTimeout).");
+                }
                 cancellationToken.ThrowIfCancellationRequested();
 
                 (string EventName, string Data)? item = null;
@@ -265,6 +259,7 @@ namespace HiroAi.Client
 
                 if (item.HasValue)
                 {
+                    lastFrame = DateTime.UtcNow;
                     yield return item.Value;
                     continue;
                 }
@@ -294,6 +289,83 @@ namespace HiroAi.Client
                 }
 
                 yield break;
+            }
+        }
+
+        /// <summary>
+        /// How long <see cref="StreamAsync"/> waits for the next event before it aborts the request
+        /// and throws <see cref="TimeoutException"/>. <see cref="TimeSpan.Zero"/> (the default) waits
+        /// for as long as the server keeps the stream open.
+        /// </summary>
+        /// <remarks>
+        /// Only a whole event counts: the server's keep-alive comments do not, so a chat the server
+        /// holds open with nothing to say still ends. Unlike <see cref="UnityWebRequest.timeout"/>,
+        /// which bounds the whole request, this bounds the gap between two events, so a long answer
+        /// that keeps arriving is never cut off. Leave it off for the signal streams, which can be
+        /// quiet for minutes, or reconnect with <c>Last-Event-ID</c> when it fires.
+        /// </remarks>
+        public TimeSpan StreamIdleTimeout { get; set; } = TimeSpan.Zero;
+
+        async Task<bool> WaitForFrameAsync(SemaphoreSlim signal, DateTime lastFrame, CancellationToken cancellationToken)
+        {
+            if (StreamIdleTimeout <= TimeSpan.Zero)
+            {
+                await signal.WaitAsync(cancellationToken);
+                return true;
+            }
+
+            var left = StreamIdleTimeout - (DateTime.UtcNow - lastFrame);
+            return left > TimeSpan.Zero && await signal.WaitAsync(left, cancellationToken);
+        }
+
+        /// <summary>
+        /// Aborts a request when its token is cancelled, on the thread that started the request.
+        /// </summary>
+        /// <remarks>
+        /// Unity refuses <see cref="UnityWebRequest.Abort"/> off its main thread, and a token can be
+        /// cancelled from anywhere: <see cref="CancellationTokenSource.CancelAfter(TimeSpan)"/>
+        /// cancels from a timer thread. So the abort is posted to the synchronization context that
+        /// was current when the request started (Unity's main thread) unless it is already there.
+        /// Disposing, which the caller does on that same thread before disposing the request, stops
+        /// a posted abort from touching a request that is gone.
+        /// </remarks>
+        sealed class MainThreadAbort : IDisposable
+        {
+            readonly UnityWebRequest request;
+            readonly SynchronizationContext context = SynchronizationContext.Current;
+            readonly CancellationTokenRegistration registration;
+            bool disposed;
+
+            internal MainThreadAbort(UnityWebRequest request, CancellationToken cancellationToken)
+            {
+                this.request = request;
+                registration = cancellationToken.Register(OnCancelled);
+            }
+
+            void OnCancelled()
+            {
+                if (context == null || SynchronizationContext.Current == context)
+                {
+                    AbortIfRunning();
+                }
+                else
+                {
+                    context.Post(_ => AbortIfRunning(), null);
+                }
+            }
+
+            void AbortIfRunning()
+            {
+                if (!disposed && !request.isDone)
+                {
+                    request.Abort();
+                }
+            }
+
+            public void Dispose()
+            {
+                disposed = true;
+                registration.Dispose();
             }
         }
 
@@ -444,7 +516,20 @@ namespace HiroAi.Client
             var data = default(T);
             if (typeof(T) != typeof(object) && !string.IsNullOrEmpty(rawContent))
             {
-                data = JsonConvert.DeserializeObject<T>(rawContent, SerializerSettings);
+                try
+                {
+                    data = JsonConvert.DeserializeObject<T>(rawContent, SerializerSettings);
+                }
+                catch (Exception error) when (error is JsonException || error is ArgumentException
+                                              || error is System.IO.InvalidDataException)
+                {
+                    // A success whose body does not fit the generated model (a value the model's
+                    // enum does not know, a required field the server left out, an answer matching
+                    // no schema of a oneOf). Thrown as ApiException with the real status and the
+                    // raw body, so the caller can still read the answer instead of losing it.
+                    throw new ApiException((int)statusCode,
+                        $"The answer did not fit {typeof(T).Name}: {error.Message}", rawContent, headers);
+                }
             }
 
             return new ApiResponse<T>(statusCode, headers, data, rawContent);

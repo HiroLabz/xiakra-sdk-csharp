@@ -74,6 +74,11 @@ regenerating/copying its `.meta` files will reproduce that.
   `rate_limit_exceeded`, `agents_paused` … (see `../README.md`). `StreamAsync` now stays on
   the main thread (no `ConfigureAwait(false)`) and passes a refused stream's body to
   `ApiException`. Not yet run in a Unity Editor.
+- **Cancelling a request is safe from any thread.** Cancelling the token (including a
+  `CancelAfter` timer) posts the `UnityWebRequest.Abort()` to the main thread that started the
+  request, on both the buffered and the streamed path. `UnityWebRequestClient.StreamIdleTimeout`
+  ends a stream that has sent no event for that long with a `TimeoutException`; it is off by
+  default, so the long-lived signal streams stay open. Not yet run in a Unity Editor.
 - **`AgentOut`'s full, unfiltered console-authority response is unchanged.** This
   package does not add server-side or client-side filtering; a caller displaying
   agents to an end user still needs to project only the fields meant to be shown,

@@ -50,25 +50,25 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Title
         /// </summary>
-        [DataMember(Name = "title", EmitDefaultValue = true)]
+        [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
 
         /// <summary>
         /// Gets or Sets Instruction
         /// </summary>
-        [DataMember(Name = "instruction", EmitDefaultValue = true)]
+        [DataMember(Name = "instruction", EmitDefaultValue = false)]
         public string Instruction { get; set; }
 
         /// <summary>
         /// Gets or Sets Evidence
         /// </summary>
-        [DataMember(Name = "evidence", EmitDefaultValue = true)]
+        [DataMember(Name = "evidence", EmitDefaultValue = false)]
         public List<string> Evidence { get; set; }
 
         /// <summary>
         /// Gets or Sets Confidence
         /// </summary>
-        [DataMember(Name = "confidence", EmitDefaultValue = true)]
+        [DataMember(Name = "confidence", EmitDefaultValue = false)]
         public decimal? Confidence { get; set; }
 
         /// <summary>

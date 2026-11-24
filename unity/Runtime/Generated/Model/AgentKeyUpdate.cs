@@ -51,25 +51,25 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets AllowedOrigins
         /// </summary>
-        [DataMember(Name = "allowed_origins", EmitDefaultValue = true)]
+        [DataMember(Name = "allowed_origins", EmitDefaultValue = false)]
         public List<string> AllowedOrigins { get; set; }
 
         /// <summary>
         /// Gets or Sets AllowedIps
         /// </summary>
-        [DataMember(Name = "allowed_ips", EmitDefaultValue = true)]
+        [DataMember(Name = "allowed_ips", EmitDefaultValue = false)]
         public List<string> AllowedIps { get; set; }
 
         /// <summary>
         /// Gets or Sets RateLimitRpm
         /// </summary>
-        [DataMember(Name = "rate_limit_rpm", EmitDefaultValue = true)]
+        [DataMember(Name = "rate_limit_rpm", EmitDefaultValue = false)]
         public int? RateLimitRpm { get; set; }
 
         /// <summary>

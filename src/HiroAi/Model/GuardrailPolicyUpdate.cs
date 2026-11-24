@@ -36,7 +36,7 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets AppliesTo
         /// </summary>
-        [DataMember(Name = "applies_to", EmitDefaultValue = true)]
+        [DataMember(Name = "applies_to", EmitDefaultValue = false)]
         public PolicyAppliesTo? AppliesTo { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="GuardrailPolicyUpdate" /> class.
@@ -59,25 +59,25 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = true)]
+        [DataMember(Name = "description", EmitDefaultValue = false)]
         public string Description { get; set; }
 
         /// <summary>
         /// Gets or Sets AgentIds
         /// </summary>
-        [DataMember(Name = "agent_ids", EmitDefaultValue = true)]
+        [DataMember(Name = "agent_ids", EmitDefaultValue = false)]
         public List<Guid> AgentIds { get; set; }
 
         /// <summary>
         /// Gets or Sets Rules
         /// </summary>
-        [DataMember(Name = "rules", EmitDefaultValue = true)]
+        [DataMember(Name = "rules", EmitDefaultValue = false)]
         public List<GuardrailRule> Rules { get; set; }
 
         /// <summary>

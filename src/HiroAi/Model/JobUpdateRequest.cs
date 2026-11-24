@@ -36,13 +36,13 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Cadence
         /// </summary>
-        [DataMember(Name = "cadence", EmitDefaultValue = true)]
+        [DataMember(Name = "cadence", EmitDefaultValue = false)]
         public CadenceKind? Cadence { get; set; }
 
         /// <summary>
         /// Gets or Sets EndKind
         /// </summary>
-        [DataMember(Name = "end_kind", EmitDefaultValue = true)]
+        [DataMember(Name = "end_kind", EmitDefaultValue = false)]
         public EndKind? EndKind { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="JobUpdateRequest" /> class.
@@ -71,37 +71,37 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets CronExpression
         /// </summary>
-        [DataMember(Name = "cron_expression", EmitDefaultValue = true)]
+        [DataMember(Name = "cron_expression", EmitDefaultValue = false)]
         public string CronExpression { get; set; }
 
         /// <summary>
         /// Gets or Sets Timezone
         /// </summary>
-        [DataMember(Name = "timezone", EmitDefaultValue = true)]
+        [DataMember(Name = "timezone", EmitDefaultValue = false)]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Gets or Sets EndAt
         /// </summary>
-        [DataMember(Name = "end_at", EmitDefaultValue = true)]
+        [DataMember(Name = "end_at", EmitDefaultValue = false)]
         public DateTime? EndAt { get; set; }
 
         /// <summary>
         /// Gets or Sets MaxRuns
         /// </summary>
-        [DataMember(Name = "max_runs", EmitDefaultValue = true)]
+        [DataMember(Name = "max_runs", EmitDefaultValue = false)]
         public int? MaxRuns { get; set; }
 
         /// <summary>
         /// Gets or Sets BudgetCredits
         /// </summary>
-        [DataMember(Name = "budget_credits", EmitDefaultValue = true)]
+        [DataMember(Name = "budget_credits", EmitDefaultValue = false)]
         public BudgetCredits BudgetCredits { get; set; }
 
         /// <summary>
         /// Gets or Sets StepCap
         /// </summary>
-        [DataMember(Name = "step_cap", EmitDefaultValue = true)]
+        [DataMember(Name = "step_cap", EmitDefaultValue = false)]
         public int? StepCap { get; set; }
 
         /// <summary>

@@ -57,43 +57,43 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Tag
         /// </summary>
-        [DataMember(Name = "tag", EmitDefaultValue = true)]
+        [DataMember(Name = "tag", EmitDefaultValue = false)]
         public string Tag { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = true)]
+        [DataMember(Name = "description", EmitDefaultValue = false)]
         public string Description { get; set; }
 
         /// <summary>
         /// Gets or Sets Minimum
         /// </summary>
-        [DataMember(Name = "minimum", EmitDefaultValue = true)]
+        [DataMember(Name = "minimum", EmitDefaultValue = false)]
         public Minimum Minimum { get; set; }
 
         /// <summary>
         /// Gets or Sets Maximum
         /// </summary>
-        [DataMember(Name = "maximum", EmitDefaultValue = true)]
+        [DataMember(Name = "maximum", EmitDefaultValue = false)]
         public Maximum Maximum { get; set; }
 
         /// <summary>
         /// Gets or Sets Categories
         /// </summary>
-        [DataMember(Name = "categories", EmitDefaultValue = true)]
+        [DataMember(Name = "categories", EmitDefaultValue = false)]
         public List<string> Categories { get; set; }
 
         /// <summary>
         /// Gets or Sets PassWhen
         /// </summary>
-        [DataMember(Name = "pass_when", EmitDefaultValue = true)]
+        [DataMember(Name = "pass_when", EmitDefaultValue = false)]
         public PassWhen PassWhen { get; set; }
 
         /// <summary>
         /// Gets or Sets IsActive
         /// </summary>
-        [DataMember(Name = "is_active", EmitDefaultValue = true)]
+        [DataMember(Name = "is_active", EmitDefaultValue = false)]
         public bool? IsActive { get; set; }
 
         /// <summary>

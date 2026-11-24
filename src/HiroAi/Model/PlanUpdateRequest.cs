@@ -47,13 +47,13 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Goal
         /// </summary>
-        [DataMember(Name = "goal", EmitDefaultValue = true)]
+        [DataMember(Name = "goal", EmitDefaultValue = false)]
         public string Goal { get; set; }
 
         /// <summary>
         /// Gets or Sets Steps
         /// </summary>
-        [DataMember(Name = "steps", EmitDefaultValue = true)]
+        [DataMember(Name = "steps", EmitDefaultValue = false)]
         public List<PlanStepInput> Steps { get; set; }
 
         /// <summary>

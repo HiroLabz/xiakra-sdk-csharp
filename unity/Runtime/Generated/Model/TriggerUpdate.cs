@@ -65,67 +65,67 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Module
         /// </summary>
-        [DataMember(Name = "module", EmitDefaultValue = true)]
+        [DataMember(Name = "module", EmitDefaultValue = false)]
         public string Module { get; set; }
 
         /// <summary>
         /// Gets or Sets IntervalSeconds
         /// </summary>
-        [DataMember(Name = "interval_seconds", EmitDefaultValue = true)]
+        [DataMember(Name = "interval_seconds", EmitDefaultValue = false)]
         public int? IntervalSeconds { get; set; }
 
         /// <summary>
         /// Gets or Sets CronExpression
         /// </summary>
-        [DataMember(Name = "cron_expression", EmitDefaultValue = true)]
+        [DataMember(Name = "cron_expression", EmitDefaultValue = false)]
         public string CronExpression { get; set; }
 
         /// <summary>
         /// Gets or Sets Timezone
         /// </summary>
-        [DataMember(Name = "timezone", EmitDefaultValue = true)]
+        [DataMember(Name = "timezone", EmitDefaultValue = false)]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Gets or Sets PayloadTemplate
         /// </summary>
-        [DataMember(Name = "payload_template", EmitDefaultValue = true)]
+        [DataMember(Name = "payload_template", EmitDefaultValue = false)]
         public string PayloadTemplate { get; set; }
 
         /// <summary>
         /// Gets or Sets IsActive
         /// </summary>
-        [DataMember(Name = "is_active", EmitDefaultValue = true)]
+        [DataMember(Name = "is_active", EmitDefaultValue = false)]
         public bool? IsActive { get; set; }
 
         /// <summary>
         /// Gets or Sets Provider
         /// </summary>
-        [DataMember(Name = "provider", EmitDefaultValue = true)]
+        [DataMember(Name = "provider", EmitDefaultValue = false)]
         public string Provider { get; set; }
 
         /// <summary>
         /// Gets or Sets Config
         /// </summary>
-        [DataMember(Name = "config", EmitDefaultValue = true)]
+        [DataMember(Name = "config", EmitDefaultValue = false)]
         public Dictionary<string, Object> Config { get; set; }
 
         /// <summary>
         /// Gets or Sets SlackBotId
         /// </summary>
-        [DataMember(Name = "slack_bot_id", EmitDefaultValue = true)]
+        [DataMember(Name = "slack_bot_id", EmitDefaultValue = false)]
         public Guid? SlackBotId { get; set; }
 
         /// <summary>
         /// Gets or Sets SaveToTableId
         /// </summary>
-        [DataMember(Name = "save_to_table_id", EmitDefaultValue = true)]
+        [DataMember(Name = "save_to_table_id", EmitDefaultValue = false)]
         public Guid? SaveToTableId { get; set; }
 
         /// <summary>

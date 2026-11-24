@@ -36,19 +36,19 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets SpacesAccess
         /// </summary>
-        [DataMember(Name = "spaces_access", EmitDefaultValue = true)]
+        [DataMember(Name = "spaces_access", EmitDefaultValue = false)]
         public SpacesAccess? SpacesAccess { get; set; }
 
         /// <summary>
         /// Gets or Sets Status
         /// </summary>
-        [DataMember(Name = "status", EmitDefaultValue = true)]
+        [DataMember(Name = "status", EmitDefaultValue = false)]
         public AgentStatus? Status { get; set; }
 
         /// <summary>
         /// Gets or Sets IsolationMode
         /// </summary>
-        [DataMember(Name = "isolation_mode", EmitDefaultValue = true)]
+        [DataMember(Name = "isolation_mode", EmitDefaultValue = false)]
         public IsolationMode? IsolationMode { get; set; }
         /// <summary>
         /// Defines Interaction
@@ -73,13 +73,13 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Interaction
         /// </summary>
-        [DataMember(Name = "interaction", EmitDefaultValue = true)]
+        [DataMember(Name = "interaction", EmitDefaultValue = false)]
         public InteractionEnum? Interaction { get; set; }
 
         /// <summary>
         /// Gets or Sets AutonomyLevel
         /// </summary>
-        [DataMember(Name = "autonomy_level", EmitDefaultValue = true)]
+        [DataMember(Name = "autonomy_level", EmitDefaultValue = false)]
         public AutonomyLevel? AutonomyLevel { get; set; }
         /// <summary>
         /// Defines BudgetWindow
@@ -110,7 +110,7 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets BudgetWindow
         /// </summary>
-        [DataMember(Name = "budget_window", EmitDefaultValue = true)]
+        [DataMember(Name = "budget_window", EmitDefaultValue = false)]
         public BudgetWindowEnum? BudgetWindow { get; set; }
         /// <summary>
         /// Defines EndUserBudgetWindow
@@ -135,19 +135,19 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets EndUserBudgetWindow
         /// </summary>
-        [DataMember(Name = "end_user_budget_window", EmitDefaultValue = true)]
+        [DataMember(Name = "end_user_budget_window", EmitDefaultValue = false)]
         public EndUserBudgetWindowEnum? EndUserBudgetWindow { get; set; }
 
         /// <summary>
         /// Gets or Sets OptimizationTarget
         /// </summary>
-        [DataMember(Name = "optimization_target", EmitDefaultValue = true)]
+        [DataMember(Name = "optimization_target", EmitDefaultValue = false)]
         public OptimizationTarget? OptimizationTarget { get; set; }
 
         /// <summary>
         /// Gets or Sets SharedContext
         /// </summary>
-        [DataMember(Name = "shared_context", EmitDefaultValue = true)]
+        [DataMember(Name = "shared_context", EmitDefaultValue = false)]
         public SharedContextMode? SharedContext { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="AgentUpdate" /> class.
@@ -272,285 +272,285 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Media
         /// </summary>
-        [DataMember(Name = "media", EmitDefaultValue = true)]
+        [DataMember(Name = "media", EmitDefaultValue = false)]
         public MediaSettings Media { get; set; }
 
         /// <summary>
         /// Gets or Sets Goals
         /// </summary>
-        [DataMember(Name = "goals", EmitDefaultValue = true)]
+        [DataMember(Name = "goals", EmitDefaultValue = false)]
         public GoalSettings Goals { get; set; }
 
         /// <summary>
         /// Gets or Sets HistorySearch
         /// </summary>
-        [DataMember(Name = "history_search", EmitDefaultValue = true)]
+        [DataMember(Name = "history_search", EmitDefaultValue = false)]
         public HistorySearchSettings HistorySearch { get; set; }
 
         /// <summary>
         /// Gets or Sets TraceCapturePrompts
         /// </summary>
-        [DataMember(Name = "trace_capture_prompts", EmitDefaultValue = true)]
+        [DataMember(Name = "trace_capture_prompts", EmitDefaultValue = false)]
         public bool? TraceCapturePrompts { get; set; }
 
         /// <summary>
         /// Gets or Sets AllowSharing
         /// </summary>
-        [DataMember(Name = "allow_sharing", EmitDefaultValue = true)]
+        [DataMember(Name = "allow_sharing", EmitDefaultValue = false)]
         public bool? AllowSharing { get; set; }
 
         /// <summary>
         /// Gets or Sets ChatWebSearchDefault
         /// </summary>
-        [DataMember(Name = "chat_web_search_default", EmitDefaultValue = true)]
+        [DataMember(Name = "chat_web_search_default", EmitDefaultValue = false)]
         public bool? ChatWebSearchDefault { get; set; }
 
         /// <summary>
         /// Gets or Sets ShowSources
         /// </summary>
-        [DataMember(Name = "show_sources", EmitDefaultValue = true)]
+        [DataMember(Name = "show_sources", EmitDefaultValue = false)]
         public bool? ShowSources { get; set; }
 
         /// <summary>
         /// Gets or Sets MaxRunCostUsd
         /// </summary>
-        [DataMember(Name = "max_run_cost_usd", EmitDefaultValue = true)]
+        [DataMember(Name = "max_run_cost_usd", EmitDefaultValue = false)]
         public MaxRunCostUsd MaxRunCostUsd { get; set; }
 
         /// <summary>
         /// Gets or Sets MaxToolCallsPerRun
         /// </summary>
-        [DataMember(Name = "max_tool_calls_per_run", EmitDefaultValue = true)]
+        [DataMember(Name = "max_tool_calls_per_run", EmitDefaultValue = false)]
         public int? MaxToolCallsPerRun { get; set; }
 
         /// <summary>
         /// Gets or Sets MaxModelCallsPerRun
         /// </summary>
-        [DataMember(Name = "max_model_calls_per_run", EmitDefaultValue = true)]
+        [DataMember(Name = "max_model_calls_per_run", EmitDefaultValue = false)]
         public int? MaxModelCallsPerRun { get; set; }
 
         /// <summary>
         /// Gets or Sets MaxCallsPerTool
         /// </summary>
-        [DataMember(Name = "max_calls_per_tool", EmitDefaultValue = true)]
+        [DataMember(Name = "max_calls_per_tool", EmitDefaultValue = false)]
         public Dictionary<string, int> MaxCallsPerTool { get; set; }
 
         /// <summary>
         /// Gets or Sets DowngradeAtPct
         /// </summary>
-        [DataMember(Name = "downgrade_at_pct", EmitDefaultValue = true)]
+        [DataMember(Name = "downgrade_at_pct", EmitDefaultValue = false)]
         public int? DowngradeAtPct { get; set; }
 
         /// <summary>
         /// Gets or Sets DowngradeAlias
         /// </summary>
-        [DataMember(Name = "downgrade_alias", EmitDefaultValue = true)]
+        [DataMember(Name = "downgrade_alias", EmitDefaultValue = false)]
         public string DowngradeAlias { get; set; }
 
         /// <summary>
         /// Also replay a stored answer for a near-duplicate question from the same end user (GAP-35); off by default. Takes effect only with cache_ttl_seconds set, never matches across end users, and is skipped for anonymous callers and multi-turn requests.
         /// </summary>
         /// <value>Also replay a stored answer for a near-duplicate question from the same end user (GAP-35); off by default. Takes effect only with cache_ttl_seconds set, never matches across end users, and is skipped for anonymous callers and multi-turn requests.</value>
-        [DataMember(Name = "semantic_cache_enabled", EmitDefaultValue = true)]
+        [DataMember(Name = "semantic_cache_enabled", EmitDefaultValue = false)]
         public bool? SemanticCacheEnabled { get; set; }
 
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = true)]
+        [DataMember(Name = "description", EmitDefaultValue = false)]
         public string Description { get; set; }
 
         /// <summary>
         /// Gets or Sets SystemPrompt
         /// </summary>
-        [DataMember(Name = "system_prompt", EmitDefaultValue = true)]
+        [DataMember(Name = "system_prompt", EmitDefaultValue = false)]
         public string SystemPrompt { get; set; }
 
         /// <summary>
         /// Gets or Sets DefaultModule
         /// </summary>
-        [DataMember(Name = "default_module", EmitDefaultValue = true)]
+        [DataMember(Name = "default_module", EmitDefaultValue = false)]
         public string DefaultModule { get; set; }
 
         /// <summary>
         /// Gets or Sets MemoryEnabled
         /// </summary>
-        [DataMember(Name = "memory_enabled", EmitDefaultValue = true)]
+        [DataMember(Name = "memory_enabled", EmitDefaultValue = false)]
         public bool? MemoryEnabled { get; set; }
 
         /// <summary>
         /// Gets or Sets Guardrails
         /// </summary>
-        [DataMember(Name = "guardrails", EmitDefaultValue = true)]
+        [DataMember(Name = "guardrails", EmitDefaultValue = false)]
         public Dictionary<string, Object> Guardrails { get; set; }
 
         /// <summary>
         /// Gets or Sets EnabledModules
         /// </summary>
-        [DataMember(Name = "enabled_modules", EmitDefaultValue = true)]
+        [DataMember(Name = "enabled_modules", EmitDefaultValue = false)]
         public List<string> EnabledModules { get; set; }
 
         /// <summary>
         /// Gets or Sets EnabledTools
         /// </summary>
-        [DataMember(Name = "enabled_tools", EmitDefaultValue = true)]
+        [DataMember(Name = "enabled_tools", EmitDefaultValue = false)]
         public List<string> EnabledTools { get; set; }
 
         /// <summary>
         /// Gets or Sets EnabledSkillIds
         /// </summary>
-        [DataMember(Name = "enabled_skill_ids", EmitDefaultValue = true)]
+        [DataMember(Name = "enabled_skill_ids", EmitDefaultValue = false)]
         public List<string> EnabledSkillIds { get; set; }
 
         /// <summary>
         /// Gets or Sets ApprovalRequiredTools
         /// </summary>
-        [DataMember(Name = "approval_required_tools", EmitDefaultValue = true)]
+        [DataMember(Name = "approval_required_tools", EmitDefaultValue = false)]
         public List<string> ApprovalRequiredTools { get; set; }
 
         /// <summary>
         /// Gets or Sets ToolSettings
         /// </summary>
-        [DataMember(Name = "tool_settings", EmitDefaultValue = true)]
+        [DataMember(Name = "tool_settings", EmitDefaultValue = false)]
         public Dictionary<string, Object> ToolSettings { get; set; }
 
         /// <summary>
         /// Gets or Sets ApprovalForm
         /// </summary>
-        [DataMember(Name = "approval_form", EmitDefaultValue = true)]
+        [DataMember(Name = "approval_form", EmitDefaultValue = false)]
         public List<OutputFieldInput> ApprovalForm { get; set; }
 
         /// <summary>
         /// Gets or Sets ApprovalNotifyEmail
         /// </summary>
-        [DataMember(Name = "approval_notify_email", EmitDefaultValue = true)]
+        [DataMember(Name = "approval_notify_email", EmitDefaultValue = false)]
         public string ApprovalNotifyEmail { get; set; }
 
         /// <summary>
         /// Gets or Sets BusinessOwnerId
         /// </summary>
-        [DataMember(Name = "business_owner_id", EmitDefaultValue = true)]
+        [DataMember(Name = "business_owner_id", EmitDefaultValue = false)]
         public Guid? BusinessOwnerId { get; set; }
 
         /// <summary>
         /// Gets or Sets TechnicalOwnerId
         /// </summary>
-        [DataMember(Name = "technical_owner_id", EmitDefaultValue = true)]
+        [DataMember(Name = "technical_owner_id", EmitDefaultValue = false)]
         public Guid? TechnicalOwnerId { get; set; }
 
         /// <summary>
         /// Gets or Sets TeamId
         /// </summary>
-        [DataMember(Name = "team_id", EmitDefaultValue = true)]
+        [DataMember(Name = "team_id", EmitDefaultValue = false)]
         public Guid? TeamId { get; set; }
 
         /// <summary>
         /// Gets or Sets ModelProfileId
         /// </summary>
-        [DataMember(Name = "model_profile_id", EmitDefaultValue = true)]
+        [DataMember(Name = "model_profile_id", EmitDefaultValue = false)]
         public Guid? ModelProfileId { get; set; }
 
         /// <summary>
         /// Gets or Sets RateLimitRpm
         /// </summary>
-        [DataMember(Name = "rate_limit_rpm", EmitDefaultValue = true)]
+        [DataMember(Name = "rate_limit_rpm", EmitDefaultValue = false)]
         public int? RateLimitRpm { get; set; }
 
         /// <summary>
         /// Gets or Sets BudgetUsd
         /// </summary>
-        [DataMember(Name = "budget_usd", EmitDefaultValue = true)]
+        [DataMember(Name = "budget_usd", EmitDefaultValue = false)]
         public BudgetUsd BudgetUsd { get; set; }
 
         /// <summary>
         /// Gets or Sets AllowedModels
         /// </summary>
-        [DataMember(Name = "allowed_models", EmitDefaultValue = true)]
+        [DataMember(Name = "allowed_models", EmitDefaultValue = false)]
         public List<string> AllowedModels { get; set; }
 
         /// <summary>
         /// Gets or Sets TpmLimit
         /// </summary>
-        [DataMember(Name = "tpm_limit", EmitDefaultValue = true)]
+        [DataMember(Name = "tpm_limit", EmitDefaultValue = false)]
         public int? TpmLimit { get; set; }
 
         /// <summary>
         /// Gets or Sets EndUserRateLimitRpm
         /// </summary>
-        [DataMember(Name = "end_user_rate_limit_rpm", EmitDefaultValue = true)]
+        [DataMember(Name = "end_user_rate_limit_rpm", EmitDefaultValue = false)]
         public int? EndUserRateLimitRpm { get; set; }
 
         /// <summary>
         /// Gets or Sets EndUserBudgetUsd
         /// </summary>
-        [DataMember(Name = "end_user_budget_usd", EmitDefaultValue = true)]
+        [DataMember(Name = "end_user_budget_usd", EmitDefaultValue = false)]
         public EndUserBudgetUsd EndUserBudgetUsd { get; set; }
 
         /// <summary>
         /// Exact-match response cache for this agent, in seconds; 0 (default) &#x3D; off. An identical request (same module, model, temperature, messages, end user and output schema) on any run entry point replays the stored answer without running or metering. Opt in only for FAQ-style / idempotent agents, never conversational ones.
         /// </summary>
         /// <value>Exact-match response cache for this agent, in seconds; 0 (default) &#x3D; off. An identical request (same module, model, temperature, messages, end user and output schema) on any run entry point replays the stored answer without running or metering. Opt in only for FAQ-style / idempotent agents, never conversational ones.</value>
-        [DataMember(Name = "cache_ttl_seconds", EmitDefaultValue = true)]
+        [DataMember(Name = "cache_ttl_seconds", EmitDefaultValue = false)]
         public int? CacheTtlSeconds { get; set; }
 
         /// <summary>
         /// Gets or Sets OutputSchemas
         /// </summary>
-        [DataMember(Name = "output_schemas", EmitDefaultValue = true)]
+        [DataMember(Name = "output_schemas", EmitDefaultValue = false)]
         public List<OutputSchemaSpecInput> OutputSchemas { get; set; }
 
         /// <summary>
         /// Gets or Sets DefaultOutputSchema
         /// </summary>
-        [DataMember(Name = "default_output_schema", EmitDefaultValue = true)]
+        [DataMember(Name = "default_output_schema", EmitDefaultValue = false)]
         public string DefaultOutputSchema { get; set; }
 
         /// <summary>
         /// Gets or Sets StructuredTimeoutSeconds
         /// </summary>
-        [DataMember(Name = "structured_timeout_seconds", EmitDefaultValue = true)]
+        [DataMember(Name = "structured_timeout_seconds", EmitDefaultValue = false)]
         public int? StructuredTimeoutSeconds { get; set; }
 
         /// <summary>
         /// Gets or Sets AttachmentsEnabled
         /// </summary>
-        [DataMember(Name = "attachments_enabled", EmitDefaultValue = true)]
+        [DataMember(Name = "attachments_enabled", EmitDefaultValue = false)]
         public bool? AttachmentsEnabled { get; set; }
 
         /// <summary>
         /// Gets or Sets AllowedAttachmentTypes
         /// </summary>
-        [DataMember(Name = "allowed_attachment_types", EmitDefaultValue = true)]
+        [DataMember(Name = "allowed_attachment_types", EmitDefaultValue = false)]
         public List<string> AllowedAttachmentTypes { get; set; }
 
         /// <summary>
         /// Gets or Sets MaxAttachmentMb
         /// </summary>
-        [DataMember(Name = "max_attachment_mb", EmitDefaultValue = true)]
+        [DataMember(Name = "max_attachment_mb", EmitDefaultValue = false)]
         public int? MaxAttachmentMb { get; set; }
 
         /// <summary>
         /// Gets or Sets HandoffTargets
         /// </summary>
-        [DataMember(Name = "handoff_targets", EmitDefaultValue = true)]
+        [DataMember(Name = "handoff_targets", EmitDefaultValue = false)]
         public List<Guid> HandoffTargets { get; set; }
 
         /// <summary>
         /// Gets or Sets KnowledgeSearch
         /// </summary>
-        [DataMember(Name = "knowledge_search", EmitDefaultValue = true)]
+        [DataMember(Name = "knowledge_search", EmitDefaultValue = false)]
         public KnowledgeSearchSettings KnowledgeSearch { get; set; }
 
         /// <summary>
         /// Gets or Sets LayerOverrides
         /// </summary>
-        [DataMember(Name = "layer_overrides", EmitDefaultValue = true)]
+        [DataMember(Name = "layer_overrides", EmitDefaultValue = false)]
         public LayerOverrides LayerOverrides { get; set; }
 
         /// <summary>

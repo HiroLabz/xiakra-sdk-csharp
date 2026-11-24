@@ -36,13 +36,13 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Scope
         /// </summary>
-        [DataMember(Name = "scope", EmitDefaultValue = true)]
+        [DataMember(Name = "scope", EmitDefaultValue = false)]
         public CheckScope? Scope { get; set; }
 
         /// <summary>
         /// Gets or Sets Mode
         /// </summary>
-        [DataMember(Name = "mode", EmitDefaultValue = true)]
+        [DataMember(Name = "mode", EmitDefaultValue = false)]
         public EvaluatorMode? Mode { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="EvaluatorUpdate" /> class.
@@ -95,110 +95,110 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = true)]
+        [DataMember(Name = "description", EmitDefaultValue = false)]
         public string Description { get; set; }
 
         /// <summary>
         /// Gets or Sets Targets
         /// </summary>
-        [DataMember(Name = "targets", EmitDefaultValue = true)]
+        [DataMember(Name = "targets", EmitDefaultValue = false)]
         public List<CheckTarget> Targets { get; set; }
 
         /// <summary>
         /// Gets or Sets StepKinds
         /// </summary>
-        [DataMember(Name = "step_kinds", EmitDefaultValue = true)]
+        [DataMember(Name = "step_kinds", EmitDefaultValue = false)]
         public List<string> StepKinds { get; set; }
 
         /// <summary>
         /// Gets or Sets JudgeModel
         /// </summary>
-        [DataMember(Name = "judge_model", EmitDefaultValue = true)]
+        [DataMember(Name = "judge_model", EmitDefaultValue = false)]
         public string JudgeModel { get; set; }
 
         /// <summary>
         /// Gets or Sets JudgeTemperature
         /// </summary>
-        [DataMember(Name = "judge_temperature", EmitDefaultValue = true)]
+        [DataMember(Name = "judge_temperature", EmitDefaultValue = false)]
         public decimal? JudgeTemperature { get; set; }
 
         /// <summary>
         /// Gets or Sets Outputs
         /// </summary>
-        [DataMember(Name = "outputs", EmitDefaultValue = true)]
+        [DataMember(Name = "outputs", EmitDefaultValue = false)]
         public List<CheckOutput> Outputs { get; set; }
 
         /// <summary>
         /// Gets or Sets JuryModels
         /// </summary>
-        [DataMember(Name = "jury_models", EmitDefaultValue = true)]
+        [DataMember(Name = "jury_models", EmitDefaultValue = false)]
         public List<string> JuryModels { get; set; }
 
         /// <summary>
         /// Gets or Sets Tools
         /// </summary>
-        [DataMember(Name = "tools", EmitDefaultValue = true)]
+        [DataMember(Name = "tools", EmitDefaultValue = false)]
         public List<string> Tools { get; set; }
 
         /// <summary>
         /// Gets or Sets Classifier
         /// </summary>
-        [DataMember(Name = "classifier", EmitDefaultValue = true)]
+        [DataMember(Name = "classifier", EmitDefaultValue = false)]
         public ClassifierConfig Classifier { get; set; }
 
         /// <summary>
         /// Gets or Sets Code
         /// </summary>
-        [DataMember(Name = "code", EmitDefaultValue = true)]
+        [DataMember(Name = "code", EmitDefaultValue = false)]
         public string Code { get; set; }
 
         /// <summary>
         /// Gets or Sets OnFail
         /// </summary>
-        [DataMember(Name = "on_fail", EmitDefaultValue = true)]
+        [DataMember(Name = "on_fail", EmitDefaultValue = false)]
         public OnFailConfig OnFail { get; set; }
 
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets TemplateKey
         /// </summary>
-        [DataMember(Name = "template_key", EmitDefaultValue = true)]
+        [DataMember(Name = "template_key", EmitDefaultValue = false)]
         public string TemplateKey { get; set; }
 
         /// <summary>
         /// A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.
         /// </summary>
         /// <value>A JSON Schema object the answer is shaped into, instead of naming a saved schema in &#x60;output_schema&#x60; (send one or the other). Secret API keys and console sessions only; a public key gets a 403. The root must be an object; at most 4,000 characters and three levels of nested objects, local &#x60;$ref&#x60; only. Normalised like saved schemas (optional fields become nullable and are always present). The shaped object is returned in &#x60;output&#x60;, and &#x60;output_schema_name&#x60; reads &#x60;inline_&lt;digest&gt;&#x60;.</value>
-        [DataMember(Name = "config", EmitDefaultValue = true)]
+        [DataMember(Name = "config", EmitDefaultValue = false)]
         public Dictionary<string, Object> Config { get; set; }
 
         /// <summary>
         /// Gets or Sets RunFilter
         /// </summary>
-        [DataMember(Name = "run_filter", EmitDefaultValue = true)]
+        [DataMember(Name = "run_filter", EmitDefaultValue = false)]
         public RunFilter RunFilter { get; set; }
 
         /// <summary>
         /// Gets or Sets SampleRate
         /// </summary>
-        [DataMember(Name = "sample_rate", EmitDefaultValue = true)]
+        [DataMember(Name = "sample_rate", EmitDefaultValue = false)]
         public decimal? SampleRate { get; set; }
 
         /// <summary>
         /// Gets or Sets IsActive
         /// </summary>
-        [DataMember(Name = "is_active", EmitDefaultValue = true)]
+        [DataMember(Name = "is_active", EmitDefaultValue = false)]
         public bool? IsActive { get; set; }
 
         /// <summary>
         /// Gets or Sets ExpectedUpdatedAt
         /// </summary>
-        [DataMember(Name = "expected_updated_at", EmitDefaultValue = true)]
+        [DataMember(Name = "expected_updated_at", EmitDefaultValue = false)]
         public DateTime? ExpectedUpdatedAt { get; set; }
 
         /// <summary>

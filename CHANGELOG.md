@@ -1,6 +1,34 @@
 # Changelog
 
-## Unreleased
+## Unreleased (S8)
+
+Regenerated from the local hiro-ai-api (`apps/api` at `5b740ba3`, committed code plus the S8
+schema change, 678 operations, 508 paths; was 642 / 474). ClickUp 14ze67xbmpb and 14ze67xe1z8.
+
+### Added
+
+- `AuthApi`: the game's sign-in (`/v1/auth/login`, second factor, register, email
+  verification, password policy, check and reset, MFA, trusted devices, passkeys, `me`,
+  sign-out everywhere) and the Dojo player token (`POST /v1/dojo/token`, `GET /v1/dojo/connect`),
+  which hiro-ai-api now publishes for native game clients. `OnboardingApi`: templates and complete.
+- `ChatCompletionsV1ChatCompletionsPostAsync` returns a typed `ChatCompletionResponse` (was
+  `Object`), with `XHiro` (`HiroCompletionExtension`: status, interrupt, conversation and thread
+  ids, cache) and `XHiro.Signals`, the buffered `x_hiro.events` read as `HiroSignal`s.
+- `UnityWebRequestClient.StreamIdleTimeout`: ends a stream that has sent no event for that long.
+
+### Changed
+
+- A PATCH body (`AgentUpdate` and the other 35 models sent by a PATCH) leaves unset fields out of
+  its JSON (`EmitDefaultValue = false`, written by `generate.py`), so pausing an agent with
+  `new AgentUpdate(status: AgentStatus.Paused)` sends only `{"status":"paused"}`. A set `0` or
+  `false` is still sent. Sending `null` on purpose (to unassign `model_profile_id`) now needs raw
+  JSON.
+- Unity: cancelling a request posts `UnityWebRequest.Abort()` to the main thread that started it,
+  so a token cancelled from a timer thread (`CancelAfter`) no longer fails.
+- Unity: a 2xx whose body does not fit the generated model throws `ApiException` with that status,
+  the raw body (`ErrorContent`) and the headers, instead of a bare `JsonException`.
+
+## 2026-11-12 (6651eca)
 
 Regenerated from hiro-ai-api staging (`sdks/openapi.json` at e71d463, 642 operations, 474
 paths; was 550 / 399). ClickUp 14ze67xe1z8 and 14ze67xbmpb.

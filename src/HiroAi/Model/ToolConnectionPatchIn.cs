@@ -49,19 +49,19 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Scopes
         /// </summary>
-        [DataMember(Name = "scopes", EmitDefaultValue = true)]
+        [DataMember(Name = "scopes", EmitDefaultValue = false)]
         public List<string> Scopes { get; set; }
 
         /// <summary>
         /// Gets or Sets ExpiryDays
         /// </summary>
-        [DataMember(Name = "expiry_days", EmitDefaultValue = true)]
+        [DataMember(Name = "expiry_days", EmitDefaultValue = false)]
         public int? ExpiryDays { get; set; }
 
         /// <summary>
         /// Gets or Sets DeviceLabel
         /// </summary>
-        [DataMember(Name = "device_label", EmitDefaultValue = true)]
+        [DataMember(Name = "device_label", EmitDefaultValue = false)]
         public string DeviceLabel { get; set; }
 
         /// <summary>

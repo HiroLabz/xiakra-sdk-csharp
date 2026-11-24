@@ -53,31 +53,31 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = true)]
+        [DataMember(Name = "description", EmitDefaultValue = false)]
         public string Description { get; set; }
 
         /// <summary>
         /// Gets or Sets Config
         /// </summary>
-        [DataMember(Name = "config", EmitDefaultValue = true)]
+        [DataMember(Name = "config", EmitDefaultValue = false)]
         public Dictionary<string, Object> Config { get; set; }
 
         /// <summary>
         /// Gets or Sets IsActive
         /// </summary>
-        [DataMember(Name = "is_active", EmitDefaultValue = true)]
+        [DataMember(Name = "is_active", EmitDefaultValue = false)]
         public bool? IsActive { get; set; }
 
         /// <summary>
         /// Gets or Sets TestAttestation
         /// </summary>
-        [DataMember(Name = "test_attestation", EmitDefaultValue = true)]
+        [DataMember(Name = "test_attestation", EmitDefaultValue = false)]
         public string TestAttestation { get; set; }
 
         /// <summary>

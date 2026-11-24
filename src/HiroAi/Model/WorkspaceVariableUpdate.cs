@@ -36,7 +36,7 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets ValueType
         /// </summary>
-        [DataMember(Name = "value_type", EmitDefaultValue = true)]
+        [DataMember(Name = "value_type", EmitDefaultValue = false)]
         public WorkspaceVariableValueType? ValueType { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="WorkspaceVariableUpdate" /> class.
@@ -57,19 +57,19 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Value
         /// </summary>
-        [DataMember(Name = "value", EmitDefaultValue = true)]
+        [DataMember(Name = "value", EmitDefaultValue = false)]
         public Object Value { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = true)]
+        [DataMember(Name = "description", EmitDefaultValue = false)]
         public string Description { get; set; }
 
         /// <summary>
         /// Gets or Sets ShareWithAgents
         /// </summary>
-        [DataMember(Name = "share_with_agents", EmitDefaultValue = true)]
+        [DataMember(Name = "share_with_agents", EmitDefaultValue = false)]
         public bool? ShareWithAgents { get; set; }
 
         /// <summary>

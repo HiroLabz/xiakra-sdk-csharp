@@ -36,13 +36,13 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Severity
         /// </summary>
-        [DataMember(Name = "severity", EmitDefaultValue = true)]
+        [DataMember(Name = "severity", EmitDefaultValue = false)]
         public IncidentSeverity? Severity { get; set; }
 
         /// <summary>
         /// Gets or Sets Status
         /// </summary>
-        [DataMember(Name = "status", EmitDefaultValue = true)]
+        [DataMember(Name = "status", EmitDefaultValue = false)]
         public IncidentStatus? Status { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="IncidentUpdate" /> class.
@@ -61,7 +61,7 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Title
         /// </summary>
-        [DataMember(Name = "title", EmitDefaultValue = true)]
+        [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
 
         /// <summary>

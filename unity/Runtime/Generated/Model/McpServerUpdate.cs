@@ -81,43 +81,43 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Url
         /// </summary>
-        [DataMember(Name = "url", EmitDefaultValue = true)]
+        [DataMember(Name = "url", EmitDefaultValue = false)]
         public string Url { get; set; }
 
         /// <summary>
         /// Gets or Sets AuthHeader
         /// </summary>
-        [DataMember(Name = "auth_header", EmitDefaultValue = true)]
+        [DataMember(Name = "auth_header", EmitDefaultValue = false)]
         public string AuthHeader { get; set; }
 
         /// <summary>
         /// Gets or Sets CredentialRef
         /// </summary>
-        [DataMember(Name = "credential_ref", EmitDefaultValue = true)]
+        [DataMember(Name = "credential_ref", EmitDefaultValue = false)]
         public string CredentialRef { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = true)]
+        [DataMember(Name = "description", EmitDefaultValue = false)]
         public string Description { get; set; }
 
         /// <summary>
         /// Gets or Sets ToolPermissions
         /// </summary>
-        [DataMember(Name = "tool_permissions", EmitDefaultValue = true)]
+        [DataMember(Name = "tool_permissions", EmitDefaultValue = false)]
         public Dictionary<string, McpServerUpdate.InnerEnum> ToolPermissions { get; set; }
 
         /// <summary>
         /// Gets or Sets IdentitySecret
         /// </summary>
-        [DataMember(Name = "identity_secret", EmitDefaultValue = true)]
+        [DataMember(Name = "identity_secret", EmitDefaultValue = false)]
         public string IdentitySecret { get; set; }
 
         /// <summary>

@@ -68,79 +68,79 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = true)]
+        [DataMember(Name = "description", EmitDefaultValue = false)]
         public string Description { get; set; }
 
         /// <summary>
         /// Gets or Sets Instructions
         /// </summary>
-        [DataMember(Name = "instructions", EmitDefaultValue = true)]
+        [DataMember(Name = "instructions", EmitDefaultValue = false)]
         public string Instructions { get; set; }
 
         /// <summary>
         /// Gets or Sets FeedbackTags
         /// </summary>
-        [DataMember(Name = "feedback_tags", EmitDefaultValue = true)]
+        [DataMember(Name = "feedback_tags", EmitDefaultValue = false)]
         public List<string> FeedbackTags { get; set; }
 
         /// <summary>
         /// Gets or Sets AnnotatorsPerItem
         /// </summary>
-        [DataMember(Name = "annotators_per_item", EmitDefaultValue = true)]
+        [DataMember(Name = "annotators_per_item", EmitDefaultValue = false)]
         public int? AnnotatorsPerItem { get; set; }
 
         /// <summary>
         /// Gets or Sets LockTimeoutSeconds
         /// </summary>
-        [DataMember(Name = "lock_timeout_seconds", EmitDefaultValue = true)]
+        [DataMember(Name = "lock_timeout_seconds", EmitDefaultValue = false)]
         public int? LockTimeoutSeconds { get; set; }
 
         /// <summary>
         /// Gets or Sets CommentsEnabled
         /// </summary>
-        [DataMember(Name = "comments_enabled", EmitDefaultValue = true)]
+        [DataMember(Name = "comments_enabled", EmitDefaultValue = false)]
         public bool? CommentsEnabled { get; set; }
 
         /// <summary>
         /// Gets or Sets IsActive
         /// </summary>
-        [DataMember(Name = "is_active", EmitDefaultValue = true)]
+        [DataMember(Name = "is_active", EmitDefaultValue = false)]
         public bool? IsActive { get; set; }
 
         /// <summary>
         /// Gets or Sets EvaluatorId
         /// </summary>
-        [DataMember(Name = "evaluator_id", EmitDefaultValue = true)]
+        [DataMember(Name = "evaluator_id", EmitDefaultValue = false)]
         public Guid? EvaluatorId { get; set; }
 
         /// <summary>
         /// Gets or Sets ReviewerIds
         /// </summary>
-        [DataMember(Name = "reviewer_ids", EmitDefaultValue = true)]
+        [DataMember(Name = "reviewer_ids", EmitDefaultValue = false)]
         public List<Guid> ReviewerIds { get; set; }
 
         /// <summary>
         /// Gets or Sets ScoreTypeIds
         /// </summary>
-        [DataMember(Name = "score_type_ids", EmitDefaultValue = true)]
+        [DataMember(Name = "score_type_ids", EmitDefaultValue = false)]
         public List<Guid> ScoreTypeIds { get; set; }
 
         /// <summary>
         /// Gets or Sets AutoRules
         /// </summary>
-        [DataMember(Name = "auto_rules", EmitDefaultValue = true)]
+        [DataMember(Name = "auto_rules", EmitDefaultValue = false)]
         public AutoRules AutoRules { get; set; }
 
         /// <summary>
         /// Gets or Sets VisibleFields
         /// </summary>
-        [DataMember(Name = "visible_fields", EmitDefaultValue = true)]
+        [DataMember(Name = "visible_fields", EmitDefaultValue = false)]
         public List<ReviewField> VisibleFields { get; set; }
 
         /// <summary>

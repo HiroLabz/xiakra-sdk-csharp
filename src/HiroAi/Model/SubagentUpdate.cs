@@ -55,37 +55,37 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "name", EmitDefaultValue = true)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = true)]
+        [DataMember(Name = "description", EmitDefaultValue = false)]
         public string Description { get; set; }
 
         /// <summary>
         /// Gets or Sets SystemPrompt
         /// </summary>
-        [DataMember(Name = "system_prompt", EmitDefaultValue = true)]
+        [DataMember(Name = "system_prompt", EmitDefaultValue = false)]
         public string SystemPrompt { get; set; }
 
         /// <summary>
         /// Gets or Sets Tools
         /// </summary>
-        [DataMember(Name = "tools", EmitDefaultValue = true)]
+        [DataMember(Name = "tools", EmitDefaultValue = false)]
         public List<string> Tools { get; set; }
 
         /// <summary>
         /// Gets or Sets IsActive
         /// </summary>
-        [DataMember(Name = "is_active", EmitDefaultValue = true)]
+        [DataMember(Name = "is_active", EmitDefaultValue = false)]
         public bool? IsActive { get; set; }
 
         /// <summary>
         /// Gets or Sets ModelProfileId
         /// </summary>
-        [DataMember(Name = "model_profile_id", EmitDefaultValue = true)]
+        [DataMember(Name = "model_profile_id", EmitDefaultValue = false)]
         public Guid? ModelProfileId { get; set; }
 
         /// <summary>
