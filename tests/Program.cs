@@ -114,6 +114,7 @@ Assert(recorder.Last!.Method == "GET" && recorder.Last.Path == "/v1/agents/*/eve
 
 var signalChecks = await SignalTests.RunAsync(recorder, http, configuration);
 var contractChecks = await ContractTests.RunAsync(recorder, http, configuration);
+var parityChecks = await ParityTests.RunAsync();
 
 var manifest = JsonSerializer.Serialize(new
 {
@@ -126,7 +127,7 @@ if (System.Environment.GetEnvironmentVariable("UPDATE_SDK_COVERAGE") == "1")
 else
     Assert(File.Exists(manifestPath) && File.ReadAllText(manifestPath).Replace("\r\n", "\n") == manifest,
         "Coverage is stale. Run UPDATE_SDK_COVERAGE=1 dotnet run --project tests/HiroAi.CoverageTests.csproj");
-Console.WriteLine($"PASS: {methods} generated methods; {expected.Count} operations; {recorder.Operations.Select(o => o[(o.IndexOf(' ') + 1)..]).Distinct().Count()} paths; response/auth/error/cancellation checks; {signalChecks} signal/error-code checks; {contractChecks} chat/PATCH/sign-in contract checks.");
+Console.WriteLine($"PASS: {methods} generated methods; {expected.Count} operations; {recorder.Operations.Select(o => o[(o.IndexOf(' ') + 1)..]).Distinct().Count()} paths; response/auth/error/cancellation checks; {signalChecks} signal/error-code checks; {contractChecks} chat/PATCH/sign-in contract checks; {parityChecks} retry/error/webhook/config/raw/agent parity checks.");
 
 static string NormalizeTemplate(string path) => string.Join("/", path.Split('/').Select(p => p.StartsWith('{') && p.EndsWith('}') ? "*" : p));
 static void Assert(bool condition, string message) { if (!condition) throw new Exception(message); }

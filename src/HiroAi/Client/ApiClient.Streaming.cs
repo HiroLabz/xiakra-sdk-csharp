@@ -25,6 +25,14 @@ namespace HiroAi.Client
     /// </remarks>
     public partial class ApiClient : IStreamingClient
     {
+        /// <summary>
+        /// How long a stream may go without a line (a frame or a keep-alive comment) before it
+        /// fails with <see cref="TimeoutException"/>: 60 seconds by default, as in the other Xiakra
+        /// SDKs. It is the gap between lines, never the stream's total length, and it does not run
+        /// while your code is handling a frame. <see cref="Timeout.InfiniteTimeSpan"/> turns it off.
+        /// </summary>
+        public TimeSpan StreamIdleTimeout { get; set; } = TimeSpan.FromSeconds(60);
+
         static readonly JsonSerializerSettings StreamingSerializerSettings = new JsonSerializerSettings
         {
             // Matches SerializerSettings elsewhere in this SDK (see CustomJsonCodec in
@@ -95,23 +103,62 @@ namespace HiroAi.Client
             if (!response.IsSuccessStatusCode)
             {
                 var errorBody = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                var errorHeaders = new Multimap<string, string>();
+                foreach (var header in response.Headers)
+                {
+                    errorHeaders.Add(header.Key, ClientUtils.ParameterToString(header.Value));
+                }
+                foreach (var header in response.Content.Headers)
+                {
+                    errorHeaders.Add(header.Key, ClientUtils.ParameterToString(header.Value));
+                }
+                // The headers carry x-request-id and Retry-After for ApiException.RequestId and
+                // RetryAfterSeconds, as on the buffered path.
                 throw new ApiException(
                     (int)response.StatusCode,
                     $"Error calling API: {errorBody}",
-                    errorBody);
+                    errorBody,
+                    errorHeaders);
             }
 
             var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
             using var reader = new StreamReader(stream);
             var accumulator = new SseEventAccumulator();
+            var idleTimeout = StreamIdleTimeout;
 
-            // No cancellable ReadLineAsync overload on netstandard2.1 (confirmed via a real build —
-            // it was added to the BCL after this target framework was frozen); the loop condition
-            // is what actually honors cancellation here, same as the reference implementation this
-            // was ported alongside.
-            while (!reader.EndOfStream && !cancellationToken.IsCancellationRequested)
+            // netstandard2.1 has no cancellable ReadLineAsync, so a read waiting on a silent stream
+            // cannot see a token. Closing the response is what ends that read: the caller's token
+            // and the idle timer both close it, and the failure is reported as what caused it.
+            using var idle = new CancellationTokenSource();
+            using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, idle.Token);
+            using var closeOnStop = stop.Token.Register(() => response.Dispose());
+
+            while (true)
             {
-                var line = await reader.ReadLineAsync().ConfigureAwait(false);
+                if (idleTimeout > TimeSpan.Zero && idleTimeout != System.Threading.Timeout.InfiniteTimeSpan)
+                {
+                    idle.CancelAfter(idleTimeout);
+                }
+
+                string line;
+                try
+                {
+                    line = await reader.ReadLineAsync().ConfigureAwait(false);
+                }
+                catch (Exception) when (stop.IsCancellationRequested)
+                {
+                    line = null;
+                }
+
+                // The idle clock stops while the caller handles a frame.
+                idle.CancelAfter(System.Threading.Timeout.InfiniteTimeSpan);
+
+                if (stop.IsCancellationRequested)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    throw new TimeoutException(
+                        $"The stream sent nothing for {idleTimeout.TotalSeconds:0.###} s (StreamIdleTimeout); it was closed.");
+                }
                 if (line == null)
                 {
                     break;

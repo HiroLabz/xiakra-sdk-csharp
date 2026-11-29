@@ -9,7 +9,7 @@ package.
 Add to a Unity project's `Packages/manifest.json`:
 
 ```json
-"com.hirolabz.hiroaiapi-sdk": "https://github.com/HiroLabz/hiro-ai-sdk-csharp.git?path=/unity"
+"com.hirolabz.hiroaiapi-sdk": "https://github.com/HiroLabz/xiakra-sdk-csharp.git?path=/unity"
 ```
 
 Requires `com.unity.nuget.newtonsoft-json` (declared as a package dependency, so
@@ -79,6 +79,16 @@ regenerating/copying its `.meta` files will reproduce that.
   request, on both the buffered and the streamed path. `UnityWebRequestClient.StreamIdleTimeout`
   ends a stream that has sent no event for that long with a `TimeoutException`; it is off by
   default, so the long-lived signal streams stay open. Not yet run in a Unity Editor.
+- **Retries are opt-in.** `UnityWebRequestClient.Retry` is null by default, so every request is
+  sent once, as before. `Retry = HiroRetryPolicy.Default` retries 429/5xx and connection errors
+  for reads and the four idempotent writes (which then carry one generated `Idempotency-Key` per
+  call), waiting on the main thread with `Task.Yield` rather than a timer, so WebGL is not
+  excluded. Streams are never retried. A refused stream's `ApiException` now carries the
+  response headers (`RequestId`, `RetryAfterSeconds`). `HiroWebhooks` uses
+  `CryptographicOperations.FixedTimeEquals` (.NET Standard 2.1). None of this has been compiled
+  or run in a Unity Editor yet.
+- **The streaming surface is unchanged by the 2026-11-29 update** (hiro-ai-api `a2594d4f`): the
+  same nine SSE endpoints, all wrapped; the four added operations are buffered.
 - **`AgentOut`'s full, unfiltered console-authority response is unchanged.** This
   package does not add server-side or client-side filtering; a caller displaying
   agents to an end user still needs to project only the fields meant to be shown,

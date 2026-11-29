@@ -6,6 +6,7 @@ import argparse
 import copy
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -47,6 +48,12 @@ def prepare(spec: dict) -> dict:
             # generator otherwise emits a reference to a nonexistent AnyOf type.
             if {} in value.get("anyOf", []):
                 del value["anyOf"]
+            # A boolean const (Pydantic's Literal[True]) or one-value boolean enum would
+            # otherwise become `enum SavedEnum { True = true }`, which is not valid C#
+            # (CS0029). Keep it a plain bool; the server still enforces the value.
+            if value.get("type") == "boolean":
+                value.pop("const", None)
+                value.pop("enum", None)
             for child in value.values():
                 simplify(child)
         elif isinstance(value, list):
@@ -92,10 +99,58 @@ def omit_unset_fields(models: Path, names: set[str]) -> None:
         path.write_text("".join(lines), encoding="utf-8")
 
 
+INVALID_ENUM_MEMBER = re.compile(r"^\s*\w+\s*=\s*(true|false|\"[^\"]*\"|\d+\.\d+)\s*,?\s*$")
+
+
+def check_enum_members(models: Path) -> None:
+    """Fail when a generated enum member has a value C# enums cannot hold (bool, string, float).
+
+    Runs with or without the .NET SDK, so the class of bug that shipped as
+    `SavedEnum { True = true }` is caught even where `dotnet build` is unavailable.
+    """
+    problems = []
+    for path in sorted(models.glob("*.cs")):
+        inside = False
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if re.search(r"\benum\s+\w+", line):
+                inside = True
+            elif inside and line.strip() == "}":
+                inside = False
+            elif inside and INVALID_ENUM_MEMBER.match(line):
+                problems.append(f"{path.name}:{number}: {line.strip()}")
+    if problems:
+        raise SystemExit("Generated enums with non-integral values:\n" + "\n".join(problems))
+
+
+def build(require: bool) -> None:
+    """Compile the generated library so a broken generation fails here, not in a consumer."""
+    dotnet = shutil.which("dotnet")
+    if not dotnet:
+        if require:
+            raise SystemExit("--build requires the .NET SDK (dotnet) on PATH")
+        print("WARNING: dotnet not found; generated code was NOT compiled (pass --build to require it)")
+        return
+    for project in ("src/HiroAi/HiroAi.csproj", "tests/HiroAi.CoverageTests.csproj"):
+        result = subprocess.run([dotnet, "build", str(ROOT / project)], check=False)  # noqa: S603
+        if result.returncode:
+            raise SystemExit(f"Generated code does not compile: dotnet build {project} failed")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path)
+    parser.add_argument(
+        "--build", action="store_true", help="require dotnet and fail unless the output compiles"
+    )
+    parser.add_argument(
+        "--check-only", action="store_true", help="skip generation; only check and build"
+    )
     args = parser.parse_args()
+    if args.check_only:
+        check_enum_members(ROOT / "src" / "HiroAi" / "Model")
+        check_enum_members(ROOT / "unity" / "Runtime" / "Generated" / "Model")
+        build(require=args.build)
+        return
     jar = args.jar or ROOT / ".generator-cache" / f"openapi-generator-cli-{VERSION}.jar"
     if not jar.exists():
         jar.parent.mkdir(parents=True, exist_ok=True)
@@ -148,6 +203,19 @@ def main() -> None:
         # netstandard2.1 already supplies the HttpUtility API through its facade.
         text = text.replace('    <Reference Include="System.Web" />', "")
         project.write_text(text, encoding="utf-8")
+        # OpenAPI Generator 7.25.0's httpclient template hands a oneOf/anyOf response's
+        # HttpContent to the model's FromJson(string), which throws ArgumentException on every
+        # such response (the login answer, for one). Pass the body text instead.
+        client = source / "Client" / "ApiClient.cs"
+        text = client.read_text(encoding="utf-8")
+        broken = 'GetMethod("FromJson").Invoke(null, new object[] { response.Content })'
+        fixed = (
+            'GetMethod("FromJson").Invoke(null, new object[] '
+            "{ await response.Content.ReadAsStringAsync().ConfigureAwait(false) })"
+        )
+        if broken not in text:
+            raise SystemExit("Generated ApiClient changed shape; update generate.py")
+        client.write_text(text.replace(broken, fixed), encoding="utf-8")
         # The generated ApiException is not partial; ApiException.Hiro.cs (hand-written) adds
         # the API's string error code to it, so the class must be.
         exception = source / "Client" / "ApiException.cs"
@@ -174,6 +242,8 @@ def main() -> None:
         manifest.write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
         mirror_unity_package(destination)
     print(f"Generated {len(current)} files with OpenAPI Generator {VERSION}")
+    check_enum_members(ROOT / "src" / "HiroAi" / "Model")
+    build(require=args.build)
 
 
 UNITY_MIRRORED_FOLDERS = ("Api", "Model", "Client", "Streaming")

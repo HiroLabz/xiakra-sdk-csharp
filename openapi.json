@@ -10584,6 +10584,72 @@
         }
       }
     },
+    "/v1/dojo/mcp/enroll": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Enroll Dojo Mcp",
+        "description": "Put Dojo's MCP server on the player's workspace, checked and on; a no-op once it is.\n\nCalled by the game with the player's own Hiro session when they open Dojo. The server's\nkey and identity secret come from Hiro's settings and are never sent or returned.",
+        "operationId": "enroll_dojo_mcp_v1_dojo_mcp_enroll_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DojoMcpEnrollOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/agent/invoke": {
       "post": {
         "tags": [
@@ -15374,7 +15440,7 @@
           "agent-data"
         ],
         "summary": "List Agent Triggers",
-        "description": "This agent's triggers (webhook tokens + schedules).",
+        "description": "This agent's triggers (schedules, and \u2014 for a manager \u2014 the webhook fire token).\n\nThe fire token runs the agent through the unauthenticated ``POST /v1/triggers/{token}``,\nso it is a credential: a view-only caller sees the schedules but not the token.",
         "operationId": "list_agent_triggers_v1_agents__agent_id__triggers_get",
         "parameters": [
           {
@@ -16756,7 +16822,7 @@
           "agent-data"
         ],
         "summary": "Create Agent Document",
-        "description": "Ingest one document into this agent's corpus (multipart ``file`` or ``url``).\n\n``end_user`` scopes the document to that one customer (private knowledge only\nthey can retrieve when the agent isolates); omit it for universal/shared\nknowledge every customer can read \u2014 the console default.",
+        "description": "Ingest one document into this agent's corpus (multipart ``file`` or ``url``).\n\n``end_user`` scopes the document to that one customer (private knowledge only\nthey can retrieve when the agent isolates); omit it for universal/shared\nknowledge every customer can read \u2014 the console default. ``principal_id`` does the\nsame by the customer's record id (``GET /agents/{id}/customers``), which also reaches a\nshare-link visitor; it wins when both are sent.",
         "operationId": "create_agent_document_v1_agents__agent_id__documents_post",
         "parameters": [
           {
@@ -18857,7 +18923,7 @@
           "agent-data"
         ],
         "summary": "List Agent Mcp Servers",
-        "description": "This agent's registered MCP servers \u2014 never the credential.",
+        "description": "This agent's registered MCP servers \u2014 never the credential.\n\nEach carries ``in_published_version``, so the console can say which active servers live\nchats cannot use until the agent is published again.",
         "operationId": "list_agent_mcp_servers_v1_agents__agent_id__mcp_servers_get",
         "parameters": [
           {
@@ -19459,7 +19525,7 @@
           "agent-data"
         ],
         "summary": "List Agent Mcp Tools",
-        "description": "Enumerate the live tools across this agent's active MCP servers (egress-guarded).",
+        "description": "Enumerate the live tools across this agent's active MCP servers (egress-guarded).\n\nEach tool's ``input_schema`` and ``param_visibility`` come back only with\n``include_schema=true``; ``GET /mcp-tools/{tool_key}`` returns one tool in full.",
         "operationId": "list_agent_mcp_tools_v1_agents__agent_id__mcp_tools_get",
         "parameters": [
           {
@@ -19470,6 +19536,16 @@
               "type": "string",
               "format": "uuid",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "include_schema",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Schema"
             }
           },
           {
@@ -19516,6 +19592,91 @@
                     "$ref": "#/components/schemas/McpToolOut"
                   },
                   "title": "Response List Agent Mcp Tools V1 Agents  Agent Id  Mcp Tools Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/agents/{agent_id}/mcp-tools/{tool_key}": {
+      "get": {
+        "tags": [
+          "agent-data"
+        ],
+        "summary": "Get Agent Mcp Tool",
+        "description": "One of this agent's connected-app tools in full, by its ``<server>__<tool>`` key.",
+        "operationId": "get_agent_mcp_tool_v1_agents__agent_id__mcp_tools__tool_key__get",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "tool_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Tool Key"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpToolOut"
                 }
               }
             }
@@ -21178,7 +21339,7 @@
           "agent-data"
         ],
         "summary": "List Trigger Fire Logs",
-        "description": "This trigger's own fire log \u2014 every webhook, Slack or schedule fire it made.\n\nRecorded only for deliveries that reached the agent turn; a console Test run is\nnot one (see ``services.trigger_run._log_delivery``).",
+        "description": "This trigger's own fire log \u2014 every webhook, Slack or schedule fire it made.\n\nIncludes console Test runs, marked ``is_test`` (see ``services.trigger_run._log_delivery``).",
         "operationId": "list_trigger_fire_logs_v1_agents__agent_id__triggers__trigger_id__logs_get",
         "parameters": [
           {
@@ -27023,7 +27184,7 @@
           "auth"
         ],
         "summary": "Login",
-        "description": "Check email + password, then ask for the second step (401 bad credentials, 429 throttled).\n\nThe answer is discriminated by ``status``. Normally it is ``second_factor_required``\nwith a challenge token to finish at ``/v1/auth/login/second-factor``; a person with no\nauthenticator app has already been emailed a code. A browser holding a trusted-device\ncookie for this person gets ``signed_in`` with the session (and the session cookie)\nstraight away. A locked account gets exactly the same 401 as a wrong password; its\nowner is told by email.",
+        "description": "Check email + password, then ask for the second step (401 bad credentials, 429 throttled).\n\nThe answer is discriminated by ``status``. Normally it is ``second_factor_required``\nwith a challenge token to finish at ``/v1/auth/login/second-factor``; a person with no\nauthenticator app has already been emailed a code. A browser holding a trusted-device\ncookie for this person gets ``signed_in`` with the session (and the session cookie)\nstraight away. A locked account gets exactly the same 401 as a wrong password; its\nowner is told by email. A step the database cannot serve within\n``auth_sign_in_deadline_seconds`` is a retryable 503 ``service_busy``.",
         "operationId": "login_v1_auth_login_post",
         "requestBody": {
           "content": {
@@ -34637,7 +34798,7 @@
           "documents"
         ],
         "summary": "Create Document",
-        "description": "Ingest one document from a multipart ``file`` or a fetchable ``url``.\n\n``end_user`` is the caller's own id for the person the document belongs to. On\nan agent that isolates per end user it makes the document private to them;\nwithout it the document is tenant knowledge every end user can read.\n\nReturns immediately with the ``pending``/``parsing`` row when the worker\npicks it up; with no Redis pool the pipeline runs inline and the response\nalready carries the terminal ``ready``/``failed`` status.",
+        "description": "Ingest one document from a multipart ``file`` or a fetchable ``url``.\n\n``end_user`` is the caller's own id for the person the document belongs to. On\nan agent that isolates per end user it makes the document private to them;\nwithout it the document is tenant knowledge every end user can read. ``principal_id``\nis the customer's record id (``GET /agents/{id}/customers``) and does the same, including\nfor a share-link visitor; it wins when both are sent.\n\nReturns immediately with the ``pending``/``parsing`` row when the worker\npicks it up; with no Redis pool the pipeline runs inline and the response\nalready carries the terminal ``ready``/``failed`` status.",
         "operationId": "create_document_v1_documents_post",
         "parameters": [
           {
@@ -42828,7 +42989,7 @@
           "onboarding"
         ],
         "summary": "Complete Onboarding",
-        "description": "Mark the caller's onboarding complete and return a fresh session (401 for API keys).\n\nThe onboarding flag is a pure UX marker sourced from ``auth.user_id`` (never a\nrequest body), so a caller can only ever stamp their own row. Idempotent: a\nrepeat call returns the same projection with a 200, and a repeat with the same\n``template_id`` returns the agent already created for it rather than a second one.\nStamp and template creation share the request's unit of work.",
+        "description": "Mark the caller's onboarding complete and return a fresh session (401 for API keys).\n\nThe onboarding flag is a pure UX marker sourced from ``auth.user_id`` (never a\nrequest body), so a caller can only ever stamp their own row. Idempotent: a\nrepeat call returns the same projection with a 200, and a repeat with the same\n``template_id`` returns the agent already created for it rather than a second one.\nStamp and template creation share the request's unit of work. Only the real transition\nsends the welcome email, after the response, so a repeat call never mails twice.",
         "operationId": "complete_onboarding_v1_onboarding_complete_post",
         "parameters": [
           {
@@ -42888,6 +43049,146 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OnboardingCompleteOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/pro-mode": {
+      "get": {
+        "tags": [
+          "pro-mode"
+        ],
+        "summary": "Get Pro Mode",
+        "description": "The caller's level and the modules their navigation shows.",
+        "operationId": "get_pro_mode_v1_me_pro_mode_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProModeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "pro-mode"
+        ],
+        "summary": "Update Pro Mode",
+        "description": "Change the caller's level, their own module set, or the intro dialog's seen flag.",
+        "operationId": "update_pro_mode_v1_me_pro_mode_patch",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProModeIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProModeOut"
                 }
               }
             }
@@ -71661,6 +71962,18 @@
               }
             ],
             "title": "End User"
+          },
+          "principal_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Principal Id"
           }
         },
         "type": "object",
@@ -71701,6 +72014,18 @@
               }
             ],
             "title": "End User"
+          },
+          "principal_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Principal Id"
           }
         },
         "type": "object",
@@ -74448,10 +74773,11 @@
         "type": "string",
         "enum": [
           "live",
-          "tests"
+          "tests",
+          "before_reply"
         ],
         "title": "CheckTarget",
-        "description": "Where a check scores answers: real conversations, test runs, or both."
+        "description": "Where a check scores answers: real conversations, test runs, or both.\n\n``before_reply`` is different in kind: the check grades the agent's answer inside the run,\nbefore it is sent, and the agent revises until the check passes or the revision cap is hit\n(deepagents ``RubricMiddleware``). It never writes a score row, so on its own it leaves the\ncheck ``offline`` and out of the live sweep."
       },
       "CheckType": {
         "type": "string",
@@ -84453,6 +84779,47 @@
         "title": "DojoConnectOut",
         "description": "What the game reads once at startup, after sign-in (ticket 14ze67xbmnv, N10)."
       },
+      "DojoMcpEnrollOut": {
+        "properties": {
+          "server_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Server Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "changed": {
+            "type": "boolean",
+            "title": "Changed"
+          },
+          "tools": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tools"
+          },
+          "tool_permissions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Tool Permissions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "server_id",
+          "name",
+          "changed",
+          "tools",
+          "tool_permissions"
+        ],
+        "title": "DojoMcpEnrollOut",
+        "description": "Dojo's MCP server on the player's workspace. Never its key or identity secret."
+      },
       "DojoTokenOut": {
         "properties": {
           "token": {
@@ -85798,7 +86165,7 @@
                   "$ref": "#/components/schemas/CheckTarget"
                 },
                 "type": "array",
-                "maxItems": 2,
+                "maxItems": 3,
                 "minItems": 1
               },
               {
@@ -86022,7 +86389,7 @@
                   "$ref": "#/components/schemas/CheckTarget"
                 },
                 "type": "array",
-                "maxItems": 2,
+                "maxItems": 3,
                 "minItems": 1
               },
               {
@@ -87039,7 +87406,7 @@
                   "$ref": "#/components/schemas/CheckTarget"
                 },
                 "type": "array",
-                "maxItems": 2,
+                "maxItems": 3,
                 "minItems": 1
               },
               {
@@ -95081,6 +95448,27 @@
         "title": "KnowledgeTrendPoint",
         "description": "One day of measured retrievals, for the answerability trend chart."
       },
+      "LaunchStageOut": {
+        "properties": {
+          "waitlist_open": {
+            "type": "boolean",
+            "title": "Waitlist Open",
+            "description": "The waitlist form takes signups."
+          },
+          "registration_open": {
+            "type": "boolean",
+            "title": "Registration Open",
+            "description": "Anyone may create an account. False in closed beta: only selected emails."
+          }
+        },
+        "type": "object",
+        "required": [
+          "waitlist_open",
+          "registration_open"
+        ],
+        "title": "LaunchStageOut",
+        "description": "What the landing, sign-in and register pages offer right now."
+      },
       "LayerOverrides": {
         "properties": {
           "instructions_mode": {
@@ -98372,6 +98760,28 @@
               }
             ],
             "title": "Oauth Status"
+          },
+          "in_published_version": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Published Version"
+          },
+          "managed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Managed By"
           },
           "created_at": {
             "type": "string",
@@ -102820,6 +103230,75 @@
         "title": "NiruNotificationOut",
         "description": "One in-app notification."
       },
+      "NiruPairApproveOut": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Device Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id"
+        ],
+        "title": "NiruPairApproveOut",
+        "description": "The device an approved pairing created."
+      },
+      "NiruPairCheckOut": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "started_at"
+        ],
+        "title": "NiruPairCheckOut",
+        "description": "The device a pairing code points at, and when its pairing started."
+      },
+      "NiruPairCodeIn": {
+        "properties": {
+          "user_code": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 4,
+            "title": "User Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "user_code"
+        ],
+        "title": "NiruPairCodeIn",
+        "description": "The code a watch shows while it waits to be paired."
+      },
       "NiruPinIn": {
         "properties": {
           "pin": {
@@ -103599,16 +104078,26 @@
             },
             "type": "array",
             "title": "Items"
+          },
+          "phone_verified": {
+            "type": "boolean",
+            "title": "Phone Verified"
+          },
+          "email_verified": {
+            "type": "boolean",
+            "title": "Email Verified"
           }
         },
         "type": "object",
         "required": [
           "required",
           "completed",
-          "items"
+          "items",
+          "phone_verified",
+          "email_verified"
         ],
         "title": "NiruSetupOut",
-        "description": "The member's Niru setup. ``required`` is false when no setup can be asked of them."
+        "description": "The member's Niru setup. ``required`` is false when no setup can be asked of them.\n\n``phone_verified`` and ``email_verified`` are informational: completion follows ``items``.\n``unverified_channels`` (not sent) names the ready channels still to verify, for the 409 text."
       },
       "NiruSkillCreateIn": {
         "properties": {
@@ -105934,6 +106423,67 @@
               }
             ]
           },
+          "ai_experience": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "beginner",
+                  "intermediate",
+                  "advanced"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Experience"
+          },
+          "workspace_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workspace Name"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          },
+          "company_size": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "1-10",
+                  "11-50",
+                  "51-200",
+                  "201-500",
+                  "501-1000",
+                  "1000+"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Size"
+          },
           "use_cases": {
             "anyOf": [
               {
@@ -105941,11 +106491,12 @@
                   "type": "string",
                   "enum": [
                     "customer_support",
-                    "sales_follow_up",
-                    "scheduling",
-                    "research",
-                    "content_writing",
-                    "data_reports",
+                    "sales_outreach",
+                    "research_analysis",
+                    "content_creation",
+                    "operations_automation",
+                    "data_processing",
+                    "personal_assistant",
                     "other"
                   ]
                 },
@@ -105973,7 +106524,7 @@
         },
         "type": "object",
         "title": "OnboardingCompleteIn",
-        "description": "Optional onboarding payload; an empty body keeps the pre-CR-02 behaviour.\n\n``account_type``, ``profile`` and ``use_cases`` are the wizard's answers, saved on the\ncaller's own user row whenever they are sent."
+        "description": "Optional onboarding payload; an empty body keeps the pre-CR-02 behaviour.\n\n``account_type``, ``profile``, ``ai_experience`` and ``use_cases`` are the wizard's answers,\nsaved on the caller's own user row whenever they are sent. ``workspace_name`` renames the\ncaller's home workspace only when they may manage it, and is ignored otherwise.\n``industry`` and ``company_size`` are the organization answers; an organization that sends\nits profile must send ``company_size``."
       },
       "OnboardingCompleteOut": {
         "properties": {
@@ -106094,9 +106645,16 @@
             "title": "Country"
           },
           "time_zone": {
-            "type": "string",
-            "maxLength": 64,
-            "minLength": 1,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Time Zone"
           }
         },
@@ -106105,11 +106663,10 @@
           "first_name",
           "last_name",
           "job_title",
-          "country",
-          "time_zone"
+          "country"
         ],
         "title": "OnboardingProfileIn",
-        "description": "The personal information step of the onboarding wizard (all fields required)."
+        "description": "The personal information step of the onboarding wizard (``time_zone`` is optional)."
       },
       "OnboardingTemplateOut": {
         "properties": {
@@ -107309,6 +107866,22 @@
         ],
         "title": "OrganizationCreate",
         "description": "Create a new organization (and its first project) for the current console user."
+      },
+      "OrganizationDelete": {
+        "properties": {
+          "confirm_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Confirm Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "confirm_name"
+        ],
+        "title": "OrganizationDelete",
+        "description": "Delete the active organization; the caller types its exact name to confirm."
       },
       "OrganizationMembershipOut": {
         "properties": {
@@ -112101,7 +112674,7 @@
               "$ref": "#/components/schemas/PreviewAbility"
             },
             "type": "array",
-            "maxItems": 11,
+            "maxItems": 12,
             "title": "Preview Abilities"
           }
         },
@@ -112125,7 +112698,8 @@
           "agent_media",
           "agent_calls",
           "workflow_proposals",
-          "company_map"
+          "company_map",
+          "agent_files"
         ],
         "title": "PreviewAbility",
         "description": "The abilities that can be switched on per workspace."
@@ -112418,6 +112992,336 @@
         ],
         "title": "PrincipalOut",
         "description": "One end user as the console reads them.\n\n``origin`` names the surface that created the row, so a directory can show an id\nnobody typed in for what it is (a widget visitor, an API caller's end user, a test\nrun) rather than as an unexplained entry.\n\n``display_label`` is the name to print. The customer directory used to render\n``external_id`` raw, and a console-made principal's external id is the operator's\nown user UUID \u2014 so the list showed a bare id that no one had added and nothing\nexplained (ticket 86d48mkpz). The label comes from the same\n:func:`~hiro_ai.domain.usage.principal_display_label` the spend breakdown uses, so\none customer cannot be two different names on two screens."
+      },
+      "ProModeCatalogEntry": {
+        "properties": {
+          "module": {
+            "type": "string",
+            "enum": [
+              "home.dashboard",
+              "niru.build",
+              "studio.home",
+              "studio.how_it_works",
+              "studio.instructions",
+              "studio.knowledge.overview",
+              "studio.knowledge.documents",
+              "studio.knowledge.tables",
+              "studio.knowledge.memory",
+              "studio.knowledge.customers",
+              "studio.knowledge.sharing",
+              "studio.knowledge.search_settings",
+              "studio.knowledge.usage",
+              "studio.tools.tools",
+              "studio.tools.mcp",
+              "studio.tools.skills",
+              "studio.tools.capabilities",
+              "studio.tools.approvals",
+              "studio.tools.lessons",
+              "studio.tools.calls",
+              "studio.tools.environment",
+              "studio.team",
+              "studio.response",
+              "studio.chat_sharing",
+              "studio.spec",
+              "studio.coding",
+              "studio.model_limits",
+              "studio.quality",
+              "studio.deploy.widget",
+              "studio.deploy.api",
+              "studio.deploy.apps",
+              "studio.deploy.messaging",
+              "studio.deploy.automations",
+              "studio.deploy.sharing",
+              "studio.monitor.logs",
+              "studio.monitor.cost",
+              "studio.monitor.jobs",
+              "studio.monitor.inbox",
+              "studio.monitor.instances",
+              "studio.monitor.alerts",
+              "studio.monitor.guardrails",
+              "build.shared_with_me",
+              "build.tools",
+              "build.dev_space",
+              "build.knowledge",
+              "build.skills",
+              "build.prompts",
+              "build.integrations",
+              "build.channels",
+              "build.marketplace",
+              "operate.playground",
+              "operate.approvals",
+              "operate.observability",
+              "operate.analytics",
+              "operate.operations",
+              "operate.alerts",
+              "operate.feedback",
+              "operate.webhooks",
+              "operate.audit_log",
+              "settings.models",
+              "settings.developer",
+              "settings.team",
+              "settings.billing",
+              "settings.api_keys",
+              "settings.account",
+              "more.office",
+              "more.modules"
+            ],
+            "title": "Module"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "title": "Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "module",
+          "level"
+        ],
+        "title": "ProModeCatalogEntry",
+        "description": "One module and the lowest level that shows it."
+      },
+      "ProModeIn": {
+        "properties": {
+          "level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "beginner",
+                  "intermediate",
+                  "advanced"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "modules": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "home.dashboard",
+                    "niru.build",
+                    "studio.home",
+                    "studio.how_it_works",
+                    "studio.instructions",
+                    "studio.knowledge.overview",
+                    "studio.knowledge.documents",
+                    "studio.knowledge.tables",
+                    "studio.knowledge.memory",
+                    "studio.knowledge.customers",
+                    "studio.knowledge.sharing",
+                    "studio.knowledge.search_settings",
+                    "studio.knowledge.usage",
+                    "studio.tools.tools",
+                    "studio.tools.mcp",
+                    "studio.tools.skills",
+                    "studio.tools.capabilities",
+                    "studio.tools.approvals",
+                    "studio.tools.lessons",
+                    "studio.tools.calls",
+                    "studio.tools.environment",
+                    "studio.team",
+                    "studio.response",
+                    "studio.chat_sharing",
+                    "studio.spec",
+                    "studio.coding",
+                    "studio.model_limits",
+                    "studio.quality",
+                    "studio.deploy.widget",
+                    "studio.deploy.api",
+                    "studio.deploy.apps",
+                    "studio.deploy.messaging",
+                    "studio.deploy.automations",
+                    "studio.deploy.sharing",
+                    "studio.monitor.logs",
+                    "studio.monitor.cost",
+                    "studio.monitor.jobs",
+                    "studio.monitor.inbox",
+                    "studio.monitor.instances",
+                    "studio.monitor.alerts",
+                    "studio.monitor.guardrails",
+                    "build.shared_with_me",
+                    "build.tools",
+                    "build.dev_space",
+                    "build.knowledge",
+                    "build.skills",
+                    "build.prompts",
+                    "build.integrations",
+                    "build.channels",
+                    "build.marketplace",
+                    "operate.playground",
+                    "operate.approvals",
+                    "operate.observability",
+                    "operate.analytics",
+                    "operate.operations",
+                    "operate.alerts",
+                    "operate.feedback",
+                    "operate.webhooks",
+                    "operate.audit_log",
+                    "settings.models",
+                    "settings.developer",
+                    "settings.team",
+                    "settings.billing",
+                    "settings.api_keys",
+                    "settings.account",
+                    "more.office",
+                    "more.modules"
+                  ]
+                },
+                "type": "array",
+                "maxItems": 67
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modules"
+          },
+          "reset": {
+            "type": "boolean",
+            "title": "Reset",
+            "default": false
+          },
+          "intro_seen": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intro Seen"
+          }
+        },
+        "type": "object",
+        "title": "ProModeIn",
+        "description": "A change to the caller's Pro Mode. Fields left out keep what is stored.\n\n``modules`` replaces the custom set; an empty list or ``reset`` clears it back to the level's\ndefaults. Picking a new ``level`` alone also clears it, so the level's defaults show."
+      },
+      "ProModeOut": {
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "title": "Level"
+          },
+          "custom": {
+            "type": "boolean",
+            "title": "Custom"
+          },
+          "modules": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "home.dashboard",
+                "niru.build",
+                "studio.home",
+                "studio.how_it_works",
+                "studio.instructions",
+                "studio.knowledge.overview",
+                "studio.knowledge.documents",
+                "studio.knowledge.tables",
+                "studio.knowledge.memory",
+                "studio.knowledge.customers",
+                "studio.knowledge.sharing",
+                "studio.knowledge.search_settings",
+                "studio.knowledge.usage",
+                "studio.tools.tools",
+                "studio.tools.mcp",
+                "studio.tools.skills",
+                "studio.tools.capabilities",
+                "studio.tools.approvals",
+                "studio.tools.lessons",
+                "studio.tools.calls",
+                "studio.tools.environment",
+                "studio.team",
+                "studio.response",
+                "studio.chat_sharing",
+                "studio.spec",
+                "studio.coding",
+                "studio.model_limits",
+                "studio.quality",
+                "studio.deploy.widget",
+                "studio.deploy.api",
+                "studio.deploy.apps",
+                "studio.deploy.messaging",
+                "studio.deploy.automations",
+                "studio.deploy.sharing",
+                "studio.monitor.logs",
+                "studio.monitor.cost",
+                "studio.monitor.jobs",
+                "studio.monitor.inbox",
+                "studio.monitor.instances",
+                "studio.monitor.alerts",
+                "studio.monitor.guardrails",
+                "build.shared_with_me",
+                "build.tools",
+                "build.dev_space",
+                "build.knowledge",
+                "build.skills",
+                "build.prompts",
+                "build.integrations",
+                "build.channels",
+                "build.marketplace",
+                "operate.playground",
+                "operate.approvals",
+                "operate.observability",
+                "operate.analytics",
+                "operate.operations",
+                "operate.alerts",
+                "operate.feedback",
+                "operate.webhooks",
+                "operate.audit_log",
+                "settings.models",
+                "settings.developer",
+                "settings.team",
+                "settings.billing",
+                "settings.api_keys",
+                "settings.account",
+                "more.office",
+                "more.modules"
+              ]
+            },
+            "type": "array",
+            "title": "Modules"
+          },
+          "intro_seen": {
+            "type": "boolean",
+            "title": "Intro Seen"
+          },
+          "catalog": {
+            "items": {
+              "$ref": "#/components/schemas/ProModeCatalogEntry"
+            },
+            "type": "array",
+            "title": "Catalog"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "custom",
+          "modules",
+          "intro_seen",
+          "catalog"
+        ],
+        "title": "ProModeOut",
+        "description": "The caller's Pro Mode.\n\n``level`` is the level they chose, or the onboarding AI experience answer while they have\nchosen none, or Beginner. ``modules`` is what the navigation shows: their own set when they\nsaved one (``custom`` is then true), else ``level``'s defaults. ``intro_seen`` is whether the\none-time \"customize your module access\" dialog has been shown."
       },
       "ProfileClearOut": {
         "properties": {
@@ -116130,6 +117034,20 @@
               }
             ],
             "title": "Invite Token"
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9._:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id"
           }
         },
         "type": "object",
@@ -124018,7 +124936,8 @@
               "custom",
               "agent",
               "mcp",
-              "table"
+              "table",
+              "app"
             ],
             "title": "Source"
           },
@@ -125651,6 +126570,18 @@
             "type": "integer",
             "title": "Expires In",
             "description": "Seconds until the challenge closes."
+          },
+          "resend_after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resend After",
+            "description": "Set when an emailed code was just sent: seconds before another may be requested. Null when nothing was emailed (authenticator-only start)."
           }
         },
         "type": "object",
@@ -136119,6 +137050,11 @@
               }
             ],
             "title": "Error Message"
+          },
+          "is_test": {
+            "type": "boolean",
+            "title": "Is Test",
+            "default": false
           }
         },
         "type": "object",
@@ -136128,7 +137064,7 @@
           "outcome"
         ],
         "title": "TriggerFireLogOut",
-        "description": "One row of a trigger's own fire log (``GET .../triggers/{id}/logs``).\n\nRecorded only for deliveries that reached the agent turn \u2014 a console Test run\nwithholds it for the same reason it withholds the Slack delivery line\n(:func:`~hiro_ai.services.trigger_run._log_delivery`): a sample payload the\nconsole invented is not evidence about how the trigger is really firing."
+        "description": "One row of a trigger's own fire log (``GET .../triggers/{id}/logs``).\n\nDeliveries that reached the agent turn, plus console Test runs, which carry\n``is_test`` so the console can label them: the sample payload the console invented is\nnot evidence about how the trigger is really firing, though the run itself happened.\n(A Test run still writes no Slack delivery line \u2014\n:func:`~hiro_ai.services.trigger_run._log_delivery`.)"
       },
       "TriggerFireOutcome": {
         "type": "string",
@@ -136159,6 +137095,30 @@
               }
             ],
             "title": "Message"
+          },
+          "output": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
           }
         },
         "type": "object",
@@ -138056,6 +139016,167 @@
         ],
         "title": "VisionModelOut",
         "description": "One vision-capable model within its vendor family."
+      },
+      "WaitlistJoinIn": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 320,
+            "title": "Email"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "marketing_consent": {
+            "type": "boolean",
+            "const": true,
+            "title": "Marketing Consent",
+            "description": "The person ticked the product-updates consent box (required)."
+          },
+          "consent_text": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Consent Text",
+            "description": "The consent wording the person agreed to, exactly as shown."
+          },
+          "form_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$",
+            "title": "Form Id",
+            "description": "Which form on which page took the signup, e.g. ``xiakra-landing-hero``."
+          },
+          "signup_page": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signup Page"
+          },
+          "referrer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Referrer"
+          },
+          "utm_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Utm Source"
+          },
+          "utm_medium": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Utm Medium"
+          },
+          "utm_campaign": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Utm Campaign"
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9._:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id",
+            "description": "The browser's PostHog device id, to spot repeat signups."
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "name",
+          "marketing_consent",
+          "consent_text",
+          "form_id"
+        ],
+        "title": "WaitlistJoinIn",
+        "description": "One waitlist signup from the landing page form."
+      },
+      "WaitlistJoinOut": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "WaitlistJoinOut",
+        "description": "The same acknowledgement for a first and a repeat signup."
       },
       "WandGenerateRequest": {
         "properties": {

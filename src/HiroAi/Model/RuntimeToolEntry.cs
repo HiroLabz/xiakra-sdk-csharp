@@ -66,7 +66,13 @@ namespace HiroAi.Model
             /// Enum Table for value: table
             /// </summary>
             [EnumMember(Value = "table")]
-            Table = 5
+            Table = 5,
+
+            /// <summary>
+            /// Enum App for value: app
+            /// </summary>
+            [EnumMember(Value = "app")]
+            App = 6
         }
 
 

@@ -139,32 +139,119 @@ namespace HiroAi.Client
                 builder.AddQueryParameters(options.QueryParameters);
             }
 
-            using (var request = BuildRequest(method, builder.GetFullUri(), options))
+            var uri = builder.GetFullUri();
+            var retry = Retry;
+            string stampedKey = null;
+            var replayable = false;
+            if (retry != null)
             {
-                ApplyHeaders(request, options, configuration);
-
-                if (configuration.Timeout > TimeSpan.Zero)
+                var key = HeaderValue(options, HiroRetryPolicy.IdempotencyHeader);
+                if (!HiroRetryPolicy.IsReplayableMethod(method) && HiroRetryPolicy.HonoursIdempotency(path)
+                    && string.IsNullOrEmpty(key))
                 {
-                    // UnityWebRequest.timeout is whole seconds; round up so a sub-second
-                    // configured timeout never becomes "no timeout at all" (0 means unlimited).
-                    var seconds = (int)Math.Ceiling(configuration.Timeout.TotalSeconds);
-                    request.timeout = Math.Max(seconds, 1);
-                }
-
-                var operation = request.SendWebRequest();
-
-                using (new MainThreadAbort(request, cancellationToken))
-                {
-                    while (!operation.isDone)
+                    var body = options.Data == null ? null : JsonConvert.SerializeObject(options.Data, SerializerSettings);
+                    if (HiroRetryPolicy.ShouldStampIdempotencyKey(method, path, body, key))
                     {
-                        await Task.Yield();
+                        // One key per call, not per attempt: every retry is the same logical request.
+                        stampedKey = HiroRetryPolicy.NewIdempotencyKey();
+                        key = stampedKey;
                     }
                 }
-
-                cancellationToken.ThrowIfCancellationRequested();
-
-                return BuildResponse<T>(request);
+                replayable = HiroRetryPolicy.IsReplayable(method, path, key);
             }
+
+            for (var attempt = 0; ; attempt++)
+            {
+                TimeSpan backoff;
+                using (var request = BuildRequest(method, uri, options, rewindFiles: replayable))
+                {
+                    ApplyHeaders(request, options, configuration);
+                    if (stampedKey != null)
+                    {
+                        request.SetRequestHeader(HiroRetryPolicy.IdempotencyHeader, stampedKey);
+                    }
+
+                    if (configuration.Timeout > TimeSpan.Zero)
+                    {
+                        // UnityWebRequest.timeout is whole seconds; round up so a sub-second
+                        // configured timeout never becomes "no timeout at all" (0 means unlimited).
+                        var seconds = (int)Math.Ceiling(configuration.Timeout.TotalSeconds);
+                        request.timeout = Math.Max(seconds, 1);
+                    }
+
+                    var operation = request.SendWebRequest();
+
+                    using (new MainThreadAbort(request, cancellationToken))
+                    {
+                        while (!operation.isDone)
+                        {
+                            await Task.Yield();
+                        }
+                    }
+
+                    cancellationToken.ThrowIfCancellationRequested();
+
+                    if (!replayable || !retry.CanRetry(attempt) || !IsTransient(request))
+                    {
+                        return BuildResponse<T>(request);
+                    }
+
+                    backoff = retry.GetDelay(attempt, request.GetResponseHeader(HiroRetryPolicy.RetryAfterHeader));
+                }
+
+                await WaitOnMainThreadAsync(backoff, cancellationToken);
+            }
+        }
+
+        /// <summary>
+        /// Retries and automatic <c>Idempotency-Key</c>s for the buffered calls, with the rules of
+        /// <see cref="HiroRetryPolicy"/>; null (the default) sends every request exactly once, as
+        /// before.
+        /// </summary>
+        /// <remarks>
+        /// Set <c>Retry = HiroRetryPolicy.Default</c> to retry 429/500/502/503/504 and connection
+        /// failures for <c>GET</c>/<c>HEAD</c> and the four idempotent writes (invoke, resume,
+        /// workflow execute, documents/extract), which then carry one generated key per call. The
+        /// backoff waits on the main thread (<c>Task.Yield</c>, no timer), so it also works on
+        /// WebGL, and a cancelled token ends it. Streams (<see cref="StreamAsync"/>) are never
+        /// retried.
+        /// </remarks>
+        public HiroRetryPolicy Retry { get; set; }
+
+        static bool IsTransient(UnityWebRequest request)
+        {
+            return request.result == UnityWebRequest.Result.ConnectionError
+                || HiroRetryPolicy.IsRetryableStatus((int)request.responseCode);
+        }
+
+        static async Task WaitOnMainThreadAsync(TimeSpan delay, CancellationToken cancellationToken)
+        {
+            var until = DateTime.UtcNow + delay;
+            while (DateTime.UtcNow < until)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                await Task.Yield();
+            }
+            cancellationToken.ThrowIfCancellationRequested();
+        }
+
+        static string HeaderValue(RequestOptions options, string name)
+        {
+            if (options.HeaderParameters == null)
+            {
+                return null;
+            }
+            foreach (var header in options.HeaderParameters)
+            {
+                if (string.Equals(header.Key, name, StringComparison.OrdinalIgnoreCase))
+                {
+                    foreach (var value in header.Value)
+                    {
+                        return value;
+                    }
+                }
+            }
+            return null;
         }
 
         /// <inheritdoc />
@@ -285,7 +372,7 @@ namespace HiroAi.Client
                     // carries its code in ApiException.HiroCode, as on the buffered path.
                     var errorBody = handler.Text;
                     throw new ApiException((int)request.responseCode,
-                        "Error calling API: " + errorBody, errorBody);
+                        "Error calling API: " + errorBody, errorBody, HeadersOf(request));
                 }
 
                 yield break;
@@ -369,13 +456,13 @@ namespace HiroAi.Client
             }
         }
 
-        static UnityWebRequest BuildRequest(string method, string uri, RequestOptions options)
+        static UnityWebRequest BuildRequest(string method, string uri, RequestOptions options, bool rewindFiles = false)
         {
             UnityWebRequest request;
 
             if (options.FileParameters != null && options.FileParameters.Count > 0)
             {
-                request = BuildMultipartRequest(method, uri, options);
+                request = BuildMultipartRequest(method, uri, options, rewindFiles);
             }
             else if (options.Data != null)
             {
@@ -409,7 +496,7 @@ namespace HiroAi.Client
             return request;
         }
 
-        static UnityWebRequest BuildMultipartRequest(string method, string uri, RequestOptions options)
+        static UnityWebRequest BuildMultipartRequest(string method, string uri, RequestOptions options, bool rewindFiles)
         {
             var sections = new List<IMultipartFormSection>();
 
@@ -426,10 +513,17 @@ namespace HiroAi.Client
                 foreach (var file in pair.Value)
                 {
                     byte[] bytes;
+                    // A retried upload must send the same bytes again, so a seekable file stream
+                    // is put back where it started once it has been read.
+                    var start = rewindFiles && file.Content.CanSeek ? file.Content.Position : -1;
                     using (var memory = new System.IO.MemoryStream())
                     {
                         file.Content.CopyTo(memory);
                         bytes = memory.ToArray();
+                    }
+                    if (start >= 0)
+                    {
+                        file.Content.Position = start;
                     }
                     sections.Add(new MultipartFormFileSection(pair.Key, bytes, file.Name, file.ContentType));
                 }
@@ -471,9 +565,8 @@ namespace HiroAi.Client
             }
         }
 
-        static ApiResponse<T> BuildResponse<T>(UnityWebRequest request)
+        static Multimap<string, string> HeadersOf(UnityWebRequest request)
         {
-            var statusCode = (HttpStatusCode)request.responseCode;
             var headers = new Multimap<string, string>();
             var responseHeaders = request.GetResponseHeaders();
             if (responseHeaders != null)
@@ -483,6 +576,13 @@ namespace HiroAi.Client
                     headers.Add(pair.Key, pair.Value);
                 }
             }
+            return headers;
+        }
+
+        static ApiResponse<T> BuildResponse<T>(UnityWebRequest request)
+        {
+            var statusCode = (HttpStatusCode)request.responseCode;
+            var headers = HeadersOf(request);
 
             var rawContent = request.downloadHandler?.text;
 

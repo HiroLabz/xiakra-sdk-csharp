@@ -88,6 +88,29 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of DojoConnectOut</returns>
         ApiResponse<DojoConnectOut> ConnectV1DojoConnectGetWithHttpInfo(string authorization = default);
         /// <summary>
+        /// Enroll Dojo Mcp
+        /// </summary>
+        /// <remarks>
+        /// Put Dojo&#39;s MCP server on the player&#39;s workspace, checked and on; a no-op once it is.  Called by the game with the player&#39;s own Hiro session when they open Dojo. The server&#39;s key and identity secret come from Hiro&#39;s settings and are never sent or returned.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>DojoMcpEnrollOut</returns>
+        DojoMcpEnrollOut EnrollDojoMcpV1DojoMcpEnrollPost(string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Enroll Dojo Mcp
+        /// </summary>
+        /// <remarks>
+        /// Put Dojo&#39;s MCP server on the player&#39;s workspace, checked and on; a no-op once it is.  Called by the game with the player&#39;s own Hiro session when they open Dojo. The server&#39;s key and identity secret come from Hiro&#39;s settings and are never sent or returned.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of DojoMcpEnrollOut</returns>
+        ApiResponse<DojoMcpEnrollOut> EnrollDojoMcpV1DojoMcpEnrollPostWithHttpInfo(string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Forget All Trusted Devices
         /// </summary>
         /// <remarks>
@@ -162,7 +185,7 @@ namespace HiroAi.Api
         /// Login
         /// </summary>
         /// <remarks>
-        /// Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email.
+        /// Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email. A step the database cannot serve within &#x60;&#x60;auth_sign_in_deadline_seconds&#x60;&#x60; is a retryable 503 &#x60;&#x60;service_busy&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loginRequest"></param>
@@ -173,7 +196,7 @@ namespace HiroAi.Api
         /// Login
         /// </summary>
         /// <remarks>
-        /// Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email.
+        /// Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email. A step the database cannot serve within &#x60;&#x60;auth_sign_in_deadline_seconds&#x60;&#x60; is a retryable 503 &#x60;&#x60;service_busy&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loginRequest"></param>
@@ -874,6 +897,31 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (DojoConnectOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<DojoConnectOut>> ConnectV1DojoConnectGetWithHttpInfoAsync(string authorization = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Enroll Dojo Mcp
+        /// </summary>
+        /// <remarks>
+        /// Put Dojo&#39;s MCP server on the player&#39;s workspace, checked and on; a no-op once it is.  Called by the game with the player&#39;s own Hiro session when they open Dojo. The server&#39;s key and identity secret come from Hiro&#39;s settings and are never sent or returned.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DojoMcpEnrollOut</returns>
+        System.Threading.Tasks.Task<DojoMcpEnrollOut> EnrollDojoMcpV1DojoMcpEnrollPostAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Enroll Dojo Mcp
+        /// </summary>
+        /// <remarks>
+        /// Put Dojo&#39;s MCP server on the player&#39;s workspace, checked and on; a no-op once it is.  Called by the game with the player&#39;s own Hiro session when they open Dojo. The server&#39;s key and identity secret come from Hiro&#39;s settings and are never sent or returned.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DojoMcpEnrollOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DojoMcpEnrollOut>> EnrollDojoMcpV1DojoMcpEnrollPostWithHttpInfoAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Forget All Trusted Devices
         /// </summary>
         /// <remarks>
@@ -954,7 +1002,7 @@ namespace HiroAi.Api
         /// Login
         /// </summary>
         /// <remarks>
-        /// Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email.
+        /// Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email. A step the database cannot serve within &#x60;&#x60;auth_sign_in_deadline_seconds&#x60;&#x60; is a retryable 503 &#x60;&#x60;service_busy&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loginRequest"></param>
@@ -966,7 +1014,7 @@ namespace HiroAi.Api
         /// Login
         /// </summary>
         /// <remarks>
-        /// Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email.
+        /// Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email. A step the database cannot serve within &#x60;&#x60;auth_sign_in_deadline_seconds&#x60;&#x60; is a retryable 503 &#x60;&#x60;service_busy&#x60;&#x60;.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loginRequest"></param>
@@ -2243,6 +2291,143 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Enroll Dojo Mcp Put Dojo&#39;s MCP server on the player&#39;s workspace, checked and on; a no-op once it is.  Called by the game with the player&#39;s own Hiro session when they open Dojo. The server&#39;s key and identity secret come from Hiro&#39;s settings and are never sent or returned.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>DojoMcpEnrollOut</returns>
+        public DojoMcpEnrollOut EnrollDojoMcpV1DojoMcpEnrollPost(string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<DojoMcpEnrollOut> localVarResponse = EnrollDojoMcpV1DojoMcpEnrollPostWithHttpInfo(authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Enroll Dojo Mcp Put Dojo&#39;s MCP server on the player&#39;s workspace, checked and on; a no-op once it is.  Called by the game with the player&#39;s own Hiro session when they open Dojo. The server&#39;s key and identity secret come from Hiro&#39;s settings and are never sent or returned.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of DojoMcpEnrollOut</returns>
+        public HiroAi.Client.ApiResponse<DojoMcpEnrollOut> EnrollDojoMcpV1DojoMcpEnrollPostWithHttpInfo(string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<DojoMcpEnrollOut>("/v1/dojo/mcp/enroll", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("EnrollDojoMcpV1DojoMcpEnrollPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Enroll Dojo Mcp Put Dojo&#39;s MCP server on the player&#39;s workspace, checked and on; a no-op once it is.  Called by the game with the player&#39;s own Hiro session when they open Dojo. The server&#39;s key and identity secret come from Hiro&#39;s settings and are never sent or returned.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DojoMcpEnrollOut</returns>
+        public async System.Threading.Tasks.Task<DojoMcpEnrollOut> EnrollDojoMcpV1DojoMcpEnrollPostAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<DojoMcpEnrollOut> localVarResponse = await EnrollDojoMcpV1DojoMcpEnrollPostWithHttpInfoAsync(authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Enroll Dojo Mcp Put Dojo&#39;s MCP server on the player&#39;s workspace, checked and on; a no-op once it is.  Called by the game with the player&#39;s own Hiro session when they open Dojo. The server&#39;s key and identity secret come from Hiro&#39;s settings and are never sent or returned.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DojoMcpEnrollOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DojoMcpEnrollOut>> EnrollDojoMcpV1DojoMcpEnrollPostWithHttpInfoAsync(string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<DojoMcpEnrollOut>("/v1/dojo/mcp/enroll", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("EnrollDojoMcpV1DojoMcpEnrollPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Forget All Trusted Devices Forget every trusted device.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2656,7 +2841,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Login Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email.
+        /// Login Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email. A step the database cannot serve within &#x60;&#x60;auth_sign_in_deadline_seconds&#x60;&#x60; is a retryable 503 &#x60;&#x60;service_busy&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loginRequest"></param>
@@ -2668,7 +2853,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Login Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email.
+        /// Login Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email. A step the database cannot serve within &#x60;&#x60;auth_sign_in_deadline_seconds&#x60;&#x60; is a retryable 503 &#x60;&#x60;service_busy&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loginRequest"></param>
@@ -2718,7 +2903,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Login Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email.
+        /// Login Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email. A step the database cannot serve within &#x60;&#x60;auth_sign_in_deadline_seconds&#x60;&#x60; is a retryable 503 &#x60;&#x60;service_busy&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loginRequest"></param>
@@ -2731,7 +2916,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Login Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email.
+        /// Login Check email + password, then ask for the second step (401 bad credentials, 429 throttled).  The answer is discriminated by &#x60;&#x60;status&#x60;&#x60;. Normally it is &#x60;&#x60;second_factor_required&#x60;&#x60; with a challenge token to finish at &#x60;&#x60;/v1/auth/login/second-factor&#x60;&#x60;; a person with no authenticator app has already been emailed a code. A browser holding a trusted-device cookie for this person gets &#x60;&#x60;signed_in&#x60;&#x60; with the session (and the session cookie) straight away. A locked account gets exactly the same 401 as a wrong password; its owner is told by email. A step the database cannot serve within &#x60;&#x60;auth_sign_in_deadline_seconds&#x60;&#x60; is a retryable 503 &#x60;&#x60;service_busy&#x60;&#x60;.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loginRequest"></param>

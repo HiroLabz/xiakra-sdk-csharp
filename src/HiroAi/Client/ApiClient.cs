@@ -545,7 +545,7 @@ namespace HiroAi.Client
                 // if the response type is oneOf/anyOf, call FromJSON to deserialize the data
                 if (typeof(HiroAi.Model.AbstractOpenAPISchema).IsAssignableFrom(typeof(T)))
                 {
-                    responseData = (T)typeof(T).GetMethod("FromJson").Invoke(null, new object[] { response.Content });
+                    responseData = (T)typeof(T).GetMethod("FromJson").Invoke(null, new object[] { await response.Content.ReadAsStringAsync().ConfigureAwait(false) });
                 }
                 else if (typeof(T).Name == "Stream") // for binary response
                 {

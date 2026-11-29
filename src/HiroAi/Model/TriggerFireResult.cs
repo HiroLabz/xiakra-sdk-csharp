@@ -46,7 +46,9 @@ namespace HiroAi.Model
         /// <param name="status">status (required).</param>
         /// <param name="module">module (required).</param>
         /// <param name="message">message.</param>
-        public TriggerFireResult(string status = default, string module = default, string message = default)
+        /// <param name="output">output.</param>
+        /// <param name="runId">runId.</param>
+        public TriggerFireResult(string status = default, string module = default, string message = default, Dictionary<string, Object> output = default, Guid? runId = default)
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -61,6 +63,8 @@ namespace HiroAi.Model
             }
             this.Module = module;
             this.Message = message;
+            this.Output = output;
+            this.RunId = runId;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -83,6 +87,18 @@ namespace HiroAi.Model
         public string Message { get; set; }
 
         /// <summary>
+        /// Gets or Sets Output
+        /// </summary>
+        [DataMember(Name = "output", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Output { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RunId
+        /// </summary>
+        [DataMember(Name = "run_id", EmitDefaultValue = true)]
+        public Guid? RunId { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -99,6 +115,8 @@ namespace HiroAi.Model
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Module: ").Append(Module).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
+            sb.Append("  Output: ").Append(Output).Append("\n");
+            sb.Append("  RunId: ").Append(RunId).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

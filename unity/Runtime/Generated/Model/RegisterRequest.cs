@@ -50,7 +50,8 @@ namespace HiroAi.Model
         /// <param name="lastName">Family name, kept beside the full &#x60;&#x60;name&#x60;&#x60; when sent..</param>
         /// <param name="workspaceName">workspaceName.</param>
         /// <param name="inviteToken">A pending invitation&#39;s raw token. Acceptance requires registering with the exact email address the invitation was sent to..</param>
-        public RegisterRequest(string email = default, string password = default, string name = default, string firstName = default, string lastName = default, string workspaceName = default, string inviteToken = default)
+        /// <param name="deviceId">deviceId.</param>
+        public RegisterRequest(string email = default, string password = default, string name = default, string firstName = default, string lastName = default, string workspaceName = default, string inviteToken = default, string deviceId = default)
         {
             // to ensure "email" is required (not null)
             if (email == null)
@@ -74,6 +75,7 @@ namespace HiroAi.Model
             this.LastName = lastName;
             this.WorkspaceName = workspaceName;
             this.InviteToken = inviteToken;
+            this.DeviceId = deviceId;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -123,6 +125,12 @@ namespace HiroAi.Model
         public string InviteToken { get; set; }
 
         /// <summary>
+        /// Gets or Sets DeviceId
+        /// </summary>
+        [DataMember(Name = "device_id", EmitDefaultValue = true)]
+        public string DeviceId { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -143,6 +151,7 @@ namespace HiroAi.Model
             sb.Append("  LastName: ").Append(LastName).Append("\n");
             sb.Append("  WorkspaceName: ").Append(WorkspaceName).Append("\n");
             sb.Append("  InviteToken: ").Append(InviteToken).Append("\n");
+            sb.Append("  DeviceId: ").Append(DeviceId).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -216,6 +225,27 @@ namespace HiroAi.Model
             if (this.InviteToken != null && this.InviteToken.Length < 1)
             {
                 yield return new ValidationResult("Invalid value for InviteToken, length must be greater than 1.", new [] { "InviteToken" });
+            }
+
+            // DeviceId (string) maxLength
+            if (this.DeviceId != null && this.DeviceId.Length > 128)
+            {
+                yield return new ValidationResult("Invalid value for DeviceId, length must be less than 128.", new [] { "DeviceId" });
+            }
+
+            // DeviceId (string) minLength
+            if (this.DeviceId != null && this.DeviceId.Length < 1)
+            {
+                yield return new ValidationResult("Invalid value for DeviceId, length must be greater than 1.", new [] { "DeviceId" });
+            }
+
+            if (this.DeviceId != null) {
+                // DeviceId (string) pattern
+                Regex regexDeviceId = new Regex(@"^[A-Za-z0-9._:-]+$", RegexOptions.CultureInvariant);
+                if (!regexDeviceId.Match(this.DeviceId).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DeviceId, must match a pattern of " + regexDeviceId, new [] { "DeviceId" });
+                }
             }
 
             yield break;

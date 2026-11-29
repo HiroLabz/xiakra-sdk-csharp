@@ -1,0 +1,40 @@
+name: build
+
+# Fails when the committed generated code does not compile, or when generate.py no longer
+# reproduces it. 8a7166c shipped `enum SavedEnum { True = true }` (CS0029) because nothing
+# compiled the SDK before Dojo pulled it.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check and compile the committed SDK
+        run: python generate.py --check-only --build
+      - name: Run the contract tests
+        run: dotnet run --project tests/HiroAi.CoverageTests.csproj
+      - name: Regenerate (pinned, checksummed generator) and compile
+        run: python generate.py --build
+      - name: Committed code matches generate.py output
+        run: git diff --exit-code -- src unity generated-files.json
+      - name: Unity mirror is a copy of src
+        run: |
+          for folder in Api Model Client Streaming; do
+            diff -r --exclude='*.meta' "src/HiroAi/$folder" "unity/Runtime/Generated/$folder"
+          done

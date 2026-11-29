@@ -27,9 +27,9 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// Where a check scores answers: real conversations, test runs, or both.
+    /// Where a check scores answers: real conversations, test runs, or both.  &#x60;&#x60;before_reply&#x60;&#x60; is different in kind: the check grades the agent&#39;s answer inside the run, before it is sent, and the agent revises until the check passes or the revision cap is hit (deepagents &#x60;&#x60;RubricMiddleware&#x60;&#x60;). It never writes a score row, so on its own it leaves the check &#x60;&#x60;offline&#x60;&#x60; and out of the live sweep.
     /// </summary>
-    /// <value>Where a check scores answers: real conversations, test runs, or both.</value>
+    /// <value>Where a check scores answers: real conversations, test runs, or both.  &#x60;&#x60;before_reply&#x60;&#x60; is different in kind: the check grades the agent&#39;s answer inside the run, before it is sent, and the agent revises until the check passes or the revision cap is hit (deepagents &#x60;&#x60;RubricMiddleware&#x60;&#x60;). It never writes a score row, so on its own it leaves the check &#x60;&#x60;offline&#x60;&#x60; and out of the live sweep.</value>
     [JsonConverter(typeof(StringEnumConverter))]
     public enum CheckTarget
     {
@@ -43,7 +43,13 @@ namespace HiroAi.Model
         /// Enum Tests for value: tests
         /// </summary>
         [EnumMember(Value = "tests")]
-        Tests = 2
+        Tests = 2,
+
+        /// <summary>
+        /// Enum BeforeReply for value: before_reply
+        /// </summary>
+        [EnumMember(Value = "before_reply")]
+        BeforeReply = 3
     }
 
 }

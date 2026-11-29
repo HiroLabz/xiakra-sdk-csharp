@@ -27,7 +27,7 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// The personal information step of the onboarding wizard (all fields required).
+    /// The personal information step of the onboarding wizard (&#x60;&#x60;time_zone&#x60;&#x60; is optional).
     /// </summary>
     [DataContract(Name = "OnboardingProfileIn")]
     public partial class OnboardingProfileIn : IValidatableObject
@@ -47,7 +47,7 @@ namespace HiroAi.Model
         /// <param name="lastName">lastName (required).</param>
         /// <param name="jobTitle">jobTitle (required).</param>
         /// <param name="country">country (required).</param>
-        /// <param name="varTimeZone">varTimeZone (required).</param>
+        /// <param name="varTimeZone">varTimeZone.</param>
         public OnboardingProfileIn(string firstName = default, string lastName = default, string jobTitle = default, string country = default, string varTimeZone = default)
         {
             // to ensure "firstName" is required (not null)
@@ -74,11 +74,6 @@ namespace HiroAi.Model
                 throw new ArgumentNullException("country is a required property for OnboardingProfileIn and cannot be null");
             }
             this.Country = country;
-            // to ensure "varTimeZone" is required (not null)
-            if (varTimeZone == null)
-            {
-                throw new ArgumentNullException("varTimeZone is a required property for OnboardingProfileIn and cannot be null");
-            }
             this.VarTimeZone = varTimeZone;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
@@ -110,7 +105,7 @@ namespace HiroAi.Model
         /// <summary>
         /// Gets or Sets VarTimeZone
         /// </summary>
-        [DataMember(Name = "time_zone", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "time_zone", EmitDefaultValue = true)]
         public string VarTimeZone { get; set; }
 
         /// <summary>

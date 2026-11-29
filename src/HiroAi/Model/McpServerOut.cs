@@ -97,8 +97,10 @@ namespace HiroAi.Model
         /// <param name="catalogSlug">catalogSlug.</param>
         /// <param name="authKind">authKind (default to &quot;header&quot;).</param>
         /// <param name="oauthStatus">oauthStatus.</param>
+        /// <param name="inPublishedVersion">inPublishedVersion.</param>
+        /// <param name="managedBy">managedBy.</param>
         /// <param name="createdAt">createdAt (required).</param>
-        public McpServerOut(Guid id = default, ScopeEnum? scope = ScopeEnum.Workspace, Guid? ownerAgentId = default, bool canManage = true, string name = default, string url = default, string transport = default, string description = default, bool isActive = default, string lifecycleStatus = @"legacy_active", int configRevision = 1, int? verifiedRevision = default, DateTime? lastCheckedAt = default, string lastError = default, List<Dictionary<string, Object>> discoveredTools = default, string discoveredSchemaHash = default, Dictionary<string, string> toolPermissions = default, string credentialRef = default, bool hasAuthHeader = false, bool hasIdentitySecret = false, string catalogSlug = default, string authKind = @"header", string oauthStatus = default, DateTime createdAt = default)
+        public McpServerOut(Guid id = default, ScopeEnum? scope = ScopeEnum.Workspace, Guid? ownerAgentId = default, bool canManage = true, string name = default, string url = default, string transport = default, string description = default, bool isActive = default, string lifecycleStatus = @"legacy_active", int configRevision = 1, int? verifiedRevision = default, DateTime? lastCheckedAt = default, string lastError = default, List<Dictionary<string, Object>> discoveredTools = default, string discoveredSchemaHash = default, Dictionary<string, string> toolPermissions = default, string credentialRef = default, bool hasAuthHeader = false, bool hasIdentitySecret = false, string catalogSlug = default, string authKind = @"header", string oauthStatus = default, bool? inPublishedVersion = default, string managedBy = default, DateTime createdAt = default)
         {
             this.Id = id;
             // to ensure "name" is required (not null)
@@ -146,6 +148,8 @@ namespace HiroAi.Model
             // use default value if no "authKind" provided
             this.AuthKind = authKind ?? @"header";
             this.OauthStatus = oauthStatus;
+            this.InPublishedVersion = inPublishedVersion;
+            this.ManagedBy = managedBy;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -282,6 +286,18 @@ namespace HiroAi.Model
         public string OauthStatus { get; set; }
 
         /// <summary>
+        /// Gets or Sets InPublishedVersion
+        /// </summary>
+        [DataMember(Name = "in_published_version", EmitDefaultValue = true)]
+        public bool? InPublishedVersion { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ManagedBy
+        /// </summary>
+        [DataMember(Name = "managed_by", EmitDefaultValue = true)]
+        public string ManagedBy { get; set; }
+
+        /// <summary>
         /// Gets or Sets CreatedAt
         /// </summary>
         [DataMember(Name = "created_at", IsRequired = true, EmitDefaultValue = true)]
@@ -324,6 +340,8 @@ namespace HiroAi.Model
             sb.Append("  CatalogSlug: ").Append(CatalogSlug).Append("\n");
             sb.Append("  AuthKind: ").Append(AuthKind).Append("\n");
             sb.Append("  OauthStatus: ").Append(OauthStatus).Append("\n");
+            sb.Append("  InPublishedVersion: ").Append(InPublishedVersion).Append("\n");
+            sb.Append("  ManagedBy: ").Append(ManagedBy).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");

@@ -31,7 +31,7 @@ namespace HiroAi.Api
         /// Create Document
         /// </summary>
         /// <remarks>
-        /// Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
+        /// Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read. &#x60;&#x60;principal_id&#x60;&#x60; is the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;) and does the same, including for a share-link visitor; it wins when both are sent.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -39,14 +39,15 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <returns>DocumentOut</returns>
-        DocumentOut CreateDocumentV1DocumentsPost(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default);
+        DocumentOut CreateDocumentV1DocumentsPost(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default);
 
         /// <summary>
         /// Create Document
         /// </summary>
         /// <remarks>
-        /// Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
+        /// Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read. &#x60;&#x60;principal_id&#x60;&#x60; is the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;) and does the same, including for a share-link visitor; it wins when both are sent.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -54,8 +55,9 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <returns>ApiResponse of DocumentOut</returns>
-        ApiResponse<DocumentOut> CreateDocumentV1DocumentsPostWithHttpInfo(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default);
+        ApiResponse<DocumentOut> CreateDocumentV1DocumentsPostWithHttpInfo(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default);
         /// <summary>
         /// Delete Document
         /// </summary>
@@ -229,7 +231,7 @@ namespace HiroAi.Api
         /// Create Document
         /// </summary>
         /// <remarks>
-        /// Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
+        /// Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read. &#x60;&#x60;principal_id&#x60;&#x60; is the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;) and does the same, including for a share-link visitor; it wins when both are sent.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -237,15 +239,16 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentOut</returns>
-        System.Threading.Tasks.Task<DocumentOut> CreateDocumentV1DocumentsPostAsync(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<DocumentOut> CreateDocumentV1DocumentsPostAsync(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create Document
         /// </summary>
         /// <remarks>
-        /// Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
+        /// Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read. &#x60;&#x60;principal_id&#x60;&#x60; is the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;) and does the same, including for a share-link visitor; it wins when both are sent.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -253,9 +256,10 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentOut)</returns>
-        System.Threading.Tasks.Task<ApiResponse<DocumentOut>> CreateDocumentV1DocumentsPostWithHttpInfoAsync(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<DocumentOut>> CreateDocumentV1DocumentsPostWithHttpInfoAsync(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete Document
         /// </summary>
@@ -642,7 +646,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Document Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
+        /// Create Document Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read. &#x60;&#x60;principal_id&#x60;&#x60; is the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;) and does the same, including for a share-link visitor; it wins when both are sent.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -650,15 +654,16 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <returns>DocumentOut</returns>
-        public DocumentOut CreateDocumentV1DocumentsPost(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default)
+        public DocumentOut CreateDocumentV1DocumentsPost(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default)
         {
-            HiroAi.Client.ApiResponse<DocumentOut> localVarResponse = CreateDocumentV1DocumentsPostWithHttpInfo(authorization, xApiKey, file, url, endUser);
+            HiroAi.Client.ApiResponse<DocumentOut> localVarResponse = CreateDocumentV1DocumentsPostWithHttpInfo(authorization, xApiKey, file, url, endUser, principalId);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create Document Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
+        /// Create Document Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read. &#x60;&#x60;principal_id&#x60;&#x60; is the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;) and does the same, including for a share-link visitor; it wins when both are sent.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -666,8 +671,9 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <returns>ApiResponse of DocumentOut</returns>
-        public HiroAi.Client.ApiResponse<DocumentOut> CreateDocumentV1DocumentsPostWithHttpInfo(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default)
+        public HiroAi.Client.ApiResponse<DocumentOut> CreateDocumentV1DocumentsPostWithHttpInfo(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default)
         {
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -705,6 +711,10 @@ namespace HiroAi.Api
             if (endUser != null)
             {
                 localVarRequestOptions.FormParameters.Add("end_user", HiroAi.Client.ClientUtils.ParameterToString(endUser)); // form parameter
+            }
+            if (principalId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("principal_id", HiroAi.Client.ClientUtils.ParameterToString(principalId)); // form parameter
             }
 
             // authentication (BearerAuth) required
@@ -727,7 +737,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Document Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
+        /// Create Document Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read. &#x60;&#x60;principal_id&#x60;&#x60; is the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;) and does the same, including for a share-link visitor; it wins when both are sent.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -735,16 +745,17 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentOut</returns>
-        public async System.Threading.Tasks.Task<DocumentOut> CreateDocumentV1DocumentsPostAsync(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<DocumentOut> CreateDocumentV1DocumentsPostAsync(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<DocumentOut> localVarResponse = await CreateDocumentV1DocumentsPostWithHttpInfoAsync(authorization, xApiKey, file, url, endUser, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<DocumentOut> localVarResponse = await CreateDocumentV1DocumentsPostWithHttpInfoAsync(authorization, xApiKey, file, url, endUser, principalId, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create Document Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
+        /// Create Document Ingest one document from a multipart &#x60;&#x60;file&#x60;&#x60; or a fetchable &#x60;&#x60;url&#x60;&#x60;.  &#x60;&#x60;end_user&#x60;&#x60; is the caller&#39;s own id for the person the document belongs to. On an agent that isolates per end user it makes the document private to them; without it the document is tenant knowledge every end user can read. &#x60;&#x60;principal_id&#x60;&#x60; is the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;) and does the same, including for a share-link visitor; it wins when both are sent.  Returns immediately with the &#x60;&#x60;pending&#x60;&#x60;/&#x60;&#x60;parsing&#x60;&#x60; row when the worker picks it up; with no Redis pool the pipeline runs inline and the response already carries the terminal &#x60;&#x60;ready&#x60;&#x60;/&#x60;&#x60;failed&#x60;&#x60; status.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -752,9 +763,10 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentOut)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DocumentOut>> CreateDocumentV1DocumentsPostWithHttpInfoAsync(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DocumentOut>> CreateDocumentV1DocumentsPostWithHttpInfoAsync(string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -794,6 +806,10 @@ namespace HiroAi.Api
             if (endUser != null)
             {
                 localVarRequestOptions.FormParameters.Add("end_user", HiroAi.Client.ClientUtils.ParameterToString(endUser)); // form parameter
+            }
+            if (principalId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("principal_id", HiroAi.Client.ClientUtils.ParameterToString(principalId)); // form parameter
             }
 
             // authentication (BearerAuth) required

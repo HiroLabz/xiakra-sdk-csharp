@@ -33,24 +33,6 @@ namespace HiroAi.Model
     public partial class TotpFinishIn : IValidatableObject
     {
         /// <summary>
-        /// Defines Saved
-        /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
-        public enum SavedEnum
-        {
-            /// <summary>
-            /// Enum True for value: true
-            /// </summary>
-            True = true
-        }
-
-
-        /// <summary>
-        /// Gets or Sets Saved
-        /// </summary>
-        [DataMember(Name = "saved", IsRequired = true, EmitDefaultValue = true)]
-        public SavedEnum Saved { get; set; }
-        /// <summary>
         /// Initializes a new instance of the <see cref="TotpFinishIn" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -62,11 +44,17 @@ namespace HiroAi.Model
         /// Initializes a new instance of the <see cref="TotpFinishIn" /> class.
         /// </summary>
         /// <param name="saved">saved (required).</param>
-        public TotpFinishIn(SavedEnum saved = default)
+        public TotpFinishIn(bool saved = default)
         {
             this.Saved = saved;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
+
+        /// <summary>
+        /// Gets or Sets Saved
+        /// </summary>
+        [DataMember(Name = "saved", IsRequired = true, EmitDefaultValue = true)]
+        public bool Saved { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

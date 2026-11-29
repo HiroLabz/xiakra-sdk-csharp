@@ -74,7 +74,8 @@ namespace HiroAi.Model
         /// <param name="defaultMethod">defaultMethod (required).</param>
         /// <param name="emailHint">The masked address codes go to, e.g. d***@hiro.ai. (required).</param>
         /// <param name="expiresIn">Seconds until the challenge closes. (required).</param>
-        public SecondFactorRequiredOut(StatusEnum? status = StatusEnum.SecondFactorRequired, string challengeToken = default, List<SecondFactorMethod> methods = default, SecondFactorMethod defaultMethod = default, string emailHint = default, int expiresIn = default)
+        /// <param name="resendAfter">Set when an emailed code was just sent: seconds before another may be requested. Null when nothing was emailed (authenticator-only start)..</param>
+        public SecondFactorRequiredOut(StatusEnum? status = StatusEnum.SecondFactorRequired, string challengeToken = default, List<SecondFactorMethod> methods = default, SecondFactorMethod defaultMethod = default, string emailHint = default, int expiresIn = default, int? resendAfter = default)
         {
             // to ensure "challengeToken" is required (not null)
             if (challengeToken == null)
@@ -97,6 +98,7 @@ namespace HiroAi.Model
             this.EmailHint = emailHint;
             this.ExpiresIn = expiresIn;
             this.Status = status;
+            this.ResendAfter = resendAfter;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -129,6 +131,13 @@ namespace HiroAi.Model
         public int ExpiresIn { get; set; }
 
         /// <summary>
+        /// Set when an emailed code was just sent: seconds before another may be requested. Null when nothing was emailed (authenticator-only start).
+        /// </summary>
+        /// <value>Set when an emailed code was just sent: seconds before another may be requested. Null when nothing was emailed (authenticator-only start).</value>
+        [DataMember(Name = "resend_after", EmitDefaultValue = true)]
+        public int? ResendAfter { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -148,6 +157,7 @@ namespace HiroAi.Model
             sb.Append("  DefaultMethod: ").Append(DefaultMethod).Append("\n");
             sb.Append("  EmailHint: ").Append(EmailHint).Append("\n");
             sb.Append("  ExpiresIn: ").Append(ExpiresIn).Append("\n");
+            sb.Append("  ResendAfter: ").Append(ResendAfter).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

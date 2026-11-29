@@ -14,7 +14,7 @@
     <RootNamespace>HiroAi</RootNamespace>
     <Version>0.1.0</Version>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\HiroAi.xml</DocumentationFile>
-    <RepositoryUrl>https://github.com/HiroLabz/hiro-ai-sdk-csharp.git</RepositoryUrl>
+    <RepositoryUrl>https://github.com/HiroLabz/xiakra-sdk-csharp.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReleaseNotes>Minor update</PackageReleaseNotes>
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>

@@ -31,7 +31,7 @@ namespace HiroAi.Api
         /// Complete Onboarding
         /// </summary>
         /// <remarks>
-        /// Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work.
+        /// Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work. Only the real transition sends the welcome email, after the response, so a repeat call never mails twice.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -44,7 +44,7 @@ namespace HiroAi.Api
         /// Complete Onboarding
         /// </summary>
         /// <remarks>
-        /// Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work.
+        /// Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work. Only the real transition sends the welcome email, after the response, so a repeat call never mails twice.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -88,7 +88,7 @@ namespace HiroAi.Api
         /// Complete Onboarding
         /// </summary>
         /// <remarks>
-        /// Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work.
+        /// Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work. Only the real transition sends the welcome email, after the response, so a repeat call never mails twice.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -102,7 +102,7 @@ namespace HiroAi.Api
         /// Complete Onboarding
         /// </summary>
         /// <remarks>
-        /// Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work.
+        /// Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work. Only the real transition sends the welcome email, after the response, so a repeat call never mails twice.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -350,7 +350,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Complete Onboarding Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work.
+        /// Complete Onboarding Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work. Only the real transition sends the welcome email, after the response, so a repeat call never mails twice.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -364,7 +364,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Complete Onboarding Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work.
+        /// Complete Onboarding Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work. Only the real transition sends the welcome email, after the response, so a repeat call never mails twice.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -420,7 +420,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Complete Onboarding Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work.
+        /// Complete Onboarding Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work. Only the real transition sends the welcome email, after the response, so a repeat call never mails twice.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>
@@ -435,7 +435,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Complete Onboarding Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work.
+        /// Complete Onboarding Mark the caller&#39;s onboarding complete and return a fresh session (401 for API keys).  The onboarding flag is a pure UX marker sourced from &#x60;&#x60;auth.user_id&#x60;&#x60; (never a request body), so a caller can only ever stamp their own row. Idempotent: a repeat call returns the same projection with a 200, and a repeat with the same &#x60;&#x60;template_id&#x60;&#x60; returns the agent already created for it rather than a second one. Stamp and template creation share the request&#39;s unit of work. Only the real transition sends the welcome email, after the response, so a repeat call never mails twice.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="authorization"> (optional)</param>

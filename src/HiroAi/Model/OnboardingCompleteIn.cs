@@ -27,7 +27,7 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// Optional onboarding payload; an empty body keeps the pre-CR-02 behaviour.  &#x60;&#x60;account_type&#x60;&#x60;, &#x60;&#x60;profile&#x60;&#x60; and &#x60;&#x60;use_cases&#x60;&#x60; are the wizard&#39;s answers, saved on the caller&#39;s own user row whenever they are sent.
+    /// Optional onboarding payload; an empty body keeps the pre-CR-02 behaviour.  &#x60;&#x60;account_type&#x60;&#x60;, &#x60;&#x60;profile&#x60;&#x60;, &#x60;&#x60;ai_experience&#x60;&#x60; and &#x60;&#x60;use_cases&#x60;&#x60; are the wizard&#39;s answers, saved on the caller&#39;s own user row whenever they are sent. &#x60;&#x60;workspace_name&#x60;&#x60; renames the caller&#39;s home workspace only when they may manage it, and is ignored otherwise. &#x60;&#x60;industry&#x60;&#x60; and &#x60;&#x60;company_size&#x60;&#x60; are the organization answers; an organization that sends its profile must send &#x60;&#x60;company_size&#x60;&#x60;.
     /// </summary>
     [DataContract(Name = "OnboardingCompleteIn")]
     public partial class OnboardingCompleteIn : IValidatableObject
@@ -58,6 +58,86 @@ namespace HiroAi.Model
         [DataMember(Name = "account_type", EmitDefaultValue = true)]
         public AccountTypeEnum? AccountType { get; set; }
         /// <summary>
+        /// Defines AiExperience
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum AiExperienceEnum
+        {
+            /// <summary>
+            /// Enum Beginner for value: beginner
+            /// </summary>
+            [EnumMember(Value = "beginner")]
+            Beginner = 1,
+
+            /// <summary>
+            /// Enum Intermediate for value: intermediate
+            /// </summary>
+            [EnumMember(Value = "intermediate")]
+            Intermediate = 2,
+
+            /// <summary>
+            /// Enum Advanced for value: advanced
+            /// </summary>
+            [EnumMember(Value = "advanced")]
+            Advanced = 3
+        }
+
+
+        /// <summary>
+        /// Gets or Sets AiExperience
+        /// </summary>
+        [DataMember(Name = "ai_experience", EmitDefaultValue = true)]
+        public AiExperienceEnum? AiExperience { get; set; }
+        /// <summary>
+        /// Defines CompanySize
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum CompanySizeEnum
+        {
+            /// <summary>
+            /// Enum _110 for value: 1-10
+            /// </summary>
+            [EnumMember(Value = "1-10")]
+            _110 = 1,
+
+            /// <summary>
+            /// Enum _1150 for value: 11-50
+            /// </summary>
+            [EnumMember(Value = "11-50")]
+            _1150 = 2,
+
+            /// <summary>
+            /// Enum _51200 for value: 51-200
+            /// </summary>
+            [EnumMember(Value = "51-200")]
+            _51200 = 3,
+
+            /// <summary>
+            /// Enum _201500 for value: 201-500
+            /// </summary>
+            [EnumMember(Value = "201-500")]
+            _201500 = 4,
+
+            /// <summary>
+            /// Enum _5011000 for value: 501-1000
+            /// </summary>
+            [EnumMember(Value = "501-1000")]
+            _5011000 = 5,
+
+            /// <summary>
+            /// Enum _1000 for value: 1000+
+            /// </summary>
+            [EnumMember(Value = "1000+")]
+            _1000 = 6
+        }
+
+
+        /// <summary>
+        /// Gets or Sets CompanySize
+        /// </summary>
+        [DataMember(Name = "company_size", EmitDefaultValue = true)]
+        public CompanySizeEnum? CompanySize { get; set; }
+        /// <summary>
         /// Defines UseCases
         /// </summary>
         [JsonConverter(typeof(StringEnumConverter))]
@@ -70,40 +150,46 @@ namespace HiroAi.Model
             CustomerSupport = 1,
 
             /// <summary>
-            /// Enum SalesFollowUp for value: sales_follow_up
+            /// Enum SalesOutreach for value: sales_outreach
             /// </summary>
-            [EnumMember(Value = "sales_follow_up")]
-            SalesFollowUp = 2,
+            [EnumMember(Value = "sales_outreach")]
+            SalesOutreach = 2,
 
             /// <summary>
-            /// Enum Scheduling for value: scheduling
+            /// Enum ResearchAnalysis for value: research_analysis
             /// </summary>
-            [EnumMember(Value = "scheduling")]
-            Scheduling = 3,
+            [EnumMember(Value = "research_analysis")]
+            ResearchAnalysis = 3,
 
             /// <summary>
-            /// Enum Research for value: research
+            /// Enum ContentCreation for value: content_creation
             /// </summary>
-            [EnumMember(Value = "research")]
-            Research = 4,
+            [EnumMember(Value = "content_creation")]
+            ContentCreation = 4,
 
             /// <summary>
-            /// Enum ContentWriting for value: content_writing
+            /// Enum OperationsAutomation for value: operations_automation
             /// </summary>
-            [EnumMember(Value = "content_writing")]
-            ContentWriting = 5,
+            [EnumMember(Value = "operations_automation")]
+            OperationsAutomation = 5,
 
             /// <summary>
-            /// Enum DataReports for value: data_reports
+            /// Enum DataProcessing for value: data_processing
             /// </summary>
-            [EnumMember(Value = "data_reports")]
-            DataReports = 6,
+            [EnumMember(Value = "data_processing")]
+            DataProcessing = 6,
+
+            /// <summary>
+            /// Enum PersonalAssistant for value: personal_assistant
+            /// </summary>
+            [EnumMember(Value = "personal_assistant")]
+            PersonalAssistant = 7,
 
             /// <summary>
             /// Enum Other for value: other
             /// </summary>
             [EnumMember(Value = "other")]
-            Other = 7
+            Other = 8
         }
 
         /// <summary>
@@ -113,14 +199,22 @@ namespace HiroAi.Model
         /// <param name="templateId">templateId.</param>
         /// <param name="accountType">accountType.</param>
         /// <param name="profile">profile.</param>
+        /// <param name="aiExperience">aiExperience.</param>
+        /// <param name="workspaceName">workspaceName.</param>
+        /// <param name="industry">industry.</param>
+        /// <param name="companySize">companySize.</param>
         /// <param name="useCases">useCases.</param>
         /// <param name="useCaseOther">useCaseOther.</param>
-        public OnboardingCompleteIn(string goal = default, string templateId = default, AccountTypeEnum? accountType = default, OnboardingProfileIn profile = default, List<UseCasesEnum> useCases = default, string useCaseOther = default)
+        public OnboardingCompleteIn(string goal = default, string templateId = default, AccountTypeEnum? accountType = default, OnboardingProfileIn profile = default, AiExperienceEnum? aiExperience = default, string workspaceName = default, string industry = default, CompanySizeEnum? companySize = default, List<UseCasesEnum> useCases = default, string useCaseOther = default)
         {
             this.Goal = goal;
             this.TemplateId = templateId;
             this.AccountType = accountType;
             this.Profile = profile;
+            this.AiExperience = aiExperience;
+            this.WorkspaceName = workspaceName;
+            this.Industry = industry;
+            this.CompanySize = companySize;
             this.UseCases = useCases;
             this.UseCaseOther = useCaseOther;
             this.AdditionalProperties = new Dictionary<string, object>();
@@ -143,6 +237,18 @@ namespace HiroAi.Model
         /// </summary>
         [DataMember(Name = "profile", EmitDefaultValue = true)]
         public OnboardingProfileIn Profile { get; set; }
+
+        /// <summary>
+        /// Gets or Sets WorkspaceName
+        /// </summary>
+        [DataMember(Name = "workspace_name", EmitDefaultValue = true)]
+        public string WorkspaceName { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Industry
+        /// </summary>
+        [DataMember(Name = "industry", EmitDefaultValue = true)]
+        public string Industry { get; set; }
 
         /// <summary>
         /// Gets or Sets UseCases
@@ -174,6 +280,10 @@ namespace HiroAi.Model
             sb.Append("  TemplateId: ").Append(TemplateId).Append("\n");
             sb.Append("  AccountType: ").Append(AccountType).Append("\n");
             sb.Append("  Profile: ").Append(Profile).Append("\n");
+            sb.Append("  AiExperience: ").Append(AiExperience).Append("\n");
+            sb.Append("  WorkspaceName: ").Append(WorkspaceName).Append("\n");
+            sb.Append("  Industry: ").Append(Industry).Append("\n");
+            sb.Append("  CompanySize: ").Append(CompanySize).Append("\n");
             sb.Append("  UseCases: ").Append(UseCases).Append("\n");
             sb.Append("  UseCaseOther: ").Append(UseCaseOther).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -207,6 +317,30 @@ namespace HiroAi.Model
             if (this.TemplateId != null && this.TemplateId.Length > 64)
             {
                 yield return new ValidationResult("Invalid value for TemplateId, length must be less than 64.", new [] { "TemplateId" });
+            }
+
+            // WorkspaceName (string) maxLength
+            if (this.WorkspaceName != null && this.WorkspaceName.Length > 255)
+            {
+                yield return new ValidationResult("Invalid value for WorkspaceName, length must be less than 255.", new [] { "WorkspaceName" });
+            }
+
+            // WorkspaceName (string) minLength
+            if (this.WorkspaceName != null && this.WorkspaceName.Length < 1)
+            {
+                yield return new ValidationResult("Invalid value for WorkspaceName, length must be greater than 1.", new [] { "WorkspaceName" });
+            }
+
+            // Industry (string) maxLength
+            if (this.Industry != null && this.Industry.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Industry, length must be less than 120.", new [] { "Industry" });
+            }
+
+            // Industry (string) minLength
+            if (this.Industry != null && this.Industry.Length < 1)
+            {
+                yield return new ValidationResult("Invalid value for Industry, length must be greater than 1.", new [] { "Industry" });
             }
 
             // UseCaseOther (string) maxLength

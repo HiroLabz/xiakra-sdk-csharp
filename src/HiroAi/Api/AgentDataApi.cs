@@ -271,7 +271,7 @@ namespace HiroAi.Api
         /// Create Agent Document
         /// </summary>
         /// <remarks>
-        /// Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default.
+        /// Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default. &#x60;&#x60;principal_id&#x60;&#x60; does the same by the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;), which also reaches a share-link visitor; it wins when both are sent.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -280,14 +280,15 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <returns>DocumentOut</returns>
-        DocumentOut CreateAgentDocumentV1AgentsAgentIdDocumentsPost(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default);
+        DocumentOut CreateAgentDocumentV1AgentsAgentIdDocumentsPost(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default);
 
         /// <summary>
         /// Create Agent Document
         /// </summary>
         /// <remarks>
-        /// Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default.
+        /// Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default. &#x60;&#x60;principal_id&#x60;&#x60; does the same by the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;), which also reaches a share-link visitor; it wins when both are sent.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -296,8 +297,9 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <returns>ApiResponse of DocumentOut</returns>
-        ApiResponse<DocumentOut> CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default);
+        ApiResponse<DocumentOut> CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default);
         /// <summary>
         /// Create Agent Feedback
         /// </summary>
@@ -932,6 +934,33 @@ namespace HiroAi.Api
         /// <returns>ApiResponse of McpServerOut</returns>
         ApiResponse<McpServerOut> GetAgentMcpServerV1AgentsAgentIdMcpServersServerIdGetWithHttpInfo(Guid agentId, Guid serverId, string authorization = default, string xApiKey = default);
         /// <summary>
+        /// Get Agent Mcp Tool
+        /// </summary>
+        /// <remarks>
+        /// One of this agent&#39;s connected-app tools in full, by its &#x60;&#x60;&lt;server&gt;__&lt;tool&gt;&#x60;&#x60; key.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="toolKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>McpToolOut</returns>
+        McpToolOut GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGet(Guid agentId, string toolKey, string authorization = default, string xApiKey = default);
+
+        /// <summary>
+        /// Get Agent Mcp Tool
+        /// </summary>
+        /// <remarks>
+        /// One of this agent&#39;s connected-app tools in full, by its &#x60;&#x60;&lt;server&gt;__&lt;tool&gt;&#x60;&#x60; key.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="toolKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of McpToolOut</returns>
+        ApiResponse<McpToolOut> GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGetWithHttpInfo(Guid agentId, string toolKey, string authorization = default, string xApiKey = default);
+        /// <summary>
         /// Get Agent Ocr
         /// </summary>
         /// <remarks>
@@ -1340,7 +1369,7 @@ namespace HiroAi.Api
         /// List Agent Mcp Servers
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s registered MCP servers — never the credential.
+        /// This agent&#39;s registered MCP servers — never the credential.  Each carries &#x60;&#x60;in_published_version&#x60;&#x60;, so the console can say which active servers live chats cannot use until the agent is published again.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1353,7 +1382,7 @@ namespace HiroAi.Api
         /// List Agent Mcp Servers
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s registered MCP servers — never the credential.
+        /// This agent&#39;s registered MCP servers — never the credential.  Each carries &#x60;&#x60;in_published_version&#x60;&#x60;, so the console can say which active servers live chats cannot use until the agent is published again.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1365,27 +1394,29 @@ namespace HiroAi.Api
         /// List Agent Mcp Tools
         /// </summary>
         /// <remarks>
-        /// Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).
+        /// Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).  Each tool&#39;s &#x60;&#x60;input_schema&#x60;&#x60; and &#x60;&#x60;param_visibility&#x60;&#x60; come back only with &#x60;&#x60;include_schema&#x3D;true&#x60;&#x60;; &#x60;&#x60;GET /mcp-tools/{tool_key}&#x60;&#x60; returns one tool in full.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
+        /// <param name="includeSchema"> (optional, default to false)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>List&lt;McpToolOut&gt;</returns>
-        List<McpToolOut> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGet(Guid agentId, string authorization = default, string xApiKey = default);
+        List<McpToolOut> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGet(Guid agentId, bool? includeSchema = default, string authorization = default, string xApiKey = default);
 
         /// <summary>
         /// List Agent Mcp Tools
         /// </summary>
         /// <remarks>
-        /// Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).
+        /// Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).  Each tool&#39;s &#x60;&#x60;input_schema&#x60;&#x60; and &#x60;&#x60;param_visibility&#x60;&#x60; come back only with &#x60;&#x60;include_schema&#x3D;true&#x60;&#x60;; &#x60;&#x60;GET /mcp-tools/{tool_key}&#x60;&#x60; returns one tool in full.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
+        /// <param name="includeSchema"> (optional, default to false)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of List&lt;McpToolOut&gt;</returns>
-        ApiResponse<List<McpToolOut>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default);
+        ApiResponse<List<McpToolOut>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfo(Guid agentId, bool? includeSchema = default, string authorization = default, string xApiKey = default);
         /// <summary>
         /// List Agent Prompt Environments
         /// </summary>
@@ -1502,7 +1533,7 @@ namespace HiroAi.Api
         /// List Agent Triggers
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s triggers (webhook tokens + schedules).
+        /// This agent&#39;s triggers (schedules, and — for a manager — the webhook fire token).  The fire token runs the agent through the unauthenticated &#x60;&#x60;POST /v1/triggers/{token}&#x60;&#x60;, so it is a credential: a view-only caller sees the schedules but not the token.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1515,7 +1546,7 @@ namespace HiroAi.Api
         /// List Agent Triggers
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s triggers (webhook tokens + schedules).
+        /// This agent&#39;s triggers (schedules, and — for a manager — the webhook fire token).  The fire token runs the agent through the unauthenticated &#x60;&#x60;POST /v1/triggers/{token}&#x60;&#x60;, so it is a credential: a view-only caller sees the schedules but not the token.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1654,7 +1685,7 @@ namespace HiroAi.Api
         /// List Trigger Fire Logs
         /// </summary>
         /// <remarks>
-        /// This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Recorded only for deliveries that reached the agent turn; a console Test run is not one (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
+        /// This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Includes console Test runs, marked &#x60;&#x60;is_test&#x60;&#x60; (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -1669,7 +1700,7 @@ namespace HiroAi.Api
         /// List Trigger Fire Logs
         /// </summary>
         /// <remarks>
-        /// This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Recorded only for deliveries that reached the agent turn; a console Test run is not one (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
+        /// This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Includes console Test runs, marked &#x60;&#x60;is_test&#x60;&#x60; (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2731,7 +2762,7 @@ namespace HiroAi.Api
         /// Create Agent Document
         /// </summary>
         /// <remarks>
-        /// Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default.
+        /// Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default. &#x60;&#x60;principal_id&#x60;&#x60; does the same by the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;), which also reaches a share-link visitor; it wins when both are sent.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2740,15 +2771,16 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentOut</returns>
-        System.Threading.Tasks.Task<DocumentOut> CreateAgentDocumentV1AgentsAgentIdDocumentsPostAsync(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<DocumentOut> CreateAgentDocumentV1AgentsAgentIdDocumentsPostAsync(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create Agent Document
         /// </summary>
         /// <remarks>
-        /// Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default.
+        /// Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default. &#x60;&#x60;principal_id&#x60;&#x60; does the same by the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;), which also reaches a share-link visitor; it wins when both are sent.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -2757,9 +2789,10 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentOut)</returns>
-        System.Threading.Tasks.Task<ApiResponse<DocumentOut>> CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<DocumentOut>> CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create Agent Feedback
         /// </summary>
@@ -3451,6 +3484,35 @@ namespace HiroAi.Api
         /// <returns>Task of ApiResponse (McpServerOut)</returns>
         System.Threading.Tasks.Task<ApiResponse<McpServerOut>> GetAgentMcpServerV1AgentsAgentIdMcpServersServerIdGetWithHttpInfoAsync(Guid agentId, Guid serverId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Get Agent Mcp Tool
+        /// </summary>
+        /// <remarks>
+        /// One of this agent&#39;s connected-app tools in full, by its &#x60;&#x60;&lt;server&gt;__&lt;tool&gt;&#x60;&#x60; key.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="toolKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of McpToolOut</returns>
+        System.Threading.Tasks.Task<McpToolOut> GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGetAsync(Guid agentId, string toolKey, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Agent Mcp Tool
+        /// </summary>
+        /// <remarks>
+        /// One of this agent&#39;s connected-app tools in full, by its &#x60;&#x60;&lt;server&gt;__&lt;tool&gt;&#x60;&#x60; key.
+        /// </remarks>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="toolKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (McpToolOut)</returns>
+        System.Threading.Tasks.Task<ApiResponse<McpToolOut>> GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGetWithHttpInfoAsync(Guid agentId, string toolKey, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Get Agent Ocr
         /// </summary>
         /// <remarks>
@@ -3889,7 +3951,7 @@ namespace HiroAi.Api
         /// List Agent Mcp Servers
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s registered MCP servers — never the credential.
+        /// This agent&#39;s registered MCP servers — never the credential.  Each carries &#x60;&#x60;in_published_version&#x60;&#x60;, so the console can say which active servers live chats cannot use until the agent is published again.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -3903,7 +3965,7 @@ namespace HiroAi.Api
         /// List Agent Mcp Servers
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s registered MCP servers — never the credential.
+        /// This agent&#39;s registered MCP servers — never the credential.  Each carries &#x60;&#x60;in_published_version&#x60;&#x60;, so the console can say which active servers live chats cannot use until the agent is published again.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -3916,29 +3978,31 @@ namespace HiroAi.Api
         /// List Agent Mcp Tools
         /// </summary>
         /// <remarks>
-        /// Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).
+        /// Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).  Each tool&#39;s &#x60;&#x60;input_schema&#x60;&#x60; and &#x60;&#x60;param_visibility&#x60;&#x60; come back only with &#x60;&#x60;include_schema&#x3D;true&#x60;&#x60;; &#x60;&#x60;GET /mcp-tools/{tool_key}&#x60;&#x60; returns one tool in full.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
+        /// <param name="includeSchema"> (optional, default to false)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;McpToolOut&gt;</returns>
-        System.Threading.Tasks.Task<List<McpToolOut>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<List<McpToolOut>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetAsync(Guid agentId, bool? includeSchema = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List Agent Mcp Tools
         /// </summary>
         /// <remarks>
-        /// Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).
+        /// Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).  Each tool&#39;s &#x60;&#x60;input_schema&#x60;&#x60; and &#x60;&#x60;param_visibility&#x60;&#x60; come back only with &#x60;&#x60;include_schema&#x3D;true&#x60;&#x60;; &#x60;&#x60;GET /mcp-tools/{tool_key}&#x60;&#x60; returns one tool in full.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
+        /// <param name="includeSchema"> (optional, default to false)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;McpToolOut&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<McpToolOut>>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<List<McpToolOut>>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfoAsync(Guid agentId, bool? includeSchema = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Agent Prompt Environments
         /// </summary>
@@ -4063,7 +4127,7 @@ namespace HiroAi.Api
         /// List Agent Triggers
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s triggers (webhook tokens + schedules).
+        /// This agent&#39;s triggers (schedules, and — for a manager — the webhook fire token).  The fire token runs the agent through the unauthenticated &#x60;&#x60;POST /v1/triggers/{token}&#x60;&#x60;, so it is a credential: a view-only caller sees the schedules but not the token.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4077,7 +4141,7 @@ namespace HiroAi.Api
         /// List Agent Triggers
         /// </summary>
         /// <remarks>
-        /// This agent&#39;s triggers (webhook tokens + schedules).
+        /// This agent&#39;s triggers (schedules, and — for a manager — the webhook fire token).  The fire token runs the agent through the unauthenticated &#x60;&#x60;POST /v1/triggers/{token}&#x60;&#x60;, so it is a credential: a view-only caller sees the schedules but not the token.
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4233,7 +4297,7 @@ namespace HiroAi.Api
         /// List Trigger Fire Logs
         /// </summary>
         /// <remarks>
-        /// This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Recorded only for deliveries that reached the agent turn; a console Test run is not one (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
+        /// This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Includes console Test runs, marked &#x60;&#x60;is_test&#x60;&#x60; (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -4249,7 +4313,7 @@ namespace HiroAi.Api
         /// List Trigger Fire Logs
         /// </summary>
         /// <remarks>
-        /// This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Recorded only for deliveries that reached the agent turn; a console Test run is not one (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
+        /// This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Includes console Test runs, marked &#x60;&#x60;is_test&#x60;&#x60; (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
         /// </remarks>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -6697,7 +6761,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Agent Document Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default.
+        /// Create Agent Document Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default. &#x60;&#x60;principal_id&#x60;&#x60; does the same by the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;), which also reaches a share-link visitor; it wins when both are sent.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -6706,15 +6770,16 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <returns>DocumentOut</returns>
-        public DocumentOut CreateAgentDocumentV1AgentsAgentIdDocumentsPost(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default)
+        public DocumentOut CreateAgentDocumentV1AgentsAgentIdDocumentsPost(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default)
         {
-            HiroAi.Client.ApiResponse<DocumentOut> localVarResponse = CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfo(agentId, authorization, xApiKey, file, url, endUser);
+            HiroAi.Client.ApiResponse<DocumentOut> localVarResponse = CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfo(agentId, authorization, xApiKey, file, url, endUser, principalId);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create Agent Document Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default.
+        /// Create Agent Document Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default. &#x60;&#x60;principal_id&#x60;&#x60; does the same by the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;), which also reaches a share-link visitor; it wins when both are sent.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -6723,8 +6788,9 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <returns>ApiResponse of DocumentOut</returns>
-        public HiroAi.Client.ApiResponse<DocumentOut> CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default)
+        public HiroAi.Client.ApiResponse<DocumentOut> CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default)
         {
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -6763,6 +6829,10 @@ namespace HiroAi.Api
             if (endUser != null)
             {
                 localVarRequestOptions.FormParameters.Add("end_user", HiroAi.Client.ClientUtils.ParameterToString(endUser)); // form parameter
+            }
+            if (principalId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("principal_id", HiroAi.Client.ClientUtils.ParameterToString(principalId)); // form parameter
             }
 
             // authentication (BearerAuth) required
@@ -6785,7 +6855,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// Create Agent Document Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default.
+        /// Create Agent Document Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default. &#x60;&#x60;principal_id&#x60;&#x60; does the same by the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;), which also reaches a share-link visitor; it wins when both are sent.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -6794,16 +6864,17 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DocumentOut</returns>
-        public async System.Threading.Tasks.Task<DocumentOut> CreateAgentDocumentV1AgentsAgentIdDocumentsPostAsync(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<DocumentOut> CreateAgentDocumentV1AgentsAgentIdDocumentsPostAsync(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<DocumentOut> localVarResponse = await CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfoAsync(agentId, authorization, xApiKey, file, url, endUser, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<DocumentOut> localVarResponse = await CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfoAsync(agentId, authorization, xApiKey, file, url, endUser, principalId, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create Agent Document Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default.
+        /// Create Agent Document Ingest one document into this agent&#39;s corpus (multipart &#x60;&#x60;file&#x60;&#x60; or &#x60;&#x60;url&#x60;&#x60;).  &#x60;&#x60;end_user&#x60;&#x60; scopes the document to that one customer (private knowledge only they can retrieve when the agent isolates); omit it for universal/shared knowledge every customer can read — the console default. &#x60;&#x60;principal_id&#x60;&#x60; does the same by the customer&#39;s record id (&#x60;&#x60;GET /agents/{id}/customers&#x60;&#x60;), which also reaches a share-link visitor; it wins when both are sent.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -6812,9 +6883,10 @@ namespace HiroAi.Api
         /// <param name="file"> (optional)</param>
         /// <param name="url"> (optional)</param>
         /// <param name="endUser"> (optional)</param>
+        /// <param name="principalId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DocumentOut)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DocumentOut>> CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<DocumentOut>> CreateAgentDocumentV1AgentsAgentIdDocumentsPostWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, FileParameter file = default, string url = default, string endUser = default, Guid? principalId = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -6855,6 +6927,10 @@ namespace HiroAi.Api
             if (endUser != null)
             {
                 localVarRequestOptions.FormParameters.Add("end_user", HiroAi.Client.ClientUtils.ParameterToString(endUser)); // form parameter
+            }
+            if (principalId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("principal_id", HiroAi.Client.ClientUtils.ParameterToString(principalId)); // form parameter
             }
 
             // authentication (BearerAuth) required
@@ -10516,6 +10592,163 @@ namespace HiroAi.Api
         }
 
         /// <summary>
+        /// Get Agent Mcp Tool One of this agent&#39;s connected-app tools in full, by its &#x60;&#x60;&lt;server&gt;__&lt;tool&gt;&#x60;&#x60; key.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="toolKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>McpToolOut</returns>
+        public McpToolOut GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGet(Guid agentId, string toolKey, string authorization = default, string xApiKey = default)
+        {
+            HiroAi.Client.ApiResponse<McpToolOut> localVarResponse = GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGetWithHttpInfo(agentId, toolKey, authorization, xApiKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Agent Mcp Tool One of this agent&#39;s connected-app tools in full, by its &#x60;&#x60;&lt;server&gt;__&lt;tool&gt;&#x60;&#x60; key.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="toolKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <returns>ApiResponse of McpToolOut</returns>
+        public HiroAi.Client.ApiResponse<McpToolOut> GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGetWithHttpInfo(Guid agentId, string toolKey, string authorization = default, string xApiKey = default)
+        {
+            // verify the required parameter 'toolKey' is set
+            if (toolKey == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'toolKey' when calling AgentDataApi->GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGet");
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("tool_key", HiroAi.Client.ClientUtils.ParameterToString(toolKey)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<McpToolOut>("/v1/agents/{agent_id}/mcp-tools/{tool_key}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get Agent Mcp Tool One of this agent&#39;s connected-app tools in full, by its &#x60;&#x60;&lt;server&gt;__&lt;tool&gt;&#x60;&#x60; key.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="toolKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of McpToolOut</returns>
+        public async System.Threading.Tasks.Task<McpToolOut> GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGetAsync(Guid agentId, string toolKey, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            HiroAi.Client.ApiResponse<McpToolOut> localVarResponse = await GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGetWithHttpInfoAsync(agentId, toolKey, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Agent Mcp Tool One of this agent&#39;s connected-app tools in full, by its &#x60;&#x60;&lt;server&gt;__&lt;tool&gt;&#x60;&#x60; key.
+        /// </summary>
+        /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId"></param>
+        /// <param name="toolKey"></param>
+        /// <param name="authorization"> (optional)</param>
+        /// <param name="xApiKey"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (McpToolOut)</returns>
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<McpToolOut>> GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGetWithHttpInfoAsync(Guid agentId, string toolKey, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'toolKey' is set
+            if (toolKey == null)
+                throw new HiroAi.Client.ApiException(400, "Missing required parameter 'toolKey' when calling AgentDataApi->GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGet");
+
+
+            HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = HiroAi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = HiroAi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("tool_key", HiroAi.Client.ClientUtils.ParameterToString(toolKey)); // path parameter
+            if (authorization != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
+            }
+            if (xApiKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", HiroAi.Client.ClientUtils.ParameterToString(xApiKey)); // header parameter
+            }
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<McpToolOut>("/v1/agents/{agent_id}/mcp-tools/{tool_key}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAgentMcpToolV1AgentsAgentIdMcpToolsToolKeyGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Get Agent Ocr This agent&#39;s OCR provider (its override, else the tenant/native-extraction default).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -12823,7 +13056,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Agent Mcp Servers This agent&#39;s registered MCP servers — never the credential.
+        /// List Agent Mcp Servers This agent&#39;s registered MCP servers — never the credential.  Each carries &#x60;&#x60;in_published_version&#x60;&#x60;, so the console can say which active servers live chats cannot use until the agent is published again.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -12837,7 +13070,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Agent Mcp Servers This agent&#39;s registered MCP servers — never the credential.
+        /// List Agent Mcp Servers This agent&#39;s registered MCP servers — never the credential.  Each carries &#x60;&#x60;in_published_version&#x60;&#x60;, so the console can say which active servers live chats cannot use until the agent is published again.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -12892,7 +13125,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Agent Mcp Servers This agent&#39;s registered MCP servers — never the credential.
+        /// List Agent Mcp Servers This agent&#39;s registered MCP servers — never the credential.  Each carries &#x60;&#x60;in_published_version&#x60;&#x60;, so the console can say which active servers live chats cannot use until the agent is published again.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -12907,7 +13140,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Agent Mcp Servers This agent&#39;s registered MCP servers — never the credential.
+        /// List Agent Mcp Servers This agent&#39;s registered MCP servers — never the credential.  Each carries &#x60;&#x60;in_published_version&#x60;&#x60;, so the console can say which active servers live chats cannot use until the agent is published again.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -12966,28 +13199,30 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Agent Mcp Tools Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).
+        /// List Agent Mcp Tools Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).  Each tool&#39;s &#x60;&#x60;input_schema&#x60;&#x60; and &#x60;&#x60;param_visibility&#x60;&#x60; come back only with &#x60;&#x60;include_schema&#x3D;true&#x60;&#x60;; &#x60;&#x60;GET /mcp-tools/{tool_key}&#x60;&#x60; returns one tool in full.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
+        /// <param name="includeSchema"> (optional, default to false)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>List&lt;McpToolOut&gt;</returns>
-        public List<McpToolOut> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGet(Guid agentId, string authorization = default, string xApiKey = default)
+        public List<McpToolOut> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGet(Guid agentId, bool? includeSchema = default, string authorization = default, string xApiKey = default)
         {
-            HiroAi.Client.ApiResponse<List<McpToolOut>> localVarResponse = ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfo(agentId, authorization, xApiKey);
+            HiroAi.Client.ApiResponse<List<McpToolOut>> localVarResponse = ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfo(agentId, includeSchema, authorization, xApiKey);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// List Agent Mcp Tools Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).
+        /// List Agent Mcp Tools Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).  Each tool&#39;s &#x60;&#x60;input_schema&#x60;&#x60; and &#x60;&#x60;param_visibility&#x60;&#x60; come back only with &#x60;&#x60;include_schema&#x3D;true&#x60;&#x60;; &#x60;&#x60;GET /mcp-tools/{tool_key}&#x60;&#x60; returns one tool in full.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
+        /// <param name="includeSchema"> (optional, default to false)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <returns>ApiResponse of List&lt;McpToolOut&gt;</returns>
-        public HiroAi.Client.ApiResponse<List<McpToolOut>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfo(Guid agentId, string authorization = default, string xApiKey = default)
+        public HiroAi.Client.ApiResponse<List<McpToolOut>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfo(Guid agentId, bool? includeSchema = default, string authorization = default, string xApiKey = default)
         {
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
 
@@ -13006,6 +13241,10 @@ namespace HiroAi.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (includeSchema != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "include_schema", includeSchema));
+            }
             if (authorization != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
@@ -13035,30 +13274,32 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Agent Mcp Tools Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).
+        /// List Agent Mcp Tools Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).  Each tool&#39;s &#x60;&#x60;input_schema&#x60;&#x60; and &#x60;&#x60;param_visibility&#x60;&#x60; come back only with &#x60;&#x60;include_schema&#x3D;true&#x60;&#x60;; &#x60;&#x60;GET /mcp-tools/{tool_key}&#x60;&#x60; returns one tool in full.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
+        /// <param name="includeSchema"> (optional, default to false)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;McpToolOut&gt;</returns>
-        public async System.Threading.Tasks.Task<List<McpToolOut>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<List<McpToolOut>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetAsync(Guid agentId, bool? includeSchema = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            HiroAi.Client.ApiResponse<List<McpToolOut>> localVarResponse = await ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfoAsync(agentId, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
+            HiroAi.Client.ApiResponse<List<McpToolOut>> localVarResponse = await ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfoAsync(agentId, includeSchema, authorization, xApiKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// List Agent Mcp Tools Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).
+        /// List Agent Mcp Tools Enumerate the live tools across this agent&#39;s active MCP servers (egress-guarded).  Each tool&#39;s &#x60;&#x60;input_schema&#x60;&#x60; and &#x60;&#x60;param_visibility&#x60;&#x60; come back only with &#x60;&#x60;include_schema&#x3D;true&#x60;&#x60;; &#x60;&#x60;GET /mcp-tools/{tool_key}&#x60;&#x60; returns one tool in full.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
+        /// <param name="includeSchema"> (optional, default to false)</param>
         /// <param name="authorization"> (optional)</param>
         /// <param name="xApiKey"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;McpToolOut&gt;)</returns>
-        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<List<McpToolOut>>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfoAsync(Guid agentId, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<HiroAi.Client.ApiResponse<List<McpToolOut>>> ListAgentMcpToolsV1AgentsAgentIdMcpToolsGetWithHttpInfoAsync(Guid agentId, bool? includeSchema = default, string authorization = default, string xApiKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             HiroAi.Client.RequestOptions localVarRequestOptions = new HiroAi.Client.RequestOptions();
@@ -13079,6 +13320,10 @@ namespace HiroAi.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("agent_id", HiroAi.Client.ClientUtils.ParameterToString(agentId)); // path parameter
+            if (includeSchema != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(HiroAi.Client.ClientUtils.ParameterToMultiMap("", "include_schema", includeSchema));
+            }
             if (authorization != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("authorization", HiroAi.Client.ClientUtils.ParameterToString(authorization)); // header parameter
@@ -13755,7 +14000,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Agent Triggers This agent&#39;s triggers (webhook tokens + schedules).
+        /// List Agent Triggers This agent&#39;s triggers (schedules, and — for a manager — the webhook fire token).  The fire token runs the agent through the unauthenticated &#x60;&#x60;POST /v1/triggers/{token}&#x60;&#x60;, so it is a credential: a view-only caller sees the schedules but not the token.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -13769,7 +14014,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Agent Triggers This agent&#39;s triggers (webhook tokens + schedules).
+        /// List Agent Triggers This agent&#39;s triggers (schedules, and — for a manager — the webhook fire token).  The fire token runs the agent through the unauthenticated &#x60;&#x60;POST /v1/triggers/{token}&#x60;&#x60;, so it is a credential: a view-only caller sees the schedules but not the token.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -13824,7 +14069,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Agent Triggers This agent&#39;s triggers (webhook tokens + schedules).
+        /// List Agent Triggers This agent&#39;s triggers (schedules, and — for a manager — the webhook fire token).  The fire token runs the agent through the unauthenticated &#x60;&#x60;POST /v1/triggers/{token}&#x60;&#x60;, so it is a credential: a view-only caller sees the schedules but not the token.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -13839,7 +14084,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Agent Triggers This agent&#39;s triggers (webhook tokens + schedules).
+        /// List Agent Triggers This agent&#39;s triggers (schedules, and — for a manager — the webhook fire token).  The fire token runs the agent through the unauthenticated &#x60;&#x60;POST /v1/triggers/{token}&#x60;&#x60;, so it is a credential: a view-only caller sees the schedules but not the token.
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -14643,7 +14888,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Trigger Fire Logs This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Recorded only for deliveries that reached the agent turn; a console Test run is not one (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
+        /// List Trigger Fire Logs This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Includes console Test runs, marked &#x60;&#x60;is_test&#x60;&#x60; (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -14659,7 +14904,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Trigger Fire Logs This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Recorded only for deliveries that reached the agent turn; a console Test run is not one (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
+        /// List Trigger Fire Logs This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Includes console Test runs, marked &#x60;&#x60;is_test&#x60;&#x60; (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -14721,7 +14966,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Trigger Fire Logs This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Recorded only for deliveries that reached the agent turn; a console Test run is not one (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
+        /// List Trigger Fire Logs This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Includes console Test runs, marked &#x60;&#x60;is_test&#x60;&#x60; (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>
@@ -14738,7 +14983,7 @@ namespace HiroAi.Api
         }
 
         /// <summary>
-        /// List Trigger Fire Logs This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Recorded only for deliveries that reached the agent turn; a console Test run is not one (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
+        /// List Trigger Fire Logs This trigger&#39;s own fire log — every webhook, Slack or schedule fire it made.  Includes console Test runs, marked &#x60;&#x60;is_test&#x60;&#x60; (see &#x60;&#x60;services.trigger_run._log_delivery&#x60;&#x60;).
         /// </summary>
         /// <exception cref="HiroAi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="agentId"></param>

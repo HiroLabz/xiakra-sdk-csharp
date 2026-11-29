@@ -27,7 +27,7 @@ using OpenAPIDateConverter = HiroAi.Client.OpenAPIDateConverter;
 namespace HiroAi.Model
 {
     /// <summary>
-    /// One row of a trigger&#39;s own fire log (&#x60;&#x60;GET .../triggers/{id}/logs&#x60;&#x60;).  Recorded only for deliveries that reached the agent turn — a console Test run withholds it for the same reason it withholds the Slack delivery line (:func:&#x60;~hiro_ai.services.trigger_run._log_delivery&#x60;): a sample payload the console invented is not evidence about how the trigger is really firing.
+    /// One row of a trigger&#39;s own fire log (&#x60;&#x60;GET .../triggers/{id}/logs&#x60;&#x60;).  Deliveries that reached the agent turn, plus console Test runs, which carry &#x60;&#x60;is_test&#x60;&#x60; so the console can label them: the sample payload the console invented is not evidence about how the trigger is really firing, though the run itself happened. (A Test run still writes no Slack delivery line — :func:&#x60;~hiro_ai.services.trigger_run._log_delivery&#x60;.)
     /// </summary>
     [DataContract(Name = "TriggerFireLogOut")]
     public partial class TriggerFireLogOut : IValidatableObject
@@ -56,7 +56,8 @@ namespace HiroAi.Model
         /// <param name="runId">runId.</param>
         /// <param name="errorCode">errorCode.</param>
         /// <param name="errorMessage">errorMessage.</param>
-        public TriggerFireLogOut(Guid id = default, DateTime firedAt = default, TriggerFireOutcome outcome = default, int? latencyMs = default, Guid? runId = default, string errorCode = default, string errorMessage = default)
+        /// <param name="isTest">isTest (default to false).</param>
+        public TriggerFireLogOut(Guid id = default, DateTime firedAt = default, TriggerFireOutcome outcome = default, int? latencyMs = default, Guid? runId = default, string errorCode = default, string errorMessage = default, bool isTest = false)
         {
             this.Id = id;
             this.FiredAt = firedAt;
@@ -65,6 +66,7 @@ namespace HiroAi.Model
             this.RunId = runId;
             this.ErrorCode = errorCode;
             this.ErrorMessage = errorMessage;
+            this.IsTest = isTest;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -105,6 +107,12 @@ namespace HiroAi.Model
         public string ErrorMessage { get; set; }
 
         /// <summary>
+        /// Gets or Sets IsTest
+        /// </summary>
+        [DataMember(Name = "is_test", EmitDefaultValue = true)]
+        public bool IsTest { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -125,6 +133,7 @@ namespace HiroAi.Model
             sb.Append("  RunId: ").Append(RunId).Append("\n");
             sb.Append("  ErrorCode: ").Append(ErrorCode).Append("\n");
             sb.Append("  ErrorMessage: ").Append(ErrorMessage).Append("\n");
+            sb.Append("  IsTest: ").Append(IsTest).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
